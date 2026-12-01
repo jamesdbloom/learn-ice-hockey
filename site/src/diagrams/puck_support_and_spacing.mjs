@@ -75,6 +75,10 @@ const supportInALine = {
   title: 'Three teammates in a line',
   owner: 'content/hockey-iq/puck_support_and_spacing.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ "The next diagram pulls one of the three off the line" IS GONE. The pair is
@@ -105,9 +109,17 @@ const supportInALine = {
     // [0, -7.5] was not honoured, and [-4.5, -9] sat under the opposing F and read as its
     // label (diagram review, 27 Oct 2026).
     // W611 labelHint (21 Nov 2026): [3, -9] crossed the circle and the goal line. [-3, -11] cleared the goal line but sat under the filled opposition F with F's own leader through it, reading as the opponent carrying; [2, -14] (review) sits under C, clear of F's leader, and accepts the paint crossing -- ownership beats paint here.
-    { id: 'C',  pos: 'F', at: CARRIER,                            label: 'puck carrier', labelHint: [2, -14] },
-    { id: 'A1',  pos: 'F', at: WALL_MID,                           label: 'option one', labelHint: [-4.31, -7.34] },
-    { id: 'B',  pos: 'F', at: WALL_HIGH,                          label: 'option two', labelHint: [-13, 0] },
+    // W642 (1 Dec 2026), floored size: [2, -14] laid one line of "puck carrier" across the faceoff
+    // dot and stacked it over "in both lanes", the two-line shape again, with F's leader through it.
+    // [5, -14] on two lines sits right of C's own leader, clear of the dot, and leaves "option one"
+    // room under A1; it accepts the goal-line crossing, as [2, -14] accepted the circle.
+    { id: 'C',  pos: 'F', at: CARRIER,                            label: 'puck carrier', labelHint: [5, -14], labelWrap: true },
+    // W642: [-4.31, -7.34] is refused at the floored size; every slot straight under A1 also sits
+    // under F (the words are wider than the 7.5 ft between them). [-9, -10] is below-left of A1,
+    // nearer A1 than F or B.
+    { id: 'A1',  pos: 'F', at: WALL_MID,                           label: 'option one', labelHint: [-9, -10] },
+    // W642: [-13, 0] collided with B's reserve at the floored width; [-15, 0] is the same level slot.
+    { id: 'B',  pos: 'F', at: WALL_HIGH,                          label: 'option two', labelHint: [-15, 0] },
     // SOLID CIRCLE = an opposition forward: `pos: 'F'` gives the circle (shape is the
     // position) and `team: 'opp'` gives the solid fill (fill is the team). The id is
     // just a role letter. ⚠️ This read "Open TRIANGLE = opposition", which inverted
@@ -121,8 +133,12 @@ const supportInALine = {
     // moved to [2, -14], the placer stopped honouring [1, -18] and parked "in both lanes" ~2.6 ft
     // above "puck carrier" -- the stacked two-line shape again. [0, -22] (honoured; text at (75.6, 13))
     // puts it BELOW "puck carrier", with F's leader passing ~2 ft left of "puck", clear of the dot at
-    // (69, 22) and of "option one".
-    { id: 'F',  pos: 'F', team: 'opp', at: DEFENDER,              label: 'in both lanes', labelHint: [0, -22] },
+    // (69, 22) and of "option one". W642 (1 Dec 2026): at the floored size [0, -22] is refused once
+    // "puck carrier" moves to two lines, and the fallback ran the words along the bottom of the
+    // circle. [-6, -30] puts them just below that arc, on a leader that passes left of the dot and
+    // crosses no other label. Below F the words are about as near C or A1 as F, which is the
+    // label's meaning; the leader settles it, as it did at HEAD.
+    { id: 'F',  pos: 'F', team: 'opp', at: DEFENDER,              label: 'in both lanes', labelHint: [-6, -30] },
   ],
 
   // Deliberately no routes. Drawing the two pass lanes would draw two dashed
@@ -140,6 +156,10 @@ const supportTriangle = {
   title: 'Three teammates in a triangle',
   owner: 'content/hockey-iq/puck_support_and_spacing.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ OPENED "The same three teammates". That is one of the exact phrases the style
@@ -174,14 +194,17 @@ const supportTriangle = {
   ],
 
   players: [
-    { id: 'C',  pos: 'F', at: CARRIER,                                  label: 'puck carrier' },
+    // labelHint (W642): two lines right of C's leader. The placer's slot sat nearer A1 than C.
+    { id: 'C',  pos: 'F', at: CARRIER,                                  label: 'puck carrier', labelHint: [6, -15], labelWrap: true },
     // "Now pull one of those three off the line, into the middle." This is the
     // near option from the line diagram, moved; the far one stays put so the
     // reader can see which player changed.
-    // labelHint (W403): four feet lower than the placer's slot, so the words clear the bottom
-    // of the faceoff circle and its hash marks instead of running along the arc.
-    { id: 'A1',  pos: 'F', at: { at: 'faceoff-dot:right', dx: 2, dy: -5 }, label: 'into the middle', labelHint: [0, -14.5] },
-    { id: 'B',  pos: 'F', at: WALL_HIGH,                                label: 'still on the wall' },
+    // labelHint (W403) was [0, -14.5], under the circle on a long leader. W642: at the floored
+    // size that slot's words reached the crease; two lines below-left of A1, with no leader,
+    // read as his and cross only the circle arc.
+    { id: 'A1',  pos: 'F', at: { at: 'faceoff-dot:right', dx: 2, dy: -5 }, label: 'into the middle', labelHint: [-11, -9], labelWrap: true },
+    // labelHint (W642): two lines below-left of B. The placer's one-line slot crossed the blue line.
+    { id: 'B',  pos: 'F', at: WALL_HIGH,                                label: 'still on the wall', labelHint: [-10, -10], labelWrap: true },
     // Unlabelled on purpose. He is boxed in by the carrier, the route and the
     // boards, and every legal slot for a label of his ended up nearer another
     // player — the placer's own ownership rule then exiles it across the zone on
@@ -292,6 +315,10 @@ const supportDistance = {
   title: 'Support distance range',
   owner: 'content/hockey-iq/puck_support_and_spacing.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ NOT ONE WORD OF THE PROVENANCE WAS CUT, and the comment above says why: this
@@ -385,8 +412,10 @@ const supportDistance = {
     // defender covers both of you and that you are standing in the carrier's
     // escape. Not drawn closer than this only because two glyphs five feet apart
     // overlap at every width this renders at.
-    // SG165 labelHint: under T, 0.6 ft higher so the words clear the faceoff dot.
-    { id: 'T', pos: 'F', at: { at: 'half-wall:right', dx: 5.5, dy: -4.5 }, label: 'too close', labelHint: [0, -10.4] },
+    // SG165 labelHint: under T, 0.6 ft higher so the words clear the faceoff dot. W642: at the
+    // floored size [0, -10.4] was refused and the fallback sat nearer S than T; [10, -8] is
+    // below-right of T, away from S and the dot, crossing only the circle and the goal line.
+    { id: 'T', pos: 'F', at: { at: 'half-wall:right', dx: 5.5, dy: -4.5 }, label: 'too close', labelHint: [10, -8] },
   ],
 
   routes: [
@@ -536,6 +565,10 @@ const defensiveZoneSupport = {
   title: 'Defensive-zone breakout support',
   owner: 'content/hockey-iq/puck_support_and_spacing.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // KEPT WHOLE: the orientation sentence (this is the one diagram in the file whose
@@ -572,22 +605,31 @@ const defensiveZoneSupport = {
     // worst at 400 px. No hint can rescue the 11-character label: a grid sweep of hints
     // (dx -20..5, dy -16..24, every half foot) was rejected everywhere, because the three
     // pass routes' reserve fills the wedge above D1, the boards are 6 ft to his right, and
-    // the puck blocks the up-left leader. "carrier" (7 chars) fits ABOVE D1, right of the
-    // pass to W1, with a near-vertical leader that crosses no other leader.
-    { id: 'D1', pos: 'D', at: RETRIEVER,                              label: 'carrier', labelHint: [-4.51, 19.75] },
+    // the puck blocks the up-left leader. "carrier" (7 chars) then fitted ABOVE D1.
+    // ⚠️ UNLABELLED SINCE W642 (1 Dec 2026). At the floored size "carrier" fits nowhere either:
+    // a sweep of hints (dx -36..6, dy -36..30) was refused everywhere, with every other label
+    // removed too, and the fallback put the word beside C, 0.8 ft from C's glyph and 12 ft from
+    // D1 — the centre's label in a reader's eye. The caption ("your defenceman retrieves the
+    // puck behind the net"), the describe and the prose directly above the marker all say who
+    // has it, and D1 is the only player drawn with the puck and the three passes leaving him.
+    { id: 'D1', pos: 'D', at: RETRIEVER },
     // Reached behind the net, below the goal line. The whole segment from the
     // retriever to this player stays behind the back rail of the goal frame
     // (x 89 to 92.33), so the picture cannot be read as a pass across the mouth.
     // Held 17 ft off the carrier rather than 14 because at 14 the two triangles,
     // the goaltender and four labels were competing for the same corner and the
     // placer exiled two labels onto leader lines halfway across the zone.
-    // labelHint (W633 A): pins "the partner" to the slot it held before D1's label moved.
-    // Freed of the carrier's old box, the placer would otherwise drop it below-left of D2.
-    { id: 'D2', pos: 'D', at: { at: 'goal-line', dx: 3, dy: -12 },    label: 'the partner', labelHint: [-15.5, 0] },
+    // labelHint (W633 A) pinned "the partner" level with D2 at [-15.5, 0]. W642: at the floored
+    // size that slot is refused and the fallback laid the words over the faceoff dot; [-22, -4]
+    // sits them above the dot and inside the circle, on a leader to D2.
+    { id: 'D2', pos: 'D', at: { at: 'goal-line', dx: 3, dy: -12 },    label: 'the partner', labelHint: [-22, -4] },
     // "roughly level with the faceoff dot on the boards" — which is exactly what
     // the coordinate table's half-wall is.
-    { id: 'W1', pos: 'F', at: 'half-wall:right',                      label: 'up the wall' },
-    { id: 'C',  pos: 'F', at: SWING,                                  label: 'the middle' },
+    // labelHint (W642): level with W1 on the boards, no leader; the placer's slot needed the
+    // leader-hazard relaxation.
+    { id: 'W1', pos: 'F', at: 'half-wall:right',                      label: 'up the wall', labelHint: [-16, -2] },
+    // labelHint (W642): level with C on his up-ice side. The placer's slot sat on a long leader.
+    { id: 'C',  pos: 'F', at: SWING,                                  label: 'the middle', labelHint: [-16, 0] },
     // The weak-side counterpart of W1, and given W1's treatment: ON the half-wall,
     // dy 0, so "wide" tracks the coordinate table instead of a remembered one. The
     // "high" is the dx: -14, which is what puts him up-ice of the dots. He carried
@@ -597,7 +639,8 @@ const defensiveZoneSupport = {
     // about this player is that "the weak-side winger stays higher and WIDER than
     // everybody else, and that width is what stops the defence loading one side of
     // the ice" — and he was the glyph drawn half-buried in the boards.
-    { id: 'W2', pos: 'F', at: { at: 'half-wall:left', dx: -14 }, label: 'high and wide' },
+    // labelHint (W642): above and up-ice of W2, clear of the faceoff circle the placer's slot crossed.
+    { id: 'W2', pos: 'F', at: { at: 'half-wall:left', dx: -14 }, label: 'high and wide', labelHint: [-14, 8], labelWrap: false },
   ],
 
   routes: [
@@ -716,6 +759,10 @@ const battleSupport = {
   title: 'Supporting a wall battle from open ice',
   owner: 'content/hockey-iq/puck_support_and_spacing.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // ⚠️⚠️ THIS CAPTION IS THE SAFETY-CARRYING ONE IN THIS MODULE AND IS DELIBERATELY
@@ -823,7 +870,8 @@ const battleSupport = {
     // circle tops out at 41.4, or 41.78 counting the 0.75 stroke — 0.72 ft of ice
     // to spare. Anything above 39.6 puts an own-team circle through the boards.
     // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'T',  pos: 'F', at: 'half-wall:right',                          label: 'pinned on the wall', labelHint: [-18, 0] },
+    // W642 (1 Dec 2026): [-18, 0] is refused at the floored size; [-24, 0] is the same slot, level on the boards.
+    { id: 'T',  pos: 'F', at: 'half-wall:right',                          label: 'pinned on the wall', labelHint: [-24, 0], labelWrap: false },
     // The checker doing the pinning: inside him and half a body deeper, 5.85 ft
     // centre to centre, the overlap at the shoulder being what reads as a pin. He
     // moved down with the man he is pinning — the offset from T is unchanged, so
@@ -844,9 +892,13 @@ const battleSupport = {
     // measured 16.98, and the 16.5 in this comment was computed when half-wall.y
     // was 33 — a stale number of exactly the kind that moved the winger in
     // positions.mjs to the wrong place.
-    { id: 'S',  pos: 'F', at: { at: 'faceoff-dot:right', dx: -4, dy: 0.5 }, label: 'open ice, stick down' },
+    // labelHint (W642): two lines up-ice of S, outside the circle. The placer's one-line slot sat
+    // across the circle, about as near the opposing F as S.
+    { id: 'S',  pos: 'F', at: { at: 'faceoff-dot:right', dx: -4, dy: 0.5 }, label: 'open ice, stick down', labelHint: [-20, -6], labelWrap: true },
     // Your checker, between you and the net. Same reasoning on the letter.
-    { id: 'F',  pos: 'F', team: 'opp', at: { at: 'faceoff-dot:right', dx: 4, dy: -6 }, label: 'your checker' },
+    // labelHint (W642): two lines below him. The placer's slot ran the words along the bottom of
+    // the faceoff circle.
+    { id: 'F',  pos: 'F', team: 'opp', at: { at: 'faceoff-dot:right', dx: 4, dy: -6 }, label: 'your checker', labelHint: [2, -14], labelWrap: true },
   ],
 
   // No routes on purpose. The movement this section describes is a player NOT
@@ -889,6 +941,10 @@ const layerNotConverge = {
   title: 'Layering behind the first forechecker',
   owner: 'content/hockey-iq/puck_support_and_spacing.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // SG209, 8 November 2026: trimmed 1,075 -> 782. No rule or safety limb here; every cut is
@@ -952,10 +1008,13 @@ const layerNotConverge = {
 
   players: [
     // W558 labelHint (20 Nov 2026): [7.41, -9.25] put the words over the faceoff dot. [1, -12]
-    // drops them straight below the carrier, off the dot; they still cross the circle arc (no honoured
-    // slot clears it).
-    { id: 'D',  pos: 'D', team: 'opp', at: { at: 'corner:right', dx: -4 },              label: 'puck carrier', labelHint: [1, -12] },
-    { id: 'W',  pos: 'F', team: 'opp', at: { at: 'top-of-circle:right', dx: -10, dy: 8 }, label: 'the escape option' },
+    // dropped them straight below the carrier, off the dot. W642 (1 Dec 2026): at the floored size
+    // [1, -12] is refused and the fallback hung the words 19 ft below him, nearer F1. [6, -10] on two
+    // lines sits right of his leader, off the dot; it crosses the circle arc and the goal line.
+    { id: 'D',  pos: 'D', team: 'opp', at: { at: 'corner:right', dx: -4 },              label: 'puck carrier', labelHint: [6, -10], labelWrap: true },
+    // labelHint (W642): under W, toward the circle. The placer's slot knocked out the neutral-zone
+    // dot under the words; this one touches the blue line and the circle and covers no dot.
+    { id: 'W',  pos: 'F', team: 'opp', at: { at: 'top-of-circle:right', dx: -10, dy: 8 }, label: 'the escape option', labelHint: [-3, -7] },
     // THE LABELS SAY THE JOB; THE IDS SAY THE ORDER. They read "first, pressures"
     // and "second, layers", and the "first"/"second" was redundant twice over —
     // the glyphs are already F1 and F2, and the caption already says "First and
@@ -980,8 +1039,17 @@ const layerNotConverge = {
     // offsets into the sweep and lands at (66.27, 38.75) — 11.3 ft away instead of
     // 7.5, still its own anchor's but a leader twice as long across a busier part
     // of the picture. So if this label ever grows a word, re-render it and look.
-    { id: 'F1', pos: 'F', at: F1_AT,                                                    label: 'pressures' },
-    { id: 'F2', pos: 'F', at: { at: 'half-wall:right', dx: -14, dy: -1 },               label: 'layers' },
+    //
+    // ⚠️ AND IT GREW IN SIZE INSTEAD, AND F2 IS UNLABELLED SINCE W642 (1 Dec 2026). At the floored
+    // size (LABEL_MIN) 'layers' is 13.3 ft wide, past the 11 ft above, so (55, 30) collides with
+    // F1's reserve; no hint for it is honoured with the other labels present, and the fallback put
+    // the word up the boards 3.8 ft from W's glyph and 5.5 ft from F2's, i.e. nearer the
+    // opposition winger. The caption ("the second layers diagonally behind them"), the describe and
+    // both hosts' prose directly above the marker carry it, and the F2 token names the order.
+    // labelHint (W642): F1's 'pressures' below-left of him; the placer's slot under him blocked
+    // the carrier's label.
+    { id: 'F1', pos: 'F', at: F1_AT,                                                    label: 'pressures', labelHint: [-10, -12] },
+    { id: 'F2', pos: 'F', at: { at: 'half-wall:right', dx: -14, dy: -1 } },
   ],
 
   // Checking pressure, finishing at the ice inside the carrier — 23 degrees off

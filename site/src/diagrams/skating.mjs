@@ -261,6 +261,7 @@ const pivotTowardTheBoards = {
   title: 'Pivot toward the boards',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   // SG209, 8 November 2026: trimmed 1,046 -> 708 (746 before the safety review's "every rulebook" fix). Single host, skating.md:622 (render of

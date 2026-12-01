@@ -158,6 +158,7 @@ const areaPass = {
   title: 'Area pass into space',
   owner: 'content/technique/passing_and_receiving.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -298,6 +299,7 @@ const leadTheReceiver = {
   title: 'Leading the receiver',
   owner: 'content/technique/passing_and_receiving.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -332,7 +334,9 @@ const leadTheReceiver = {
     // reads as empty, which is a claim about a game state this diagram is not making.
     // He is 29.78 ft from the catch-point and no route goes near him.
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: 1 } },   // (87, 0)
-    { id: 'P', pos: 'F', at: LEAD_PASSER,   label: 'you' },
+    // labelHint (W642 review, 1 Dec 2026): above P. Below him, at the floored size, the puck
+    // disc was drawn over the "u" of "you".
+    { id: 'P', pos: 'F', at: LEAD_PASSER,   label: 'you', labelHint: [0, 6.5] },
     { id: 'R', pos: 'F', at: LEAD_RECEIVER, label: 'where they are now' },
   ],
 
@@ -410,6 +414,7 @@ const bankPass = {
   title: 'Bank pass around a forechecker',
   owner: 'content/technique/passing_and_receiving.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -445,12 +450,16 @@ const bankPass = {
     { id: 'G', pos: 'G', at: { at: 'crease', dx: -1 } },              // (85, 0)
     // labelHint: right of P and a little down. Unhinted, the placer put "you" directly above
     // "in the direct lane", and the two read as one opponent's two-line label (27 Oct 2026).
-    { id: 'P', pos: 'F', at: BANK_PASSER, label: 'you', labelHint: [6, -3] },
+    // W642 (1 Dec 2026): [7, -2] at the floored size. [6, -3] was refused there, and the
+    // fallback put "you" straight above "in the direct lane" again -- the misread above.
+    { id: 'P', pos: 'F', at: BANK_PASSER, label: 'you', labelHint: [7, -2] },
     // labelHint: below and right of F, with a short leader, so the words sit clear of the
     // faceoff dot. The unhinted label drifted onto the dot once P's "you" moved, and straight
     // under F ([0.5, -8.5]) the dot touched the tops of the letters; lower slots there are
-    // refused because their leader crosses the dot (27 Oct 2026).
-    { id: 'F', team: 'opp', pos: 'F', at: BANK_CHECKER, label: 'in the direct lane', labelHint: [6.5, -10] },
+    // refused because their leader crosses the dot (27 Oct 2026). W642 (1 Dec 2026): [6.5, -11]
+    // at the floored size, where the taller letters at [6.5, -10] touched the dot again; the
+    // leader still passes about 2 ft clear of it.
+    { id: 'F', team: 'opp', pos: 'F', at: BANK_CHECKER, label: 'in the direct lane', labelHint: [6.5, -11] },
     { id: 'R', pos: 'F', at: BANK_RECEIVER, label: 'your teammate' },
   ],
 

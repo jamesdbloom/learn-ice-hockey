@@ -229,6 +229,9 @@ const outOfTheMiddle = {
   title: 'Out of the middle first',
   owner: 'content/positions/center.md',
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -249,7 +252,9 @@ const outOfTheMiddle = {
 
   players: [
     { id: 'G',  pos: 'G', at: { at: 'crease', dx: 1 } },                                   // (87, 0)
-    { id: 'C',  pos: 'F', at: C_IN_THE_MIDDLE, label: 'out of the middle first' },          // (70, 6)
+    // labelHint (W642): down and left of the C on its leader. At the floored size the placer's
+    // own slot put the "t" of "first" on the puck at (73, -1), which the describe names.
+    { id: 'C',  pos: 'F', at: C_IN_THE_MIDDLE, label: 'out of the middle first', labelHint: [-19, -8] },          // (70, 6)
     // "The boards are the strong-side winger's ice." dy -2 off the half-wall datum so the
     // circle's 3.275 ft of ink tops out at 39.775 against an inner boards ink edge of
     // 42.2 at this x — x = 71 is still on the STRAIGHT boards, since the corner arc starts
@@ -473,6 +478,9 @@ const arriveBehindThePuck = {
   title: 'Arriving behind the puck',
   owner: 'content/positions/center.md',
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -560,6 +568,9 @@ const slotOptions = {
   title: 'Options from the slot',
   owner: 'content/positions/center.md',
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:

@@ -257,6 +257,15 @@ const PUCK = { at: 'point:right', dx: 12.5, dy: 13 };            // (37.5, 33)
  * and at 12 characters it struck the blue line in the first diagram and the faceoff circle
  * in the second. "carrier" is 7 and lands clear of every marking in both. Measured by
  * rendering, not by reading the placer.
+ *
+ * ⚠️ W642 (1 Dec 2026): both specs now set `labelFloor`, so labels draw at LABEL_MIN
+ * (3.95 ft, 2.21 ft a character) and the figures above are for the old 2.8 size. At the
+ * floor "beaten wide" is 24.3 ft and is placed at (29, 12.3), not (29, 14.5); it still
+ * crosses the blue line, as it did. "carrier" no longer
+ * landed clear at the floor -- the placer put it on the blue line in the first diagram
+ * and inside the faceoff circle, on a long leader, in the second -- so both carry
+ * `labelHint: [-8, 6.5]`, which puts it up and left of the carrier, clear of both markings,
+ * in the same place in both pictures.
  */
 const D_GOAL_SIDE = { at: 'point:right', dx: 22, dy: 2 };        // (47, 22)
 const D_BEATEN = { at: 'point:right', dx: 4, dy: 2 };            // (29, 22)
@@ -358,6 +367,9 @@ const forcingThemOutside = {
   title: 'Defenceman inside the carrier',
   owner: OWNER,
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   // CAPTION LENGTH, 15 September 2026. This ran to 765 words -- the longest in the
@@ -402,7 +414,9 @@ const forcingThemOutside = {
     'picture shows contact.',
 
   players: [
-    { id: 'A1', team: 'opp', pos: 'F', at: CARRIER, label: 'carrier' },
+    // labelHint (W642): up and left of the carrier, the same slot in both diagrams, clear of
+    // the blue line and the faceoff circle at the floored size. See WHAT WAS FIXED above.
+    { id: 'A1', team: 'opp', pos: 'F', at: CARRIER, label: 'carrier', labelHint: [-8, 6.5] },
     { id: 'D', pos: 'D', at: D_GOAL_SIDE, label: 'goal-side' },
     { id: 'G', pos: 'G', at: OWN_G },
   ],
@@ -421,6 +435,9 @@ const gettingBeatenWide = {
   title: 'Carrier past the defenceman',
   owner: OWNER,
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   // CAPTION LENGTH, 15 September 2026. 497 words before. The penalty-shot apparatus it
@@ -458,7 +475,9 @@ const gettingBeatenWide = {
     'Nothing in the picture shows contact.',
 
   players: [
-    { id: 'A1', team: 'opp', pos: 'F', at: CARRIER, label: 'carrier' },
+    // labelHint (W642): up and left of the carrier, the same slot in both diagrams, clear of
+    // the blue line and the faceoff circle at the floored size. See WHAT WAS FIXED above.
+    { id: 'A1', team: 'opp', pos: 'F', at: CARRIER, label: 'carrier', labelHint: [-8, 6.5] },
     { id: 'D', pos: 'D', at: D_BEATEN, label: 'beaten wide' },
     { id: 'G', pos: 'G', at: OWN_G },
   ],

@@ -120,13 +120,12 @@
  * says so in terms, so a reader does not read the empty frame as "there is nothing to
  * do here".
  *
- * ⚠️ ONE THING THE PAIR DOES NOT MATCH ON, recorded so nobody "fixes" it by hand: the
- * carrier's label sits ABOVE him in frame one and BELOW him in frame two. That is the
- * label placer, not the spec. It places greedily and reserves route samples as well as
- * glyphs, so frame one's pass route occupies the slot below the carrier and frame two's
- * empty ice does not. Both placements are legal and each is the nearest free one in its
- * own frame; forcing them to agree would mean adding something to frame two purely to
- * block a label, which is worse than the mismatch.
+ * THE CARRIER'S LABEL SITS ABOVE HIM IN BOTH FRAMES. Until W642 (1 Dec 2026) it sat
+ * above him in frame one and BELOW him in frame two: the placer is greedy and reserves
+ * route samples, so frame one's pass route took the slot below the carrier and frame
+ * two's empty ice did not. At the floored label size the below slot left "you, with the
+ * puck" only about half a foot nearer the carrier than the defender, so frame two now
+ * pins it above with a labelHint -- which also makes the pair match, at no cost.
  *
  * WHAT THE PAIR CANNOT SHOW, said in the captions rather than left silent: whether the
  * player looked. The section's fix for a drill is partly a constraint that forces a
@@ -183,6 +182,7 @@ const executionDrill = {
   title: 'Drill rep with no defender',
   owner: 'content/off-the-ice/practice_and_development.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // W602 (21 Nov 2026), caption-echo cut: "the next has a single defender added", "Taking the read
@@ -240,6 +240,7 @@ const decisionDrill = {
   title: 'Drill rep with one defender added',
   owner: 'content/off-the-ice/practice_and_development.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -266,13 +267,20 @@ const decisionDrill = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: DRILL_G },
-    { id: 'F', pos: 'F', at: DRILL_CARRIER, label: 'you, with the puck' },
+    // labelHint (W642, 1 Dec 2026): above the carrier, where frame one's placer puts the
+    // same label, so the pair differs only by the added player. Without it, once the
+    // defender's label is back at its lower-left slot, this one drops below the carrier and
+    // ends up barely nearer him than the defender. See the header.
+    { id: 'F', pos: 'F', at: DRILL_CARRIER, label: 'you, with the puck', labelHint: [0, 11.3] },
     { id: 'F', pos: 'F', at: DRILL_TARGET, label: 'at the net front' },
     // A circle again, for the same reason: the section says only "a passive defender"
     // and names no position, so the shape is forced by the notation rather than chosen.
     // labelHint: moves this label off a neighbour's label, where the two stacked and read
-    // as one player's two-line label (label audit, 27 Oct 2026).
-    { id: 'F', team: 'opp', pos: 'F', at: DRILL_DEFENDER, label: 'takes one option', labelHint: [-13.5, -6] },
+    // as one player's two-line label (label audit, 27 Oct 2026). W642 (1 Dec 2026): at the
+    // floored size the old [-13.5, -6] no longer fit and the placer refused it, dropping
+    // the label onto the carrier's side of this glyph, nearer the carrier; [-17, -7] is
+    // the same lower-left slot widened for the larger type.
+    { id: 'F', team: 'opp', pos: 'F', at: DRILL_DEFENDER, label: 'takes one option', labelHint: [-17, -7] },
   ],
 
   routes: [],

@@ -246,6 +246,7 @@ const whoCanSeeIt = {
   title: 'Who sees the danger and calls it',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   // ⚠️ W34 TRIM, 495 → ~170 words. Cut, because both hosts already carry it

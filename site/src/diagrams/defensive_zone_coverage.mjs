@@ -313,6 +313,7 @@ const theHouse = {
   owner: 'content/systems/defensive_zone_coverage.md',
   half: true,
   width: 900,
+  labelFloor: true,
 
   // ⚠️ SHORTENED to the owner's 25-50 word caption target, 15 September 2026.
   // What was cut is carried by the prose and the ```facts block around the marker,
@@ -357,6 +358,7 @@ const collapseCorner = {
   owner: 'content/systems/defensive_zone_coverage.md',
   half: true,
   width: 900,
+  labelFloor: true,
 
   // ✂️ CUT 18 November 2026 (W456, owner priority: readable beats defendable; captions target
   // 25-50 words). 254 words -> see the W456 record. This caption carried the whole book-by-book
@@ -442,6 +444,8 @@ const collapseCorner = {
     // puck carrier deep in the strong-side corner, and the puck disc is drawn at
     // his stick. This is how positions.mjs closed the identical defect in its own
     // corner cluster.
+    // W642 (labelFloor) re-tested with this frame's "on the puck" removed (below): 'carrier'
+    // and 'puck carrier' both still land beside the half-wall forward, not him.
     { id: 'F', team: 'opp', pos: 'F', at: OPP_CARRIER },
     { id: 'F', team: 'opp', pos: 'F', at: OPP_SUPPORT },
     { id: 'F', team: 'opp', pos: 'F', at: OPP_NETFRONT },
@@ -451,11 +455,23 @@ const collapseCorner = {
     // Ours. Ids are the positions the section names — it never uses F1/F2/F3 in
     // this document, so neither does the diagram.
     { id: 'G', pos: 'G', at: OUR_G },
-    { id: 'D', pos: 'D', at: D_ON_PUCK,   label: 'on the puck' },
-    { id: 'D', pos: 'D', at: D_GOALMOUTH, label: 'the goalmouth' },
-    { id: 'C', pos: 'F', at: 'high-slot', label: 'leaves the high slot' },
-    { id: 'W', pos: 'F', at: W_STRONG_PT, label: 'holds the point' },
-    { id: 'W', pos: 'F', at: W_WEAK_PT,   label: 'still on their point' },
+    // UNLABELLED IN THIS FRAME ONLY (W642, labelFloor). At the floored size "on the puck" has
+    // no slot that reads as his: every one the placer honours is nearer the opposition
+    // forward on the half-wall, because the centre's route takes the ice below him, and the
+    // phrase will not wrap ("on the" would dangle). A label beside the wrong player teaches
+    // the wrong role (W405), so it goes. The describe says "the strong-side defenceman on the
+    // puck", the section's table says "On the puck", and frame two labels the same glyph.
+    { id: 'D', pos: 'D', at: D_ON_PUCK },
+    // W642 labelHints (labelFloor). Auto-placed at the floored size, "leaves the high slot"
+    // hung under C nearer the goalmouth D (as it already did at HEAD) and both wingers' labels
+    // tied with the opposing D beside them. Each now sits clear of every other glyph: the
+    // goalmouth centred under its own D (below-left at x 74 it sat under the net-front forward
+    // at x 76 and read as his at 400 px; diagram review), the centre's two lines to his left, the wingers' two lines
+    // beside and below them.
+    { id: 'D', pos: 'D', at: D_GOALMOUTH, label: 'the goalmouth', labelHint: [0, -10] },
+    { id: 'C', pos: 'F', at: 'high-slot', label: 'leaves the high slot', labelHint: [-18, -4], labelWrap: true },
+    { id: 'W', pos: 'F', at: W_STRONG_PT, label: 'holds the point', labelHint: [14, -6], labelWrap: true },
+    { id: 'W', pos: 'F', at: W_WEAK_PT,   label: 'still on their point', labelHint: [9, -12], labelWrap: true },
   ],
 
   // One route only, because only one thing happens in this frame. Bowed so the
@@ -484,6 +500,7 @@ const collapseHighSlot = {
   owner: 'content/systems/defensive_zone_coverage.md',
   half: true,
   width: 900,
+  labelFloor: true,
 
   caption:
     // ⚠️ SELF-CONTAINED ON PURPOSE. This read 'The same low zone collapse a beat later',
@@ -538,23 +555,26 @@ const collapseHighSlot = {
     { id: 'F', team: 'opp', pos: 'F', at: OPP_SUPPORT },
     { id: 'F', team: 'opp', pos: 'F', at: OPP_NETFRONT },
     { id: 'D', team: 'opp', pos: 'D', at: 'point:right' },
-    { id: 'D', team: 'opp', pos: 'D', at: 'point:left',  label: 'briefly unmarked' },
+    { id: 'D', team: 'opp', pos: 'D', at: 'point:left',  label: 'briefly unmarked', labelHint: [-9, -10], labelWrap: true },
 
     { id: 'G', pos: 'G', at: OUR_G },
-    { id: 'D', pos: 'D', at: D_ON_PUCK,   label: 'on the puck' },
-    { id: 'D', pos: 'D', at: D_GOALMOUTH, label: 'the goalmouth' },
+    // W642 labelHints (labelFloor). "on the puck" below its D, so it no longer sits on the
+    // same row as "second body" and read on with it as one phrase; "the goalmouth" centred
+    // under its own D (below-left, it sat under the net-front forward and read as his; diagram
+    // review).
+    { id: 'D', pos: 'D', at: D_ON_PUCK,   label: 'on the puck', labelHint: [0, -10] },
+    { id: 'D', pos: 'D', at: D_GOALMOUTH, label: 'the goalmouth', labelHint: [0, -10] },
     // The centre finishes where frame one's route ended. If these two ever
     // disagree the pair stops being a pair.
     { id: 'C', pos: 'F', at: C_IN_CORNER, label: 'second body' },
-    // labelHints (W403). "holds their point": the placer's slot above him put the blue
-    // line through "holds"; moved right so the words start inside the zone. "collapsed
-    // into the high slot": the slot above him laid the words along the bottom arc of the
-    // upper faceoff circle, and there is no room between his glyph and that arc for the
-    // placer's line box, and his own 7x8 reserve rules out his row. Hung down and to the
-    // left on a leader instead, between his glyph and the lower circle's top, ending short
-    // of the circle's hash mark at x 66.2 and clear of the net-front forward and the blue line.
-    { id: 'W', pos: 'F', at: W_STRONG_PT, label: 'holds their point', labelHint: [7, 8] },
-    { id: 'W', pos: 'F', at: 'high-slot', label: 'collapsed into the high slot', labelHint: [-21, -5.75] },
+    // labelHints (W403, re-tuned W642 for labelFloor). "holds their point": two lines above
+    // and right of him, so the words start inside the zone rather than on the blue line.
+    // "collapsed into the high slot": the slot above him lays the words along the bottom arc
+    // of the upper faceoff circle, and his own 7x8 reserve rules out his row at one line. Two
+    // lines to his left, level with him, clear of both circles, the net-front forward and the
+    // blue line.
+    { id: 'W', pos: 'F', at: W_STRONG_PT, label: 'holds their point', labelHint: [9, 12], labelWrap: true },
+    { id: 'W', pos: 'F', at: 'high-slot', label: 'collapsed into the high slot', labelHint: [-21, 0], labelWrap: true },
   ],
 
   puck: OPP_PUCK,
@@ -574,6 +594,7 @@ const walkDownZone = {
   owner: 'content/systems/defensive_zone_coverage.md',
   half: true,
   width: 900,
+  labelFloor: true,
 
   // ⚠️ "the next diagram shows theirs" IS GONE, and not only for length. This caption
   // is borrowed into off-the-ice/how_to_watch_hockey.md; the pair happens to be
@@ -602,25 +623,23 @@ const walkDownZone = {
     'point. Two numbered routes: one, the walk-down; two, the winger following and stopping.',
 
   players: [
-    // labelHint: just above the D and 2 ft out, close enough to need no leader. A leader here
-    // either ran down the blue line or crossed the puck, where a dashed line reads as a pass
-    // (diagram review, 27 Oct 2026). Raised 6.5 -> 7.2: at 6.5 the descender line of the words
-    // sat exactly on the top edge of route tag 1 (25.9 ft both). A `badge` move cannot clear
-    // it — further along the carry rises and the tag rises with it, nearer the start it lands
-    // on the puck, and on the right of travel it lands on the winger or on tag 2. At 7.2 there is 0.7 ft of
-    // air and the label is still drawn without a leader.
-    { id: 'D', team: 'opp', pos: 'D', at: WD_FROM, label: 'walks down from the point', labelHint: [2, 7.2] },
+    // labelHint: just above the D, close enough to need no leader. A leader here either ran
+    // down the blue line or crossed the puck, where a dashed line reads as a pass (diagram
+    // review, 27 Oct 2026). W642 (labelFloor): two lines at [0, 10], so the lower line clears
+    // route tag 1 and the puck; the old one-line [2, 7.2] slot no longer fits at the floored size.
+    { id: 'D', team: 'opp', pos: 'D', at: WD_FROM, label: 'walks down from the point', labelHint: [0, 10], labelWrap: true },
     { id: 'D', team: 'opp', pos: 'D', at: 'point:left' },
     { id: 'F', team: 'opp', pos: 'F', at: 'corner:right' },
     { id: 'F', team: 'opp', pos: 'F', at: OPP_NETFRONT },
     { id: 'F', team: 'opp', pos: 'F', at: 'half-wall:left' },
 
     { id: 'G', pos: 'G', at: OUR_G },
-    { id: 'D', pos: 'D', at: D_GOALMOUTH,        label: 'net front' },
-    { id: 'D', pos: 'D', at: { at: 'slot', dy: 7 }, label: 'low slot' },
-    { id: 'C', pos: 'F', at: 'high-slot',        label: 'high slot' },
+    // W642 labelHints (labelFloor): each label beside its own player, nearer it than any other.
+    { id: 'D', pos: 'D', at: D_GOALMOUTH,        label: 'net front', labelHint: [3, -8] },
+    { id: 'D', pos: 'D', at: { at: 'slot', dy: 7 }, label: 'low slot', labelHint: [0, 8] },
+    { id: 'C', pos: 'F', at: 'high-slot',        label: 'high slot', labelHint: [-15, 0] },
     { id: 'W', pos: 'F', at: WD_WINGER,          label: 'follows a few feet, stops' },
-    { id: 'W', pos: 'F', at: W_WEAK_PT,          label: 'weak-side point' },
+    { id: 'W', pos: 'F', at: W_WEAK_PT,          label: 'weak-side point', labelHint: [6, -10], labelWrap: true },
   ],
 
   // Numbered because the order is the read: he walks, and only then does the
@@ -651,6 +670,7 @@ const walkDownMan = {
   owner: 'content/systems/defensive_zone_coverage.md',
   half: true,
   width: 900,
+  labelFloor: true,
 
   // ⚠️ OPENED "The same walk-down under man-on-man". This caption is borrowed into
   // off-the-ice/how_to_watch_hockey.md, and "the same" is one of the exact words the
@@ -682,14 +702,11 @@ const walkDownMan = {
     'point. Two numbered routes: one, the walk-down; two, the winger going with the carrier.',
 
   players: [
-    // labelHint: just above the D and 2 ft out, close enough to need no leader. A leader here
-    // either ran down the blue line or crossed the puck, where a dashed line reads as a pass
-    // (diagram review, 27 Oct 2026). Raised 6.5 -> 7.2: at 6.5 the descender line of the words
-    // sat exactly on the top edge of route tag 1 (25.9 ft both). A `badge` move cannot clear
-    // it — further along the carry rises and the tag rises with it, nearer the start it lands
-    // on the puck, and on the right of travel it lands on the winger or on tag 2. At 7.2 there is 0.7 ft of
-    // air and the label is still drawn without a leader.
-    { id: 'D', team: 'opp', pos: 'D', at: WD_FROM, label: 'walks down from the point', labelHint: [2, 7.2] },
+    // labelHint: just above the D, close enough to need no leader. A leader here either ran
+    // down the blue line or crossed the puck, where a dashed line reads as a pass (diagram
+    // review, 27 Oct 2026). W642 (labelFloor): two lines at [0, 10], so the lower line clears
+    // route tag 1 and the puck; the old one-line [2, 7.2] slot no longer fits at the floored size.
+    { id: 'D', team: 'opp', pos: 'D', at: WD_FROM, label: 'walks down from the point', labelHint: [0, 10], labelWrap: true },
     { id: 'D', team: 'opp', pos: 'D', at: 'point:left' },
     { id: 'F', team: 'opp', pos: 'F', at: 'corner:right' },
     { id: 'F', team: 'opp', pos: 'F', at: OPP_NETFRONT },
@@ -707,8 +724,11 @@ const walkDownMan = {
     // edge, which the render does not show (the real text ends short of it).
     // W587: [-9, -8] (1 ft further left) clears the arc in check_label_paint as well -- dot still
     // clear (letter tops ~2 ft below it), leader to its D.
-    { id: 'D', pos: 'D', at: { at: 'corner:right', dy: -8 }, label: 'on the corner', labelHint: [-9, -8] },
-    { id: 'D', pos: 'D', at: D_GOALMOUTH,                    label: 'on the net front', labelHint: [-6, -8] },
+    // W642 (labelFloor): "on the corner" [-6, -8], directly under its D with no leader, letter
+    // tops still clear of the dot. "on the net front" in two lines at [0, -12], under its D; one
+    // line at [-6, -8] or [-10, -8] pushed "on the third forward" onto the lower faceoff dot.
+    { id: 'D', pos: 'D', at: { at: 'corner:right', dy: -8 }, label: 'on the corner', labelHint: [-6, -8] },
+    { id: 'D', pos: 'D', at: D_GOALMOUTH,                    label: 'on the net front', labelHint: [0, -12], labelWrap: true },
     // "The centre takes the third forward, often the one supporting on the wall or
     // in the slot" (:229 and :235, which read identically). BOTH locations, and the
     // quote here used to stop at "on the wall." with a full stop the document does
@@ -720,9 +740,14 @@ const walkDownMan = {
     // SG165 labelHint: up-left of C as before, 2.3 ft further left so the words end short of the faceoff dot.
     // W558 labelHint (20 Nov 2026): [-14.3, 6] put the words over the faceoff dot and across the
     // circle. [-20, -8] sits them below-left of the circle, clear of all paint, with a leader to C.
-    { id: 'C', pos: 'F', at: { at: 'half-wall:left', dy: 8 }, label: 'on the third forward', labelHint: [-20, -8] },
-    { id: 'W', pos: 'F', at: WD_WINGER,                       label: 'goes with the carrier', labelHint: [10, -7.5] },
-    { id: 'W', pos: 'F', at: W_WEAK_PT,                       label: 'on the other D', labelHint: [4, -10.5] },
+    // W642 (labelFloor): at the floored size that slot read nearer the opposition forward on the
+    // wall than C (as it already did at HEAD). With "on the other D" below its W it also sat
+    // 0.7 em under that label and the two read as one stacked block. So "on the other D" goes
+    // ABOVE its W ([12, 8]) and this label is held to one line (`labelWrap: false`): the placer
+    // then puts it level with C on a short leader, nearer C than the wall forward (diagram review).
+    { id: 'C', pos: 'F', at: { at: 'half-wall:left', dy: 8 }, label: 'on the third forward', labelWrap: false },
+    { id: 'W', pos: 'F', at: WD_WINGER,                       label: 'goes with the carrier', labelHint: [3, -8] },
+    { id: 'W', pos: 'F', at: W_WEAK_PT,                       label: 'on the other D', labelHint: [12, 8] },
   ],
 
   numbered: true,
@@ -791,6 +816,7 @@ const boxPlusOne = {
   owner: 'content/systems/defensive_zone_coverage.md',
   half: true,
   width: 900,
+  labelFloor: true,
 
   // ⚠️ THREE THINGS SURVIVED THE CUT ON PURPOSE and are most of the length: the
   // "one of several" framing (this module's own rule — a picture is the most
@@ -828,8 +854,9 @@ const boxPlusOne = {
 
   players: [
     // W558 labelHint (20 Nov 2026): the auto slot ran the words ALONG the faceoff circle's top arc
-    // (check_label_paint --severe). [-13, -2] sits them inside the circle beside the puck, no leader.
-    { id: 'F', team: 'opp', pos: 'F', at: 'corner:right',                 label: 'puck carrier', labelHint: [-13, -2] },
+    // (check_label_paint --severe). W642 (labelFloor): [-13, -2] no longer fits and fell back onto
+    // that arc; [-21, 0] sits the words level with him, above the circle, on a leader.
+    { id: 'F', team: 'opp', pos: 'F', at: 'corner:right',                 label: 'puck carrier', labelHint: [-21, 0] },
     // Outside the box, not inside it. At dy -8 he stood on the wrong side of the
     // box's own edge, so the picture showed the structure already beaten.
     { id: 'F', team: 'opp', pos: 'F', at: { at: 'slot', dx: -3, dy: -11 } },
@@ -843,7 +870,9 @@ const boxPlusOne = {
     // says where the low pair stand.
     { id: 'D',  pos: 'D', at: BOX_LOW_R },
     { id: 'D',  pos: 'D', at: BOX_LOW_L },
-    { id: 'F',  pos: 'F', at: BOX_HIGH_R, label: '29 ft below the blue line' },
+    // W642 (labelFloor): two lines to his left, outside the box; one line beside him reached
+    // the +1 and the faceoff dot.
+    { id: 'F',  pos: 'F', at: BOX_HIGH_R, label: '29 ft below the blue line', labelHint: [-12, -10], labelWrap: true },
     { id: 'F',  pos: 'F', at: BOX_HIGH_L },
     // "the fifth player, the '+1', is the only one who chases the puck". Which of
     // the five it is changes with the puck — the section says the role "passes to
@@ -852,7 +881,9 @@ const boxPlusOne = {
     // [-8, -7] sits it inside the circle below-left of the +1, off the goal line, leader to the +1
     // (it still crosses the arc's right edge -- no honoured slot clears it). Follow-up: [-8, -8], one foot
     // lower, so the faceoff dot at (69, 22) no longer touches the letter tops.
-    { id: '+1', pos: 'F', at: { at: 'corner:right', dy: -8 }, label: 'the only one chasing', labelHint: [-8, -8] },
+    // W642 (labelFloor): one line at [-8, -8] read nearer the puck carrier than the +1. Two lines
+    // directly below the +1 at [-3, -10], clear of the faceoff dot.
+    { id: '+1', pos: 'F', at: { at: 'corner:right', dy: -8 }, label: 'the only one chasing', labelHint: [-3, -10], labelWrap: true },
   ],
 
   // ⚠️ WAS (80, 31): 3.606 ft from the carrier's centre against 3.275 ft of ink,
@@ -882,6 +913,7 @@ const collapsingBox = {
   owner: 'content/systems/defensive_zone_coverage.md',
   half: true,
   width: 900,
+  labelFloor: true,
 
   // ⚠️ THE FOUR USE CASES BECAME TWO PLUS "in spots". Listing two of four with a bare
   // "or" would have read as the complete list; "in spots" says it is not, and the
@@ -920,7 +952,8 @@ const collapsingBox = {
     { id: 'F', team: 'opp', pos: 'F', at: { at: 'behind-net', dy: 6 } },
     { id: 'F', team: 'opp', pos: 'F', at: 'corner:right' },
     { id: 'F', team: 'opp', pos: 'F', at: 'half-wall:left' },
-    { id: 'D', team: 'opp', pos: 'D', at: 'point:right', label: 'unmarked at the point' },
+    // W642 (labelFloor): two lines below-right of him, off the blue line.
+    { id: 'D', team: 'opp', pos: 'D', at: 'point:right', label: 'unmarked at the point', labelHint: [12, -10], labelWrap: true },
     { id: 'D', team: 'opp', pos: 'D', at: 'point:left' },
 
     { id: 'G', pos: 'G', at: OUR_G },
@@ -934,7 +967,10 @@ const collapsingBox = {
     // 1.72 ft of white — and 1606 against the edge, so 1.38 ft of halo clearance.
     { id: 'F', pos: 'F', at: { at: 'slot', dx: -2, dy: 10 } },
     { id: 'F', pos: 'F', at: { at: 'slot', dx: -2, dy: -10 } },
-    { id: 'F', pos: 'F', at: 'high-slot', label: 'all five inside the house' },
+    // W642 (labelFloor): two lines to his left, across the house's far edge, on a leader.
+    // The house has no room for the words between the five glyphs, and the auto slot hung them
+    // under him, nearer the low forward than their own (as it already did at HEAD).
+    { id: 'F', pos: 'F', at: 'high-slot', label: 'all five inside the house', labelHint: [-22, -6], labelWrap: true },
   ],
 
   puck: { at: 'behind-net', dx: -3.5, dy: 10 },
@@ -958,6 +994,7 @@ const overload = {
   owner: 'content/systems/defensive_zone_coverage.md',
   half: true,
   width: 900,
+  labelFloor: true,
 
   // ⚠️ THE DISCLOSURE IS 26 OF THESE WORDS AND IS THE POINT OF THE SENTENCE IT SITS
   // IN. "Some teams use it as their base, others as a situational squeeze" is a claim
@@ -998,10 +1035,12 @@ const overload = {
     'post, crossing the slot in front of the crease.',
 
   players: [
-    { id: 'F', team: 'opp', pos: 'F', at: 'half-wall:right', label: 'puck carrier' },
+    // W642 (labelFloor): "carrier", the section's own word ("squeezing the carrier"), beside him
+    // on the boards. "puck carrier" at the floored size reached as near our high winger as him.
+    { id: 'F', team: 'opp', pos: 'F', at: 'half-wall:right', label: 'carrier', labelHint: [-12, 0] },
     { id: 'F', team: 'opp', pos: 'F', at: 'corner:right' },
     { id: 'F', team: 'opp', pos: 'F', at: { at: 'goalmouth', dx: -2, dy: -8 },
-      label: 'nobody on the far post' },
+      label: 'nobody on the far post', labelHint: [-18, -6], labelWrap: true },
     { id: 'D', team: 'opp', pos: 'D', at: 'point:right' },
     { id: 'D', team: 'opp', pos: 'D', at: 'point:left' },
 
@@ -1021,7 +1060,7 @@ const overload = {
     { id: 'C', pos: 'F', at: { at: 'faceoff-dot:right', dx: -4, dy: 2 } },
     { id: 'W', pos: 'F', at: { at: 'top-of-circle:right', dx: 2, dy: 8 } },
     { id: 'W', pos: 'F', at: { at: 'faceoff-dot:right', dx: -8, dy: -8 },
-      label: 'all five on the puck side' },
+      label: 'all five on the puck side', labelHint: [-12, -10], labelWrap: true },
   ],
 
   routes: [

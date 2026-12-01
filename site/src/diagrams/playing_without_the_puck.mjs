@@ -69,6 +69,10 @@ const stickLaneBodyNet = {
   title: 'Stick in the lane, body goal side',
   owner: 'content/hockey-iq/playing_without_the_puck.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ SHORTENED to the owner's 25-50 word target, 15 September 2026. KEPT: the
@@ -117,8 +121,9 @@ const stickLaneBodyNet = {
   players: [
     { id: 'G', pos: 'G', at: 'crease' },
     { id: 'P', team: 'opp', pos: 'F', at: D1_PUCK, label: 'the puck carrier' },
-    // SG165 labelHint: under M, 2.5 ft right so the words clear the faceoff dot.
-    { id: 'M', team: 'opp', pos: 'F', at: D1_MAN,  label: 'your man', labelHint: [2.5, -10.8] },
+    // SG165 labelHint: under M, clear of the faceoff dot. W642: [2.5, -10.8] laid the
+    // floored words across the dot; [0, -9] sits them between M and the dot, clear of both.
+    { id: 'M', team: 'opp', pos: 'F', at: D1_MAN,  label: 'your man', labelHint: [0, -9] },
     // A triangle, because this document's own by-position table gives the
     // defenceman "net-front coverage, stick in the lane" as his off-puck job.
     { id: 'D', pos: 'D', at: D1_YOU, label: 'you, net-side' },
@@ -174,6 +179,10 @@ const loosePuckWhoGoes = {
   title: 'Who goes to a loose puck',
   owner: 'content/hockey-iq/playing_without_the_puck.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ DELIBERATELY OVER THE 25-50 WORD TARGET. Cut from 319 words to about 215 on
@@ -256,13 +265,13 @@ const loosePuckWhoGoes = {
     // merged with the net-front defender it sits seven feet from.
     { id: 'G', pos: 'G', at: { at: 'crease', dy: 2.5 } },
     { id: 'F', pos: 'F', at: D2_GOER, label: 'goes hard' },
-    // labelHint: level with the player, out to the left along the boards, with NO leader —
-    // the words end about 3 ft short of the glyph, far nearer it than any other player. The
-    // half-wall spot sits 1.5 ft outside the top of the faceoff circle, so every slot below
-    // or below-left drew a leader running beside the arc for its whole visible length (the
-    // earlier [-13.5, -9] lay within about 1.2 ft of it); a label level with the player needs no
-    // line to cross the circle at all. Measured in the built SVG, 27 Oct 2026.
-    { id: 'F', pos: 'F', at: 'half-wall:right', label: 'boards-side support', labelHint: [-18.5, -1] },
+    // labelHint: to the left along the boards, clear of the faceoff circle. The half-wall
+    // spot sits 1.5 ft outside the top of the circle, so every slot below or below-left drew a
+    // leader running beside the arc (the earlier [-13.5, -9] lay within about 1.2 ft of it).
+    // W642: at the floored size the one-line [-18.5, -1] was refused, and the one-line slot
+    // that still fits runs its first word onto the blue line; two lines ("boards-side" over
+    // "support") on a short leader up to the glyph sit between the blue line and the circle.
+    { id: 'F', pos: 'F', at: 'half-wall:right', label: 'boards-side support', labelHint: [-20, -4], labelWrap: true },
     // Triangle at the net front: this document's by-position table gives net-front
     // coverage to the defenceman, and the glossary's standard coverage puts the
     // weak-side defenceman there. Three and a half feet off the net-front node and
@@ -312,6 +321,10 @@ const unmarkedNotAvailable = {
   title: 'Unmarked but not available',
   owner: 'content/hockey-iq/playing_without_the_puck.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -350,13 +363,15 @@ const unmarkedNotAvailable = {
   players: [
     { id: 'P', pos: 'F', at: D3_CARRIER, label: 'the carrier' },
     // labelHint (W403): low and to his left. The slot under him laid the words along the
-    // top of the lower faceoff circle.
-    { id: 'R', pos: 'F', at: D3_RECEIVER, label: 'unmarked, unavailable', labelHint: [-20, -5.5] },
+    // top of the lower faceoff circle. W642: [-20, -5.5] was refused at the floored size and
+    // the fallback ran the words along that arc and a red line; [-21.5, -7.5] is the same slot.
+    { id: 'R', pos: 'F', at: D3_RECEIVER, label: 'unmarked, unavailable', labelHint: [-21.5, -7.5] },
     // "a defenceman's stick lying flat across the only line" — the section's word,
     // so a triangle.
     // labelHint: moves this label off a neighbour's label, where the two stacked and read
-    // as one player's two-line label (label audit, 27 Oct 2026).
-    { id: 'D', team: 'opp', pos: 'D', at: D3_BLOCKER, label: 'stick flat in the lane', labelHint: [-15, 6] },
+    // as one player's two-line label (label audit, 27 Oct 2026). W642: [-15, 6] was refused at
+    // the floored size and the fallback stacked it under "the carrier" again; [-14, 6.5].
+    { id: 'D', team: 'opp', pos: 'D', at: D3_BLOCKER, label: 'stick flat in the lane', labelHint: [-14, 6.5] },
   ],
 
   puck: { at: 'half-wall:right', dx: -3.5, dy: -3 },
@@ -398,6 +413,10 @@ const screenSightline = {
   title: 'Screening the goalie’s sightline',
   owner: 'content/hockey-iq/playing_without_the_puck.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -501,7 +520,9 @@ const screenSightline = {
     // defenceman the offensive blue line. Which of your players holds the puck
     // there is not the section's subject, and the caption does not make it one.
     { id: 'D', pos: 'D', at: D4_POINT },
-    { id: 'S', pos: 'F', at: D4_SCREEN, label: 'the screen' },
+    // labelHint (W642): level with S on its left, no leader. The placer's slot under S sat
+    // nearer the goaltender than S at the floored size.
+    { id: 'S', pos: 'F', at: D4_SCREEN, label: 'the screen', labelHint: [-15, -2] },
   ],
 
   puck: { at: 'point:right', dx: 3, dy: -1.5 },
@@ -549,6 +570,10 @@ const widthMakesTheMiddle = {
   title: 'Width and the middle lane',
   owner: 'content/hockey-iq/playing_without_the_puck.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // CUT, and it was the hardest call here: "if both wingers drift inside to look busy,
@@ -578,11 +603,15 @@ const widthMakesTheMiddle = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: 'crease' },
-    { id: 'F', pos: 'F', at: D5_CARRIER, label: 'drives the middle' },
+    // labelHint (W642): two lines under the carrier and a little up-ice, so neither line
+    // reaches back onto the blue line he has just crossed.
+    { id: 'F', pos: 'F', at: D5_CARRIER, label: 'drives the middle', labelHint: [5, -9], labelWrap: true },
     // labelHints: tight to each winger on the middle side, no leader; the placer's own slots
-    // put a neutral-zone dot inside the words (faceoff-dot census, 27 Oct 2026).
-    { id: 'F', pos: 'F', at: D5_WIDE_R, label: 'holds width', labelHint: [0, -6] },
-    { id: 'F', pos: 'F', at: D5_WIDE_L, label: 'holds width', labelHint: [0, 6] },
+    // put a neutral-zone dot inside the words (faceoff-dot census, 27 Oct 2026). W642: at the
+    // floored size the words are about as wide as the 25 ft between the red and blue lines,
+    // so they are centred between the two lines (x 12.5) rather than under the winger.
+    { id: 'F', pos: 'F', at: D5_WIDE_R, label: 'holds width', labelHint: [-4.5, -6.5] },
+    { id: 'F', pos: 'F', at: D5_WIDE_L, label: 'holds width', labelHint: [-4.5, 6.5] },
     // Twenty-one feet inside their wingers, twenty-six feet apart. Wide enough that
     // the middle lane is visibly the widest thing on the picture, which is the
     // section's claim, and not so wide that the pair has abandoned the middle
@@ -692,6 +721,10 @@ const driveTheNetBefore = {
   title: 'Driving the net, first frame',
   owner: 'content/hockey-iq/playing_without_the_puck.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // ✂️ W459 (18 November 2026), 178 -> 140 words. Single host, playing_without_the_puck.md
@@ -730,9 +763,13 @@ const driveTheNetBefore = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D', team: 'opp', pos: 'D', at: D6_D_HIGH, label: 'high, in the slot' },
+    // labelHint (W642): below and up-ice of the defenceman. The placer's slot under him sat
+    // nearer the goaltender than him.
+    { id: 'D', team: 'opp', pos: 'D', at: D6_D_HIGH, label: 'high, in the slot', labelHint: [-11, -8] },
     { id: 'F', pos: 'F', at: D6_DRIVE_FROM, label: 'drives the net' },
-    { id: 'F', pos: 'F', at: D6_LATE_START, label: 'the late man' },
+    // labelHint (W642): under the late man and toward the net, so the words clear the blue
+    // line and the neutral-zone dot the placer's slot laid them across.
+    { id: 'F', pos: 'F', at: D6_LATE_START, label: 'the late man', labelHint: [8, -8] },
   ],
 
   routes: [
@@ -749,6 +786,10 @@ const driveTheNetAfter = {
   title: 'Driving the net, second frame',
   owner: 'content/hockey-iq/playing_without_the_puck.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ OPENED "The same drive a beat later". The pair is adjacent in this diagram's only
@@ -789,7 +830,10 @@ const driveTheNetAfter = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D', team: 'opp', pos: 'D', at: D6_D_LOW, label: 'pulled low' },
+    // labelHint (W642): to his right, toward the goal line. The placer's slot above him laid
+    // the floored words across the faceoff dot, which the caption names as the bottom of the
+    // high slot, and read nearer the unlabelled driver than him; this slot reads as his.
+    { id: 'D', team: 'opp', pos: 'D', at: D6_D_LOW, label: 'pulled low', labelHint: [9, 6.5] },
     // Where frame one's route ended. If these two ever disagree the pair stops
     // being a pair. Deliberately unlabelled: the two labels this frame carries are
     // the two things it teaches, and a third one down here had nowhere to go — the
@@ -903,6 +947,10 @@ const legalRouteThroughTraffic = {
   title: 'Your route past a teammate',
   owner: 'content/hockey-iq/playing_without_the_puck.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -982,17 +1030,20 @@ const legalRouteThroughTraffic = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    // W611 labelHint (21 Nov 2026): "you" crossed the circle arc. [0, -6] sits it directly below the player, clear of paint.
-    { id: 'F', pos: 'F', at: D8_YOU, label: 'you', labelHint: [0, -6] },
-    // labelHint (W403): two feet higher than the placer's slot, so the words clear the top
-    // of the circle he stands in instead of running along it.
-    { id: 'F', pos: 'F', at: D8_MATE, label: 'standing still', labelHint: [0, 13.2] },
+    // W611 labelHint (21 Nov 2026): "you" crossed the circle arc. W642: [0, -6] (directly
+    // below) is refused at the floored size; [-7, -4] sits it below-left, clear of paint.
+    { id: 'F', pos: 'F', at: D8_YOU, label: 'you', labelHint: [-7, -4] },
+    // labelHint (W403): clear of the top of the circle he stands in. W642: the old [0, 13.2]
+    // put the floored words nearer the goaltender than him; [-11, 8] is up and up-ice of him.
+    { id: 'F', pos: 'F', at: D8_MATE, label: 'standing still', labelHint: [-11, 8] },
     // A role letter rather than a position, and a circle rather than a triangle:
     // the section says only "your check", "a defender", "a chaser", and the
     // published key states that the letters inside a glyph are roles, not
     // positions. Diagram 1 above gives the opposition role letters for the same
     // reason — this document kills the F1/F2 inference in terms.
-    { id: 'CH', team: 'opp', pos: 'F', at: D8_CHECK, label: 'your check' },
+    // labelHint (W642): two lines to his right, toward the goal line, so the words do not
+    // sit over your teammate standing still beside him.
+    { id: 'CH', team: 'opp', pos: 'F', at: D8_CHECK, label: 'your check', labelHint: [10, 3], labelWrap: true },
   ],
 
   routes: [

@@ -215,6 +215,7 @@ const theSlot = {
   title: 'The slot',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -255,6 +256,7 @@ const theHighSlot = {
   title: 'The high slot',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -292,6 +294,7 @@ const theLowSlot = {
   title: 'The low slot',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -328,6 +331,7 @@ const theGoalmouth = {
   title: 'The goalmouth',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -353,6 +357,15 @@ const theGoalmouth = {
         { at: 'goal-line', dy: -CREASE_HALF_WIDTH },
       ],
       label: 'goalmouth',
+      // labelDx/labelDy (W642, 1 Dec 2026, `labelFloor`): at the vertex mean (86, 0) the bold
+      // word (~20 ft at the floor size) is far wider than this 6 ft box and covered it, the
+      // crease and the net, leaving a sliver of the "small shaded box" the caption promises.
+      // Moved straight out in front of the box, toward the slot, level with it and ending just
+      // short of its dashed edge, so the whole box shows and the word reads as its name. It
+      // sits on unshaded ice: this diagram shades no low slot, so nothing else claims it.
+      // Label only; the polygon is unchanged.
+      labelDx: -14.5,
+      labelDy: -1.4,
     },
   ],
 };
@@ -366,6 +379,7 @@ const pointAndHalfWall = {
   title: 'The point and the half-wall',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -388,10 +402,20 @@ const pointAndHalfWall = {
     // "the right-hand winger". 'right' is the TOP of the picture, and attacking the net at
     // the right a player's LEFT hand is the top wall — so the describe now says "at the top
     // of the picture". No glyph moved; the labels name no side.
-    { id: 'D', pos: 'D', at: 'point:right', label: 'the point' },
+    // labelHints (W642, 1 Dec 2026, `labelFloor`): unhinted at the floor size "the point" sat
+    // under its D ACROSS the blue line, and "the half-wall" inside the faceoff circle with the
+    // circle's arc through its first and last letters. "the point" [14, 0] sits beside its D on
+    // the ice just inside the blue line, which is §5's own definition of the point (the placer
+    // refuses [12.5, 0]). "the half-wall" [0, -12] sits inside the top of the circle, over the
+    // dot, on a short leader: HEAD's design at the new size, clear of the arc ([0, -9] lets the
+    // arc cut the letters). ⚠️ NOT beside the W along the boards: [-18, 0] was tried and laid the
+    // words over x 38-64, the stretch between the point and the dot, which rink_map.md says is
+    // NOT the half-wall ("roughly level with the faceoff dot"; "Half-wall is not the point").
+    // The picture exists to prevent that conflation, so the label stays level with the dot.
+    { id: 'D', pos: 'D', at: 'point:right', label: 'the point', labelHint: [14, 0] },
     { id: 'D', pos: 'D', at: 'point:left' },
     // "Wingers live here in offensive-zone possession" (§5, The half-wall).
-    { id: 'W', pos: 'F', at: 'half-wall:right', label: 'the half-wall' },
+    { id: 'W', pos: 'F', at: 'half-wall:right', label: 'the half-wall', labelHint: [0, -12] },
     { id: 'W', pos: 'F', at: 'half-wall:left' },
   ],
 };
@@ -405,6 +429,7 @@ const theTrapezoid = {
   title: 'The trapezoid',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // SHORTENED 23 Oct 2026 (1,342 chars; four hosts). Kept every rule and safety limb, because
@@ -579,7 +604,11 @@ const theTrapezoid = {
       // from the crease, still in the shaded half below the net and clear of the lower faceoff circle.
       // It still crosses the goal line: the word (~14 ft) is wider than the region is deep (11 ft), and
       // zone labels have no leader, so a slot outside the region would not say which region it names.
-      labelDx: -3.5,
+      // W642 (1 Dec 2026): `labelFloor` grows the word from ~14 ft to ~17.4 ft, and at -3.5 its last
+      // letter came back to within ~1.5 ft of the end boards. -4.5 (centre ~(88.9, -9.5)) restores
+      // ~2.5 ft; the first letters run a little further onto open ice beside the crease, which they
+      // clear (the crease is 4 ft either side of centre; the word sits 6.7-9.5 ft below it).
+      labelDx: -4.5,
       labelDy: -9.5,
       // No outline. This is the one region in this file that is genuinely painted on
       // the ice, and the renderer already draws the two red lines that are the paint.
@@ -600,6 +629,7 @@ const strongAndWeakSide = {
   title: 'Strong side and weak side',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -636,6 +666,12 @@ const strongAndWeakSide = {
         { at: 'goal-line', dx: GOAL_LINE_TO_BOARDS },
       ],
       label: 'strong side',
+      // labelDx/labelDy (W642, 1 Dec 2026, `labelFloor`): at the vertex mean (71.6, ±29.4) the
+      // larger words sat inside the faceoff circle with its arc through their ends. Moved to
+      // (40, ±21), open ice between the blue line and the circles, still inside each label's own
+      // half. Label only; the polygons are unchanged. The two are kept mirrored.
+      labelDx: -31.64,
+      labelDy: -8.39,
       fill: 'rgba(15,90,143,0.13)',
       stroke: 'none',
     },
@@ -647,6 +683,8 @@ const strongAndWeakSide = {
         { at: 'goal-line', dx: GOAL_LINE_TO_BOARDS },
       ],
       label: 'weak side',
+      labelDx: -31.64,
+      labelDy: 8.39,
       fill: 'rgba(91,95,102,0.09)',
       stroke: 'none',
     },
@@ -684,7 +722,7 @@ const strongAndWeakSide = {
 //     reading.
 // (3) NO ZONE LABEL. The label is drawn at the vertex mean with no collision
 //     avoidance, and the shortest honest name — "crease", six characters — reserves
-//     10.75 ft against a region 8 ft wide, so it would name low-slot ice the polygon
+//     10.75 ft against a region 8 ft wide (13.3 ft at the `labelFloor` size, W642), so it would name low-slot ice the polygon
 //     does not cover. Same call and same reason as the unlabelled bands in
 //     scanning_and_anticipation.mjs and playing_without_the_puck.mjs. The region is
 //     named in the caption and in `describe`.
@@ -699,6 +737,7 @@ const theGoalCrease = {
   owner: 'content/foundation/rink_map.md',
   title: 'The goal crease',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -750,6 +789,7 @@ const homePlate = {
   title: 'Home plate, or the house',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -774,8 +814,9 @@ const homePlate = {
         'faceoff-dot:left',              // (69, -22)
         { at: 'goal-line', dy: -3 },     // (89,  -3) left goalpost
       ],
-      // Vertex mean (70.67, 0); "home plate", ten characters, reserves 17.9 ft and
-      // spans x 61.7 to 79.6 — inside the region it names.
+      // Vertex mean (70.67, 0); "home plate", ten characters, reserves 22.1 ft at the
+      // `labelFloor` size (W642; 17.9 ft before) and spans x 59.6 to 81.7 — inside the
+      // region it names.
       label: 'home plate',
     },
   ],
@@ -807,6 +848,7 @@ const aboveAndBelowTheDots = {
   title: 'Above and below the dots',
   owner: 'content/foundation/rink_map.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -824,7 +866,8 @@ const aboveAndBelowTheDots = {
   zones: [
     {
       // (25, ±42.5) to (69, ±42.5). Vertex mean (47, 0); "above the dots", fourteen
-      // characters, reserves 25.1 ft and spans x 34.4 to 59.6 — inside the region.
+      // characters, reserves 31.0 ft at the `labelFloor` size (W642; 25.1 ft before) and
+      // spans x 31.5 to 62.5 — inside the region.
       points: [
         { at: 'blue-line', dy: 42.5 },
         { at: 'faceoff-dot:right', dy: 20.5 },     // (69, 42.5) — the side boards
@@ -838,8 +881,10 @@ const aboveAndBelowTheDots = {
     {
       // x 69 to the end boards, following the corner arc so the shading reaches the
       // wall rather than cutting across it. Vertex mean (84.1, 0); "below the dots"
-      // spans x 71.6 to 96.6 — inside the region, crossing the goal line and the net,
-      // which carry no glyphs in this diagram.
+      // reserves 31.0 ft at the `labelFloor` size (W642), x 68.6 to 99.6 — the renderer's
+      // estimate, 0.4 ft past the dot line; the drawn words measure about x 70 to 98 on a
+      // 288 px render, inside the region. They cross the goal line, the crease and the net,
+      // which carry no glyphs in this diagram (as they did before the floor).
       points: [
         { at: 'faceoff-dot:right', dy: 20.5 },     // (69, 42.5)
         ...boardArc(1),
@@ -1048,6 +1093,7 @@ const endZoneMarkings = {
   owner: 'content/foundation/rink_map.md',
   title: 'The end-zone markings',
   half: true,
+  labelFloor: true,
   width: 1000,
 
   caption:
@@ -1076,9 +1122,10 @@ const endZoneMarkings = {
       // ⚠️ NO LABEL, AND IT IS A MEASUREMENT RATHER THAN A PREFERENCE. A zone label is
       // drawn at the vertex mean with no collision avoidance — here (94.5, 0) — and the
       // shortest honest name, "behind the net", is fourteen characters reserving 25.1 ft
-      // on a half sheet. The strip is 11 ft deep. The words would run from x 81.9 to
-      // 107.1: across the crease, out past the end boards at x 100 and off the frame,
-      // which stops at x 102. Same call and same reason as `theGoalCrease` above. The
+      // on a half sheet, and 31.0 ft at the `labelFloor` size this spec carries (W642).
+      // The strip is 11 ft deep. The words would run from x 79.0 to 110.0 (81.9 to 107.1
+      // before the floor): across the crease, out past the end boards at x 100 and off
+      // the frame, which stops at x 102. Same call and same reason as `theGoalCrease` above. The
       // region is named in the caption and in `describe`.
       // ⚠️ NO OUTLINE either: the goal line and the two trapezoid lines are already
       // painted red along two of this polygon's edges, and a dashed blue border drawn

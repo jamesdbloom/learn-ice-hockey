@@ -186,6 +186,9 @@ const dzoneAlignmentOtherCircle = {
   title: 'Defensive-zone alignment at the other circle',
   owner: 'content/systems/faceoffs.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -238,18 +241,25 @@ const dzoneAlignmentOtherCircle = {
   players: [
     // Mirrored across the centre line: every dy negated, every dx unchanged.
     { id: 'C', pos: 'F', at: { at: LDOT, dx: STICK } },
-    // labelHint (W403): along the boards to his left, just under the circle. The placer's slot
-    // laid the words along the bottom arc of the faceoff circle.
-    { id: 'W', pos: 'F', at: { at: LDOT, dx: GATE, dy: -HASH }, label: 'boards-side winger', labelHint: [-20, -0.28] },
-    { id: 'W', pos: 'F', at: { at: LDOT, dx: GATE, dy: HASH },  label: 'inside winger' },
-    // labelHint (W638, 1 Dec 2026): just above the D, ending over his triangle. The placer's
-    // slot (78.19, -29.25) sat 5.23 ft from the C's anchor and 7.16 from the D's, measured to
-    // the words' box, so it read as the centre's. Here it is 5.16 from the D, 7.13 from the
-    // boards-side winger and 7.23 from the C. Still on the circle line, as before.
-    { id: 'D', pos: 'D', at: { at: LDOT, dx: 11, dy: -15 },     label: 'boards-side D', labelHint: [-4.5, 5.75] },
+    // labelHints (W642, 1 Dec 2026, at the ~11 px floor). Each mirrors its twin's in
+    // `faceoff-dzone-alignment` (dy negated, or as near as the placer accepts), so the pair
+    // still reads as one alignment at two circles:
+    //   boards-side winger: along the boards to his left, outside the shaded circle;
+    //   inside winger: to his left, toward the middle, clear of the circle;
+    //   slot D: just above him, nearer him than the G. It touches the other end-zone circle's
+    //   arc, as it did at HEAD.
+    { id: 'W', pos: 'F', at: { at: LDOT, dx: GATE, dy: -HASH }, label: 'boards-side winger', labelHint: [-24, 1] },
+    { id: 'W', pos: 'F', at: { at: LDOT, dx: GATE, dy: HASH },  label: 'inside winger', labelHint: [-18, 2.5] },
+    // NO LABEL ON THE BOARDS-SIDE D (W642, 1 Dec 2026), as in the twin. At the floor size
+    // "boards-side D" is ~29 ft wide and cannot wrap ("D" alone is refused as a line). The only
+    // ice beside him is toward the centre, and every slot the placer accepts there sat nearer
+    // another player's glyph than his (a 1 ft hint grid, both wraps). The describe names him ("the boards-side defenceman about
+    // five feet nearer the goal line than their winger, close to the same wall"), as does
+    // faceoffs.md's "The standard setup".
+    { id: 'D', pos: 'D', at: { at: LDOT, dx: 11, dy: -15 } },
     // Unmirrored on purpose — the slot and the crease are on the centre line, so these
     // two stand in the same place whichever circle the draw is at. That is the point.
-    { id: 'D', pos: 'D', at: D_SLOT_D, label: 'slot D' },
+    { id: 'D', pos: 'D', at: D_SLOT_D, label: 'slot D', labelHint: [-3, 6.6] },
     { id: 'G', pos: 'G', at: D_GOALIE },
     { id: 'C', pos: 'F', team: 'opp', at: { at: LDOT, dx: -STICK } },
   ],
@@ -260,6 +270,9 @@ const dzoneAlignment = {
   title: 'Defensive-zone draw alignment',
   owner: 'content/systems/faceoffs.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -400,17 +413,26 @@ const dzoneAlignment = {
   players: [
     // Own five, exactly the five bullets of "The standard setup".
     { id: 'C', pos: 'F', at: D_CENTRE },
-    // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'W', pos: 'F', at: D_BOARDS_W, label: 'boards-side winger', labelHint: [-18, 0] },
-    // labelHints (W638 follow-up, 1 Dec 2026): the placer's slots read as the C's. Measured to the
-    // words' box, "inside winger" at (74.69, 13.03) was 6.95 ft from the C and 7.41 from its W, and
-    // "boards-side D" at (80.19, 28.75) was 6.16 from the C and 6.23 from its D. Now 5.41 (W) against
-    // 8.95 (C), and 5.48 (D) against 6.91 (C). The exact mirror of the other circle's D hint,
-    // [-4.5, -5.75], is refused by the placer here and falls back to the old slot, so this is the
-    // nearest accepted slot to it. Both labels still cross the circle line, as they did before.
-    { id: 'W', pos: 'F', at: D_INSIDE_W, label: 'inside winger', labelHint: [0, 6] },
-    { id: 'D', pos: 'D', at: D_WALL_D,   label: 'boards-side D', labelHint: [-5.25, -7.5] },
-    { id: 'D', pos: 'D', at: D_SLOT_D,   label: 'slot D' },
+    // labelHints (W642, 1 Dec 2026, at the ~11 px floor; they replace the W638 hints, which
+    // the placer refuses at the larger size). Each reads as its own player with no leader:
+    //   boards-side winger: along the boards to his left, outside the shaded circle and clear
+    //     of its line (3.3 ft from his glyph against 8.6 from the next);
+    //   inside winger: to his left, toward the middle, below the circle (2.3 against 5.4);
+    //   slot D: just below him, nearer him than the G (0.8 against 3.4).
+    // The other circle's twin uses the near-mirror of each. Without these the W and D labels
+    // fell beside the C or under the boards-side D.
+    { id: 'W', pos: 'F', at: D_BOARDS_W, label: 'boards-side winger', labelHint: [-24, -1] },
+    { id: 'W', pos: 'F', at: D_INSIDE_W, label: 'inside winger', labelHint: [-18, -2] },
+    // NO LABEL ON THE BOARDS-SIDE D (W642, 1 Dec 2026). At the floor size "boards-side D" is
+    // ~29 ft wide and cannot wrap ("D" alone is refused as a line). The corner leaves no room
+    // beside him except toward the centre, and every slot the placer accepts there sat nearer
+    // the C's glyph than his (0.8 ft against 15.8 on the first render). A slot between him and
+    // the C far enough out to show a leader is nearer the C; one close enough to need none must
+    // beat every other player by 2 ft, and his own winger, 1.97 ft further up the same boards,
+    // is never that much further away. The caption names him ("The boards-side defenceman stands nearer the boards
+    // than their winger") and so does the describe.
+    { id: 'D', pos: 'D', at: D_WALL_D },
+    { id: 'D', pos: 'D', at: D_SLOT_D,   label: 'slot D', labelHint: [-2.5, -6.5] },
     { id: 'G', pos: 'G', at: D_GOALIE },
     // The opposing centre, because a faceoff needs two takers and the section
     // describes the draw as the official dropping the puck between the sticks of
@@ -429,6 +451,9 @@ const dzoneCleanLoss = {
   // defensive-zone alignment on a clean loss", with "the centre picks up the man who
   // beat him" — the puck is theirs, which is why the wingers are releasing at all.
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -455,10 +480,17 @@ const dzoneCleanLoss = {
 
   players: [
     { id: 'C', pos: 'F', at: D_CENTRE },
+    // Labels (W642, 1 Dec 2026, at the ~11 px floor). "to the near point" takes the placer's
+    // slot along the boards, on a leader, beside the near point it names: every hint and both
+    // wraps were refused, because the route and the shaded ice leave no room nearer the winger.
+    // It still sits nearer the opposing point man than its winger, as at HEAD it sat nearer the
+    // C; it no longer touches the C. "to the far point" sits above the far release, left of
+    // its winger, on a short leader. "holds / the net front" wraps below and left of the slot
+    // D, nearer him than the G (at HEAD the two were level).
     { id: 'W', pos: 'F', at: D_BOARDS_W, label: 'to the near point' },
-    { id: 'W', pos: 'F', at: D_INSIDE_W, label: 'to the far point' },
+    { id: 'W', pos: 'F', at: D_INSIDE_W, label: 'to the far point', labelHint: [-22, 4] },
     { id: 'D', pos: 'D', at: D_WALL_D },
-    { id: 'D', pos: 'D', at: D_SLOT_D,   label: 'holds the net front' },
+    { id: 'D', pos: 'D', at: D_SLOT_D,   label: 'holds the net front', labelHint: [-10, -14], labelWrap: true },
     { id: 'G', pos: 'G', at: D_GOALIE },
     { id: 'C', pos: 'F', team: 'opp', at: A_CENTRE },
     // The two opposing point men. They are in the section by name — the winger is
@@ -547,6 +579,9 @@ const dzoneTieUp = {
   title: 'Defensive-zone draw, tied up',
   owner: 'content/systems/faceoffs.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -602,6 +637,9 @@ const ozoneAlignment = {
   title: 'Offensive-zone draw alignment',
   owner: 'content/systems/faceoffs.md',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   // W473 (18 Nov 2026): "at the right-hand circle" -> "at the circle on your left as you
@@ -635,7 +673,9 @@ const ozoneAlignment = {
     { id: 'W', pos: 'F', at: A_INSIDE_W, label: 'inside winger' },
     // "Strong-side defenceman — at the point on the draw side, feet already set,
     // stick already loaded. This is the shooter."
-    { id: 'D', pos: 'D', at: 'point:right', label: 'the shooter, feet set' },
+    // labelWrap (W642, 1 Dec 2026): on two lines under the D at the ~11 px floor. On one line
+    // it ran out across the centre circle as well as the blue line.
+    { id: 'D', pos: 'D', at: 'point:right', label: 'the shooter, feet set', labelWrap: true },
     // "Weak-side defenceman — at the far point, holding the line as the safety
     // against a counterattack."
     { id: 'D', pos: 'D', at: 'point:left',  label: 'holds the line' },
@@ -974,6 +1014,9 @@ const strongSideDot = {
   owner: 'content/systems/faceoffs.md',
   title: 'Your strong-side circle',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1015,7 +1058,11 @@ const strongSideDot = {
     'net. No other skaters are drawn.',
 
   players: [
-    { id: 'C', pos: 'F', at: STRONG_C, label: 'pulls to the boards' },
+    // labelHint + labelWrap (W642, 1 Dec 2026): on two lines, goal-line side of this centre,
+    // so the words are nearer him than the opposing centre (2.8 ft against 4.8). Centred under
+    // the pair, as at HEAD, they were level with both. The lower label has no such slot (the
+    // corner refuses it) and stays centred under its pair, level, as at HEAD.
+    { id: 'C', pos: 'F', at: STRONG_C, label: 'pulls to the boards', labelHint: [10, -11], labelWrap: true },
     { id: 'C', pos: 'F', at: WEAK_C,   label: 'pulls to the middle' },
     { id: 'C', pos: 'F', team: 'opp', at: { at: DOT, dx: -STICK } },
     { id: 'C', pos: 'F', team: 'opp', at: { at: 'faceoff-dot:left', dx: -STICK } },
@@ -1077,6 +1124,9 @@ const ozoneDOneTimer = {
   owner: 'content/systems/faceoffs.md',
   title: 'Offensive-zone draw back to the point',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1133,6 +1183,9 @@ const ozoneWingerWalkout = {
   owner: 'content/systems/faceoffs.md',
   title: 'Offensive-zone draw to the inside winger',
   half: true,
+  // W642 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1160,7 +1213,10 @@ const ozoneWingerWalkout = {
   players: [
     { id: 'C', pos: 'F', at: A_CENTRE },
     { id: 'W', pos: 'F', at: A_BOARDS_W },
-    { id: 'W', pos: 'F', at: A_INSIDE_W, label: 'walks out' },
+    // labelHint (W642, 1 Dec 2026): to his left, no leader. The placer's slot below him ran
+    // along the top of the lower faceoff circle at the ~11 px floor; the route arrow shows the
+    // direction of the walk-out.
+    { id: 'W', pos: 'F', at: A_INSIDE_W, label: 'walks out', labelHint: [-12, -6.5] },
     { id: 'D', pos: 'D', at: 'point:right' },
     { id: 'D', pos: 'D', at: 'point:left', label: 'the safety' },
     { id: 'C', pos: 'F', team: 'opp', at: D_CENTRE },

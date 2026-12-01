@@ -259,6 +259,7 @@ const puckOnTheFarSide = {
   title: 'Puck on the far side',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -426,6 +427,7 @@ const wherethePuckIs = {
   title: 'In most books the puck decides, not you',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
     // ⚠️⚠️ THE BOOK COUNT, AND WHY IT IS NOW SAFE IN BOTH HOSTS (re-checked 22 October 2026).
@@ -538,7 +540,8 @@ const wherethePuckIs = {
 
   players: [
     { id: 'G', pos: 'G', at: CR_G },
-    // 'outside' is 7 characters, 11.0 ft wide on the placer's metric. Longer strings were
+    // 'outside' is 7 characters, 11.0 ft wide on the placer's metric (15.5 ft at the floored
+    // size, W642; the paragraph below gives the 2.8 ft box). Longer strings were
     // rejected: 'outside the crease' is 18 characters and 28.2 ft, which centred near
     // x = 79 spans x 65 to x 93 and cannot miss the goal line, the crease outline and the
     // faceoff circle at once.
@@ -801,6 +804,7 @@ const youCannotBeatTwo = {
   title: 'You cannot beat two',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   // NOT NUMBERED. The two puck routes are alternatives and not a sequence, and the second
@@ -868,6 +872,10 @@ const youCannotBeatTwo = {
     // nowhere; 'the second' takes (0, -7.5) to (45, -0.5); 'you' takes (-9, -4) to
     // (33, 28); 'open' takes (0, -7.5) to (57.5, 0.5), whose nearest corner is 21.4 ft
     // from the dot. None of the four boxes lands on a painted line.
+    // ⚠️ W642 (1 Dec 2026): those positions are for the 2.8 ft labels. At the floored size
+    // 'open' sits to the right of and below its glyph rather than straight under it, and
+    // 'the first' further right; all four still read as their own player's and none
+    // crosses paint (check_label_paint), but re-measure rather than trust the list above.
     //
     // ⚠️ THE TEAMMATE'S LABEL READ 'left open' AND HAD TO BE SHORTENED, and the reason is
     // a placer interaction rather than a wording preference. At fourteen characters its

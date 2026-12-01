@@ -205,6 +205,7 @@ const anglingYourRoute = {
   title: 'A defender’s angling route',
   owner: 'content/technique/body_contact_and_battles.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -253,8 +254,10 @@ const anglingYourRoute = {
     // the position and fill is the team — the Hockey Eastern Ontario sheet's own
     // `● ○ Forward / Player` row, with this corpus's own assignment of open to the
     // reader's team.
-    // SG165 labelHint: under A1 as before, a foot lower so the words clear the neutral-zone dot.
-    { id: 'A1', team: 'opp', pos: 'F', at: CARRIER, label: 'wants the middle', labelHint: [0, -11.8] },
+    // labelHint (W642, 1 Dec 2026, labelFloor): ABOVE him, on a short leader, between his glyph
+    // and the boards. The SG165 slot under him ([0, -11.8], a foot lower to clear the neutral-zone
+    // dot) is refused at the floor size, and above him clears both the dot and his carry wave.
+    { id: 'A1', team: 'opp', pos: 'F', at: CARRIER, label: 'wants the middle', labelHint: [3.7, 7.47] },
 
     // A TRIANGLE, BECAUSE HE IS A D. `pos` decides the shape.
     //
@@ -366,8 +369,8 @@ const D_INSIDE = { at: 'net-front', dx: -7, dy: -2 };            // (77, -2)
 // would contradict the owner. The label names the object;
 // the goaltender's G is visibly inside the band and the caption names both. Its centroid
 // sits on the G, so the label is nudged above the net, right of the forward's ink. labelDx 3.85
-// from the vertex-mean centroid (86.9) keeps the text at x 90.75, where it sat before the band
-// was extended. The
+// from the vertex-mean centroid (86.9) kept the text at x 90.75, where it sat before the band
+// was extended; since W642 (labelFloor) it is (3.0, 8.5), text at (89.9, 8.5) -- see the zone. The
 // fill is a stronger `danger` red than the default because the crease paint under it
 // otherwise swallows the tint.
 const NF_BAND = [
@@ -392,6 +395,7 @@ const netFrontWalkOut = {
   title: 'Net-front coverage in your own end',
   owner: 'content/technique/body_contact_and_battles.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // W363 (16 November 2026): ORDER only, no word changed. captionNodes() ambers from the glyph
@@ -417,8 +421,11 @@ const netFrontWalkOut = {
     'post, labelled goal frame. The puck is at the point, not drawn. Nothing in the picture shows contact between the two skaters.',
 
   zones: [
+    // W642 (1 Dec 2026), labelFloor: the zone label grows to 3.95 ft and is ~19.4 ft wide in
+    // bold. At the old offset (3.85, 5.5) it ran from A1's glyph into the end boards. (3.0, 8.5)
+    // lifts it above A1's shoulder, clear of him, inside the boards and under the trapezoid line.
     { points: NF_BAND, label: 'goal frame', danger: true, fill: 'rgba(200,16,46,0.28)',
-      labelDx: 3.85, labelDy: 5.5 },
+      labelDx: 3.0, labelDy: 8.5 },
   ],
 
   players: [
@@ -585,6 +592,7 @@ const cornerEscapeRoutes = {
   title: 'Escape routes from a corner',
   owner: 'content/technique/body_contact_and_battles.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // ⚠️ CAPTION SHORTENED 15 September 2026 to the owner's 25-50 word target. Any note
@@ -648,11 +656,16 @@ const cornerEscapeRoutes = {
     'region is drawn. Nothing in the picture shows contact between the two players.',
 
   players: [
-    // W586 labelHint (20 Nov 2026): the auto slot put the words over the faceoff dot at (69, 22) and
-    // across the circle's right arc. [-1, -16] (text at (78, 18), honoured by the placer) clears the
-    // dot by ~0.95 ft; the arc crossing remains and is accepted -- no honoured slot clears both, and a
-    // shorter label would lose the caption's "two ways out" echo.
-    { id: 'A1', team: 'opp', pos: 'F', at: C_CARRIER, label: 'two ways out', labelHint: [-1, -16] },
+    // W642 (1 Dec 2026), labelFloor: NO HINT, AND NEVER WRAPPED. At the floor size the W586 hint
+    // [-1, -16] (text at (78, 18), under him and clear of the dot) no longer fits: the gap between
+    // the defenceman's glyph and the behind-the-net wave is ~23 ft and the words need 26.5. A1 is
+    // fenced in by his own two waves and the defenceman's route, so no slot anywhere reads as his
+    // by nearness: a full grid of hints, one and two lines, found none. The placer's slot is above
+    // the circle on a leader, nearer the D than A1 (box-to-glyph 11.8 against 15.0), which is what
+    // HEAD already was (5.7 against 11.1) with a wider margin. Kept for the caption's "two ways out"
+    // echo, on its leader. `labelWrap: false` because the two-line form drops to the sweep under
+    // the circle beside the G (3.8 ft from it), which is worse.
+    { id: 'A1', team: 'opp', pos: 'F', at: C_CARRIER, label: 'two ways out', labelWrap: false },
 
     // A D, because the section's own default has the low corner belonging to the strong-side
     // defenceman — "Under a low zone collapse, the low corner belongs to the strong-side
@@ -666,7 +679,11 @@ const cornerEscapeRoutes = {
     // also the middle the label names. Tried with [0,-16], [-19,-6], [-20,-8], [-18,-8]: all passed
     // the placer and check_label_paint, but the side-of-D slots sit within ~0.1 ft of the blue line's
     // ink once the tool's box inset is removed.
-    { id: 'D', pos: 'D', at: C_D_FROM, label: 'takes the middle away', labelHint: [0, -17] },
+    // W642 (1 Dec 2026), labelFloor: at the floor size [0, -17] was refused and the placer laid the
+    // one-line label along the bottom arc of the circle (check_label_paint --severe "runs along").
+    // Two lines, "takes / the middle away", at [-16, -12]: below and to the left of the D on a
+    // leader, in the open ice between the circle and the blue line, crossing no paint.
+    { id: 'D', pos: 'D', at: C_D_FROM, label: 'takes the middle away', labelHint: [-16, -12], labelWrap: true },
 
     { id: 'G', pos: 'G', at: { at: 'crease', dx: -1 } },
   ],
@@ -852,6 +869,7 @@ const angleIntoTheCorner = {
   title: 'Skating into your corner at an angle',
   owner: 'content/technique/body_contact_and_battles.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // ⚠️ CAPTION SHORTENED 15 September 2026 to the owner's 25-50 word target. Any note
@@ -1046,7 +1064,10 @@ const angleIntoTheCorner = {
     'nothing in it shows how a player meets the boards.',
 
   players: [
-    { id: 'F', pos: 'F', at: W_YOU, label: 'you, several strides out' },
+    // W642 (1 Dec 2026), labelFloor: two lines straight under him, with no leader. On one line
+    // at the floor size it sat one line below "inside you" and offset, so the pair read as one
+    // staircase label ("inside you / you, several strides out").
+    { id: 'F', pos: 'F', at: W_YOU, label: 'you, several strides out', labelHint: [0, -9], labelWrap: true },
 
     { id: 'A1', team: 'opp', pos: 'F', at: W_CHECKER, label: 'inside you' },
 
@@ -1202,6 +1223,7 @@ const insideLaneLongerRoute = {
   id: 'inside-lane-longer-route',
   owner: 'content/technique/body_contact_and_battles.md',
   half: true,
+  labelFloor: true,
   width: 900,
   title: 'The inside lane',
 
@@ -1361,9 +1383,13 @@ const insideLaneLongerRoute = {
     // position-neutral glyph, and the commonest player in a 50-50 race is a forward. So both
     // skaters are circles and the caption says "you" and "the opposition forward" rather
     // than naming a job.
-    { id: 'F', pos: 'F', at: IL_YOU, label: 'inside them' },
+    // W642 (1 Dec 2026), labelFloor: [3, -11] is the table's slot under him moved 3 ft right, so
+    // the first letter is off the blue line; it lines up under "outside you".
+    { id: 'F', pos: 'F', at: IL_YOU, label: 'inside them', labelHint: [3, -11] },
 
-    { id: 'A1', team: 'opp', pos: 'F', at: IL_OPP, label: 'outside you' },
+    // W642 (1 Dec 2026), labelFloor: [4, -11] is the table's slot under him moved 4 ft right, so
+    // the first letter is off the blue line it otherwise sat on.
+    { id: 'A1', team: 'opp', pos: 'F', at: IL_OPP, label: 'outside you', labelHint: [4, -11] },
 
     { id: 'G', pos: 'G', at: { at: 'crease', dx: -1 } },
   ],
@@ -1481,6 +1507,7 @@ const shotBlockGetClose = {
   id: 'shot-block-get-close',
   owner: 'content/technique/body_contact_and_battles.md',
   half: true,
+  labelFloor: true,
   width: 900,
   title: 'Blocking close to the shooter',
 
@@ -1662,10 +1689,12 @@ const shotBlockGetClose = {
   ],
 
   players: [
-    // labelHint: under the shooter, as at HEAD, nudged 3 ft off the puck side so it clears the
-    // no-leader margin. Unhinted, the label went 11 ft above the D and its leader ran down the
-    // blue line, where the dashes vanish into the band (27 Oct 2026).
-    { id: 'D', team: 'opp', pos: 'D', at: SB_SHOOTER, label: 'the shooter', labelHint: [-3, -7.5] },
+    // labelHint (W642, 1 Dec 2026, labelFloor): straight ABOVE the shooter, close enough to need
+    // no leader. The old slot under him ([-3, -7.5]) is refused at the floor size, and the reason
+    // it was chosen no longer applies: unhinted (27 Oct 2026) the label went 11 ft above the D on
+    // a leader down the blue line, where the dashes vanished into the band. This slot has no leader.
+    // The D stands on the blue line, so every slot beside him crosses it, as HEAD's did.
+    { id: 'D', team: 'opp', pos: 'D', at: SB_SHOOTER, label: 'the shooter', labelHint: [0, 8] },
 
     // OURS, so OPEN; a forward, so a CIRCLE. `shooting-lane-and-the-step` draws the mirror
     // image of this player — an opponent standing in a shooter's lane — as a forward and

@@ -215,6 +215,12 @@
  *   - the opposition carrier in that diagram is UNLABELLED. At x = 6 anything long enough
  *     to be worth reading runs off the viewBox, whose left edge is x = −2.
  * Do not lengthen a label in this file without re-doing that arithmetic.
+ * ⚠️ W642 (1 Dec 2026): the two HALF sheets now set `labelFloor`, so their labels draw at
+ * LABEL_MIN (3.95 ft) and a character is 2.21 ft, not 1.568. At that size `partner` is
+ * 15.5 ft and, centred on its player at x = 48, would end at 55.7, over the circle's ink
+ * at 54; it carries `labelHint: [-2, -8]` (centre x 46, ending 53.7). `your net` carries
+ * one too, to stay off the goal line. The full sheet `defender-holding-the-line` is
+ * unaffected: its labels are already above the floor.
  *
  * ⚠️ EVERY CLEARANCE BELOW IS MEASURED ON INK, NOT ON A ROUTE SPINE OR AN ENDPOINT.
  * The figures used throughout, read off the glyph and route branches in
@@ -333,6 +339,9 @@ const stepUp = {
   id: 'defender-step-up',
   owner: OWNER,
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
   title: 'Stepping up at your own line',
 
@@ -385,9 +394,13 @@ const stepUp = {
     // carries no team by design (rink.mjs:1812, and the HEO sheet prints a bare G), so
     // nothing else in the drawing can tell them apart. Naming the net fixes the class,
     // not just this pair.
-    { id: 'G', pos: 'G', at: { at: 'crease', dx: -1 }, label: 'your net' },     // (85, 0)
+    // labelHint (W642): under the G and four feet toward the slot, so the floored label does
+    // not run through the goal line at x = 89 as the placer's own slot did.
+    { id: 'G', pos: 'G', at: { at: 'crease', dx: -1 }, label: 'your net', labelHint: [-4, -7] },     // (85, 0)
     { id: 'D1', pos: 'D', at: STEPUP_YOU, label: 'you' },
-    { id: 'D2', pos: 'D', at: { at: 'top-of-circle:left', dx: -6, dy: 8 }, label: 'partner' }, // (48, -14)
+    // labelHint (W642): under the triangle, two feet left, so the floored label (15.5 ft) ends
+    // before the near faceoff circle's ink at x = 54. See the label note in the file header.
+    { id: 'D2', pos: 'D', at: { at: 'top-of-circle:left', dx: -6, dy: 8 }, label: 'partner', labelHint: [-2, -8] }, // (48, -14)
     // Unlabelled: at x = 6 any label worth reading runs off the viewBox's left edge at
     // x = -2. A solid circle already says opposition forward, and the puck says carrier.
     { id: 'F', team: 'opp', pos: 'F', at: STEPUP_CARRIER },                     // (4, 27)
@@ -620,6 +633,9 @@ const pairOverview = {
   id: 'defender-pair-overview',
   owner: OWNER,
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
   title: 'The defence pair',
 

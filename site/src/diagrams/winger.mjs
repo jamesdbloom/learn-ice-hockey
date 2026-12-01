@@ -90,6 +90,13 @@
  *   - the retrieving defenceman in that diagram is UNLABELLED. At x = −92 any label long
  *     enough to be useful runs off the end boards at −100.
  * Do not lengthen a label in this file without re-doing that arithmetic.
+ * ⚠️ W642 (1 Dec 2026): the three HALF sheets now set `labelFloor`, so their labels draw at
+ * LABEL_MIN (3.95 ft) and a character is 2.21 ft, not 1.568. The "three characters" limits
+ * below and above are for the old size: at the floor a label centred at x = 26 reaches the
+ * blue line's ink at ONE character and at x = 28 at three, so those players stay unlabelled
+ * for a stronger reason. `wide` is 8.85 ft and is placed up and left of its winger, clear of the
+ * line. Three labels in those specs carry a `labelHint` to keep them beside their own
+ * player at the floored size; each says why. The full sheet is unaffected.
  *
  * ⚠️ EVERY CLEARANCE BELOW IS MEASURED ON INK, NOT ON A ROUTE SPINE OR AN ENDPOINT.
  * The figures assumed throughout, all read off the glyph and route branches in
@@ -320,6 +327,9 @@ const leavesThePoint = {
   title: 'Winger leaving the point',
   owner: OWNER,
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ TRIMMED 25 October 2026 (1,277 chars). Its one host, winger.md, voices in chunk 012 (just
@@ -481,6 +491,9 @@ const arrivingAtTheLine = {
   title: 'Winger arriving at the attacking blue line',
   owner: OWNER,
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ CAPTION SHORTENED 15 September 2026 to the owner's 25-50 word target. Any note
@@ -561,7 +574,9 @@ const arrivingAtTheLine = {
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 1, dy: 22 } },   // (26, 22)
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 2, dy: -12 } },  // (27, -12)
     { id: 'W', pos: 'F', at: LINE_WINGER, label: 'wide' },
-    { id: 'F', pos: 'F', at: LINE_CARRIER, label: 'the carrier' },
+    // labelHint (W642): directly under the carrier, where it sat before the floor. At the floored size the
+    // placer's own slot sat out at the blue line, nearer the opposition D than the carrier.
+    { id: 'F', pos: 'F', at: LINE_CARRIER, label: 'the carrier', labelHint: [2, -8.5] },
   ],
 
   routes: [
@@ -654,6 +669,9 @@ const cornerAndTheEmptyPoint = {
   title: 'Winger in the corner and the empty point',
   owner: OWNER,
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   // ✂️ SHORTENED 8 November 2026 (SG208, 1,179 chars). One host, winger.md (render 8 Nov,
@@ -701,13 +719,17 @@ const cornerAndTheEmptyPoint = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },         // (85, 0)
-    { id: 'LW', pos: 'F', at: CORNER_LW, label: 'you' },
+    // labelHint (W642): left of the winger, where it sat before the floor. At the floored size the
+    // placer's first free slot sat up and left, with a leader across the puck.
+    { id: 'LW', pos: 'F', at: CORNER_LW, label: 'you', labelHint: [-14, 0.5] },
     // Unlabelled: at x = 85 any label long enough to be worth reading is drawn through the
     // goal line at x = 89. A solid triangle already says opposition defenceman.
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'corner:right', dx: 3, dy: -9 } },  // (85, 25)
     { id: 'D', pos: 'D', at: { at: 'top-of-circle:right', dx: 2, dy: -2 }, label: 'stepped down' },
     { id: 'D', pos: 'D', at: { at: 'point:left', dy: 2 } },                   // (25, -18)
-    { id: 'C', pos: 'F', at: { at: 'high-slot', dx: 3, dy: 6 }, label: 'the centre' },
+    // labelHint (W642): under the C and to the left, clear of the goalie. At the floored size the
+    // placer's own slot ran along the bottom circle's top arc and sat nearer the G than the C.
+    { id: 'C', pos: 'F', at: { at: 'high-slot', dx: 3, dy: 6 }, label: 'the centre', labelHint: [-8, -7] },
   ],
 
   routes: [

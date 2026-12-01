@@ -408,6 +408,7 @@ const icingTheRaceAndTheDot = {
   title: 'Hybrid icing: the faceoff dot is the deadline',
   owner: 'content/foundation/rules_primer.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // ⚠️ CAPTION SHORTENED 22 October 2026 (owner: shorter is better), from 2,440 chars.
@@ -526,7 +527,9 @@ const icingTheRaceAndTheDot = {
 
   players: [
     { id: 'G', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D', pos: 'D', at: RACE_D, label: 'nearer the puck' },
+    // labelHint (W642 review, 1 Dec 2026): one line, well left of D on a leader. At the floored
+    // size the placer's slot nicked the faceoff-dot box -- the deadline the title names.
+    { id: 'D', pos: 'D', at: RACE_D, label: 'nearer the puck', labelHint: [-22, 2], labelWrap: false },
     { id: 'F', team: 'opp', pos: 'F', at: RACE_F, label: 'further from it' },
   ],
 
@@ -605,6 +608,7 @@ const thePrivilegedArea = {
   title: 'The goalkeeper’s privileged area (USA Hockey)',
   owner: 'content/foundation/rules_primer.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // ⚠️ CAPTION SHORTENED 22 October 2026 (owner: shorter is better), from 1,801 chars. One host,

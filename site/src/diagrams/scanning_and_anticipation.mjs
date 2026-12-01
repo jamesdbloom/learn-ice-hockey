@@ -162,6 +162,7 @@ const wallReception = {
   title: 'Scanning before a wall reception',
   owner: 'content/hockey-iq/scanning_and_anticipation.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // ✂️ W291, 12 November 2026 (1,027 -> 984 chars). Two hosts, rendered:
@@ -261,11 +262,20 @@ const wallReception = {
     // the net and the G fill the ground round him. He is the only teammate behind the net and
     // the pass starts at him, which the caption's "the retriever" and the describe rely on.
     { id: 'D', pos: 'D', at: D1_RETRIEVE },
-    { id: 'R', pos: 'F', at: D1_YOU, label: 'you, receiving', labelHint: [-4, -14] },
-    // labelHint (W403): the placer's slot, about four feet lower, so the words clear the bottom
-    // of the faceoff circle and its hash marks instead of running along the arc.
-    { id: 'S', pos: 'F', at: D1_SUPPORT, label: 'support, already seen', labelHint: [-18.93, -13.4] },
-    { id: 'F', team: 'opp', pos: 'F', at: D1_PRESSURE_FROM, label: 'closing', labelHint: [0, -7.5] },
+    // NO HINT (W642, 1 Dec 2026, labelFloor). He is fenced in by the closing forechecker on his
+    // left, the pass on his right and S below, so no slot reads as his by nearness: a full grid
+    // of hints, one and two lines, found none, and the old [-4, -14] is refused at the floor size.
+    // The placer's slot is under him on a leader, above the faceoff dot (which the describe uses
+    // as a landmark and stays fully visible), and nearer S than R (box-to-glyph 4.7 ft against
+    // 9.3), as at HEAD (5.3 against 9.1). The leader and the pass arriving at him carry it.
+    { id: 'R', pos: 'F', at: D1_YOU, label: 'you, receiving' },
+    // W642 (1 Dec 2026), labelFloor: two lines straight under him, with no leader. The W403 slot
+    // [-18.93, -13.4] (one line, left of the circle) was refused at the floor size, and the
+    // placer's one-line slot sat nearer the goalie than S.
+    { id: 'S', pos: 'F', at: D1_SUPPORT, label: 'support, already seen', labelHint: [-8, -9], labelWrap: true },
+    // W642 labelHint: level with him, to the left, with no leader. Under him ([0, -7.5]) the
+    // floor-size words sat one line above "you, receiving" and the two read as one label.
+    { id: 'F', team: 'opp', pos: 'F', at: D1_PRESSURE_FROM, label: 'closing', labelHint: [-12, -3] },
   ],
 
   routes: [
@@ -343,6 +353,7 @@ const whoScoresNow = {
   title: 'Where the danger is during a corner battle',
   owner: 'content/hockey-iq/scanning_and_anticipation.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -374,7 +385,9 @@ const whoScoresNow = {
     { id: 'F', pos: 'F', at: D2_OURS, label: 'the puck battle' },
     { id: 'F', team: 'opp', pos: 'F', at: D2_THEIRS },
     { id: 'F', team: 'opp', pos: 'F', at: D2_BACKDOOR, label: 'the back door' },
-    { id: 'F', team: 'opp', pos: 'F', at: D2_HIGH, label: 'sneaking in high' },
+    // W642 labelHint (1 Dec 2026, labelFloor): two lines out to the left on a leader, clear of the
+    // shaded band's edge. The placer's floor-size slot ran along the bottom of the upper circle.
+    { id: 'F', team: 'opp', pos: 'F', at: D2_HIGH, label: 'sneaking in high', labelHint: [-18, 6], labelWrap: true },
   ],
 
   puck: D2_PUCK,
@@ -502,6 +515,7 @@ const anticipation = {
   title: 'Lane jump: the anticipating position',
   owner: 'content/hockey-iq/scanning_and_anticipation.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -540,11 +554,10 @@ const anticipation = {
     { id: 'A', team: 'opp', pos: 'F', at: D34_OPTION, label: 'their option' },
     // A circle. See the caption: the section names nobody, and the shape is a
     // choice the notation forces rather than a claim the prose makes.
-    // labelHint (W403): below and to his left, on a leader. The placer's slot laid the words
-    // along the lower circle's top; straight under him the circle's hash marks crossed them.
-    // Here the words sit above the hash marks and clear of the crease, and the goalie's
-    // reserve rules out anything nearer the centre line that also reaches past x 81.5.
-    { id: 'F', pos: 'F', at: D34_YOU_NETSIDE, label: 'you, still net-side', labelHint: [-6.4, -9.5] },
+    // labelHint (W642, 1 Dec 2026, labelFloor): two lines, "you, / still net-side", below and to his
+    // left with no leader, above the lower circle's hash marks. The W403 slot [-6.4, -9.5] at the
+    // floor size ran along the lower circle's top and its right end sat nearer the goalie.
+    { id: 'F', pos: 'F', at: D34_YOU_NETSIDE, label: 'you, still net-side', labelHint: [-16, -9], labelWrap: true },
   ],
 
   puck: D34_PUCK,
@@ -555,6 +568,7 @@ const guess = {
   title: 'Lane jump: the guess',
   owner: 'content/hockey-iq/scanning_and_anticipation.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // W602 (21 Nov 2026), caption-echo cut: "This is not an instruction never to jump. On a real cue,
@@ -585,8 +599,10 @@ const guess = {
     { id: 'G', pos: 'G', at: D34_G },
     { id: 'P', team: 'opp', pos: 'F', at: D34_CARRIER },
     { id: 'A', team: 'opp', pos: 'F', at: D34_OPTION, label: 'their option' },
-    // SG165 labelHint: under F, a foot and a half higher so the words sit above the faceoff dot, not on it.
-    { id: 'F', pos: 'F', at: D34_YOU_JUMPED, label: 'you, gone to the lane', labelHint: [0, -9.3] },
+    // labelHint (W642, 1 Dec 2026, labelFloor): two lines up and to his left, no leader, clear of
+    // the faceoff dot. The SG165 slot under him ([0, -9.3]) put the floor-size words one line above
+    // "their option", and the two read as one label.
+    { id: 'F', pos: 'F', at: D34_YOU_JUMPED, label: 'you, gone to the lane', labelHint: [-16, 3], labelWrap: true },
   ],
 
   puck: D34_PUCK,

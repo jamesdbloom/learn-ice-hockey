@@ -123,6 +123,9 @@ const sixOnFive = {
   title: 'Six-on-five shape',
   owner: 'content/systems/game_management.md',
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -163,7 +166,10 @@ const sixOnFive = {
     { id: 'H', pos: 'F', at: 'half-wall:left',   label: 'half-wall' },
     { id: 'N', pos: 'F', at: NET_FRONT,          label: 'net front' },
     // Generic `F`: the section gives this player no role name, only a place.
-    { id: 'F', pos: 'F', at: BELOW_GOAL_LINE,    label: 'below the goal line' },
+    // labelHint (W642): one line, a few feet further left than the placer's own slot, so the
+    // floored label clears the goal line it names. Wrapped, it stacked on the half-wall label
+    // under it and read as one four-line label.
+    { id: 'F', pos: 'F', at: BELOW_GOAL_LINE,    label: 'below the goal line', labelHint: [-24, -7] },
   ],
 };
 
@@ -251,6 +257,9 @@ const sixOnFivePinch = {
   title: 'One point stays home',
   owner: 'content/systems/game_management.md',
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -293,7 +302,10 @@ const sixOnFivePinch = {
 
     // The same six anchors as `six-on-five-shape`, in the same order, so a diff
     // between the two specs shows only the pinch.
-    { id: 'P', pos: 'D', at: 'point:right',      label: 'pinches to keep it in' },
+    // labelHint + labelWrap (W642): two lines, down and right of the point man on a short
+    // leader, in open ice. On one line at the floored size it ran across the blue line and
+    // the centre circle's arc under him.
+    { id: 'P', pos: 'D', at: 'point:right',      label: 'pinches to keep it in', labelHint: [14, -10], labelWrap: true },
     // ⚠️ THIS LABEL READ "stays at the line", WHICH ASSERTED THE RETRACTED
     // DEFINITION the sibling caption above is at pains to deny — the point is the
     // area just inside the blue line, NOT the line (rink_map.md §"The point",
@@ -732,6 +744,9 @@ const delayedPenalty = {
   title: 'Delayed penalty, your own net',
   owner: 'content/systems/game_management.md',
   half: true,
+  // W642: role labels draw at no less than LABEL_MIN (about 11 px on a 320 px phone), and one that
+  // does not fit on one line beside its player may wrap to two.
+  labelFloor: true,
   width: 900,
 
   // SG209, 8 November 2026: trimmed 1,061 -> 835. Renders of both hosts, 8 Nov 2026.

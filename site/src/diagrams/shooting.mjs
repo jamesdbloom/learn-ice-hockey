@@ -228,6 +228,7 @@ const laneAndTheStep = {
   title: 'Finding a point-shot lane',
   owner: 'content/technique/shooting.md',
   half: true,
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -283,13 +284,22 @@ const laneAndTheStep = {
     // centres it at (13, 32): the right end finishes about a foot short of the blue line,
     // and the leader passes above the neutral-zone dot at (20, 22) rather than through it
     // (every hint at dy 8 was refused for that, and the placer fell back onto the line).
-    { id: 'D', pos: 'D', at: POINT_R, label: 'step, then shoot', labelHint: [-12, 12] },
+    // W642 (1 Dec 2026): at the floored size one line is 30 ft wide and cannot sit left of
+    // the blue line at all, so [-12, 12] was refused and the placer laid it across the line
+    // above D. Two lines ("step," / "then shoot") fit the same slot, clear of the line.
+    { id: 'D', pos: 'D', at: POINT_R, label: 'step, then shoot', labelHint: [-12, 12], labelWrap: true },
     // Drawn as a forward; see the caption's disclosure. The section names no position.
-    { id: 'F', team: 'opp', pos: 'F', at: BLOCKER, label: 'the blocker' },
+    // labelHint (W642, 1 Dec 2026): above and right of F, away from D. Directly above F, where
+    // the placer put it, the label's left end sat nearer D's glyph than F's (it did at HEAD
+    // too, by less); here it is nearer F by about 6 ft.
+    { id: 'F', team: 'opp', pos: 'F', at: BLOCKER, label: 'the blocker', labelHint: [9, 7] },
     // ":465 If your winger is at the net front" — the one net-front personnel claim
     // this document actually makes.
-    // W611 labelHint (21 Nov 2026): "net-front traffic" crossed the goal line and a circle. [-7, -12] (review: ~2 ft from the crease corner; [-5, -12] was tight) sits it below and left of the winger, clear of paint, leader to W.
-    { id: 'W', pos: 'F', at: NET_FRONT_WINGER, label: 'net-front traffic', labelHint: [-7, -12] },
+    // W611 labelHint (21 Nov 2026, superseded by W642 below): "net-front traffic" crossed the goal line and a circle. [-7, -12] (review: ~2 ft from the crease corner; [-5, -12] was tight) sits it below and left of the winger, clear of paint, leader to W.
+    // W642 (1 Dec 2026): at the floored size [-7, -12] is refused, and that slot put the label
+    // nearer the goalie than W anyway (it was the one ambiguous label here at HEAD). Two lines
+    // straight above W, short leader, nearer W than G by 6 ft; the circle's arc crosses it.
+    { id: 'W', pos: 'F', at: NET_FRONT_WINGER, label: 'net-front traffic', labelHint: [0, 11.3], labelWrap: true },
   ],
 
   // The lane the shooter HAD, and the reason the blocker is standing where he is.
@@ -422,6 +432,7 @@ const wideRushAndTheTrailer = {
   title: 'Wide rush: shot or trailer',
   owner: 'content/technique/shooting.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -462,7 +473,9 @@ const wideRushAndTheTrailer = {
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: G_NEAR_POST, label: 'near post' },
     { id: 'F', pos: 'F', at: WIDE_CARRIER, label: 'wide, with the puck' },
-    { id: 'D', team: 'opp', pos: 'D', at: RUSH_D, label: 'gap closing' },
+    // labelHint (W642, 1 Dec 2026): one line, just below and right of D, no leader. At the
+    // floored size the placer wrapped it to two lines that ran along the circle's lower arc.
+    { id: 'D', team: 'opp', pos: 'D', at: RUSH_D, label: 'gap closing', labelHint: [5, -7], labelWrap: false },
     { id: 'F', pos: 'F', at: TRAILER, label: 'the trailer, late' },
   ],
 
@@ -533,6 +546,7 @@ const breakawayApproach = {
   title: 'Breakaway approach speed',
   owner: 'content/technique/shooting.md',
   half: true,
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -581,12 +595,19 @@ const breakawayApproach = {
     'are on the ice, and nothing is drawn between the end of the third route and the net.',
 
   players: [
-    { id: 'G', team: 'opp', pos: 'G', at: G_TOP_OF_CREASE, label: 'top of the crease' },
+    // labelHint (W642, 1 Dec 2026): at the floored size the 32 ft label, left to the placer,
+    // sat ON the arc of the lower-left circle's top edge (a "runs along" paint hit) beside the
+    // tip of route 3. [-4, -11] drops it inside that circle, where the arc crosses rather
+    // than underlines it; it cannot wrap ("top of the" / "crease" leaves a dangling "the").
+    { id: 'G', team: 'opp', pos: 'G', at: G_TOP_OF_CREASE, label: 'top of the crease', labelHint: [-4, -11] },
     // Drawn as a forward. The section says nothing about who takes a breakaway, and
     // a marker has to be one shape or the other; the caption does not claim otherwise.
-    // labelHint: just under F, no leader, clear of the route tags; the blue line and centre-circle
-    // arc cross it, unavoidable for a 25 ft label between the centre line and the blue line (SG164).
-    { id: 'F', pos: 'F', at: APPROACH_START, label: 'alone, with the puck', labelHint: [6, -7.5] },
+    // labelHint: just under F, clear of the route tags; the blue line and centre-circle arc
+    // cross it, unavoidable for a label between the centre line and the blue line (SG164).
+    // W642 (1 Dec 2026): at the floored size the one-line [6, -7.5] no longer fitted and the
+    // placer moved the label up-right with a leader across route 1's tag. Two lines at [5, -9]
+    // keep it under F.
+    { id: 'F', pos: 'F', at: APPROACH_START, label: 'alone, with the puck', labelHint: [5, -9], labelWrap: true },
   ],
 
   routes: [

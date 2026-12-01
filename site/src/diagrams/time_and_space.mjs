@@ -100,6 +100,7 @@ const attackTheSeam = {
   title: 'Attacking the seam',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -156,13 +157,18 @@ const attackTheSeam = {
     // Triangles, because the section says defencemen: "drive the ice between the
     // two defencemen".
     { id: 'D', team: 'opp', pos: 'D', at: D_UP,   label: 'stepped up' },
-    { id: 'D', team: 'opp', pos: 'D', at: D_BACK, label: 'dropped off' },
+    // labelHint (W642 review, 1 Dec 2026): right of and below this D, no leader, which frees
+    // the slot under the carrier for "drives the seam" (below).
+    { id: 'D', team: 'opp', pos: 'D', at: D_BACK, label: 'dropped off', labelHint: [6, -7] },
     // Generic `F`: the section gives none of the three attackers a role name, and
     // bare numerals are the other key's position numbering and must never label a
     // player here. Forwards because the section is describing a rush attacking a
     // pair of defencemen; which three of your players they are is not stated and
     // is not drawn.
-    { id: 'F', pos: 'F', at: CARRIER, label: 'drives the seam' },
+    // labelHint (W642 review, 1 Dec 2026): two lines under the carrier, where HEAD had it. At
+    // the floored size the placer put the block above him instead, between him and the
+    // "stepped up" D, where it read almost as much that D's as his.
+    { id: 'F', pos: 'F', at: CARRIER, label: 'drives the seam', labelHint: [6, -9], labelWrap: true },
     { id: 'F', pos: 'F', at: { at: 'neutral-zone-mid', dx: 4, dy: 26 } },   // (16, 26)
     { id: 'F', pos: 'F', at: { at: 'neutral-zone-mid', dx: 4, dy: -26 } },  // (16, -26)
   ],
@@ -237,6 +243,7 @@ const denyTheReception = {
   title: 'Denying the reception',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   // W602 (21 Nov 2026), caption-echo cut: where the stick belongs ("in the lane, or on the
@@ -267,11 +274,13 @@ const denyTheReception = {
   players: [
     { id: 'G', pos: 'G', at: { at: 'crease', dx: 1 } },      // (87, 0), your own
     // labelHint: left of A1, so the leader no longer runs along the faceoff circle or across
-    // the puck at A1's stick (diagram review, 27 Oct 2026).
-    { id: 'A1', team: 'opp', pos: 'F', at: PASSER,   label: 'the pass is made', labelHint: [-17.5, -1] },
+    // the puck at A1's stick (diagram review, 27 Oct 2026). W642 (1 Dec 2026): [-22, -1] is the
+    // same slot widened for the floored label size; the old [-17.5, -1] was refused there.
+    { id: 'A1', team: 'opp', pos: 'F', at: PASSER,   label: 'the pass is made', labelHint: [-22, -1] },
     // labelHint: left of A2, so it no longer stacks over F's label and reads as one
-    // sentence with it (label audit, 27 Oct 2026).
-    { id: 'A2', team: 'opp', pos: 'F', at: RECEIVER, label: 'the receiver', labelHint: [-13.5, 0] },
+    // sentence with it (label audit, 27 Oct 2026). W642 (1 Dec 2026): [-17, 0] at the floored
+    // size; [-13.5, 0] was refused and the label fell onto the lower circle's top arc.
+    { id: 'A2', team: 'opp', pos: 'F', at: RECEIVER, label: 'the receiver', labelHint: [-17, 0] },
     // A forward. The section says "you" and nothing else; see the caption, which
     // discloses the choice and says the read does not depend on it.
     // Label shortened from "arrives as the puck does" (27 Oct 2026): at 24 characters it was
@@ -281,7 +290,9 @@ const denyTheReception = {
     // meaning, and the caption and describe never quoted either wording.
     // labelHint: just above F, close enough to need no leader. Unhinted, its leader ran almost
     // tangent to the faceoff circle's right arc and read as a second arc (27 Oct 2026).
-    { id: 'F', pos: 'F', at: COVER, label: 'arrives on time', labelHint: [3.5, 6.5] },
+    // W642 (1 Dec 2026): at the floored size it is two lines at [1, 9], still just above F
+    // with no leader (the placer wrapped it here even unforced).
+    { id: 'F', pos: 'F', at: COVER, label: 'arrives on time', labelHint: [1, 9], labelWrap: true },
   ],
 
   // NOT `numbered`. The section's instruction is "arrive as the puck does" — the
@@ -358,6 +369,7 @@ const showAShoulder = {
   title: 'Skating at one shoulder to open the other',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   // ⚠️ "The mirror is not drawn HERE, BUT it works the same way" — "but", not "and",
@@ -429,7 +441,12 @@ const showAShoulder = {
     // A triangle, because he is a defenceman: the section's sentence is about
     // skating at "a defender's" shoulder and this draws the one you meet wide on
     // an entry, which is a defenceman.
-    { id: 'D', team: 'opp', pos: 'D', at: DEF, label: 'closes the middle' },
+    // labelHint (W642, 1 Dec 2026): right of D, level with him. Above him, where the placer
+    // put it, it took the only slot above F's line, and "shows the inside shoulder" fell to a
+    // two-line block below-left on a long leader, nearer D than F (it was nearer D at HEAD
+    // too). With this one moved, the placer sets F's label on one line above and right of F,
+    // on a leader, about 2 ft nearer F than D.
+    { id: 'D', team: 'opp', pos: 'D', at: DEF, label: 'closes the middle', labelHint: [23, 0] },
     { id: 'F', pos: 'F', at: WIDE, label: 'shows the inside shoulder' },
   ],
 

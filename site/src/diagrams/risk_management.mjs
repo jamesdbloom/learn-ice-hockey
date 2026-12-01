@@ -722,6 +722,7 @@ const pinchCentreHigh = {
   title: 'A pinch with the centre high',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   // SHORTENED 24 October 2026 (1,401 chars). Cut the gloss on "pinch": every host defines it in
@@ -820,6 +821,7 @@ const pinchCentreDeep = {
   title: 'A pinch with the centre below the goal line',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   // SHORTENED 22 October 2026 (~1,752 chars). The caption's own text was narrative only and is
@@ -939,8 +941,9 @@ const XI_TO = { at: 'half-wall:left', dx: 1.2, dy: 7.4 };       // (70.2, -31.1)
 // Their forechecker on the strong side, inside the carrier and below him - the seal that
 // is the reason a cross-ice pass gets considered at all. 11.70 ft off D1, against 4.0 of
 // triangle ink plus 3.275 of circle, and 10.73 ft off the board arc. `seals the wall` is
-// breakouts.mjs's label for the same job; this diagram shortens it to `seals D1`
-// because the full wording does not fit beside him (see the players list).
+// breakouts.mjs's label for the same job; this diagram shortened it to `seals D1` because
+// the full wording did not fit beside him, and since W642 (labelFloor) draws him unlabelled
+// because even that does not fit (see the players list).
 //
 // ⚠️ (87, 22) FIRST, AND THE PASS LEFT THROUGH HIM. The pass line passed 5.07 ft from
 // that anchor only 9 ft along its own run - 1.80 ft past his glyph ink - so the dashes
@@ -1015,6 +1018,7 @@ const crossIceOwnEnd = {
   title: 'Cross-ice in your own end',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   // SHORTENED 22 October 2026 (~1,876 chars; owner: shorter is better). Kept: the picture, the
@@ -1121,21 +1125,24 @@ const crossIceOwnEnd = {
     // at his stick is the notation for having it.
     { id: 'D1', pos: 'D', at: XI_D1 },
     // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'W2', pos: 'F', at: XI_W2, label: 'the far outlet', labelHint: [-15, -1.5] },
-    // labelHint and the SHORTER WORDING, "seals D1": the label sits directly under F1, between
-    // the pass and the boards, with no leader. As "seals the wall" it was too wide for that gap
-    // (no hint was honoured anywhere beside F1), so the placer put it up by the top of the circle
-    // on a long leader that ran past the puck and the start of the pass and read as a second
-    // pass (diagram review, 27 Oct 2026). "the seal" was tried first and rejected: a noun, which
-    // the glossary uses for a goalie's post seal, and it did not say who is sealed. "seals D1"
-    // is a verb, like the caption's "sealed", and names the sealed player. breakouts.mjs keeps
-    // "seals the wall".
-    { id: 'F1', team: 'opp', pos: 'F', at: XI_F1, label: 'seals D1', labelHint: [0.8, -6.5] },
+    // W642 (1 Dec 2026), labelFloor: two lines, "the far / outlet", level with him and to the left.
+    // The one-line [-15, -1.5] slot collides with his own glyph at the floor size.
+    { id: 'W2', pos: 'F', at: XI_W2, label: 'the far outlet', labelHint: [-17.26, 0.94], labelWrap: true },
+    // NO LABEL (W642, 1 Dec 2026, labelFloor). "seals D1" sat directly under F1, between the pass
+    // and the boards. At the floor size it is 17.7 ft wide and that gap is about 16, and it cannot
+    // wrap; every other slot (a full grid of hints) put it beside D1, 2.4 ft from his glyph against
+    // 10.5 from F1's, so it read as D1's own label. The caption's "A defenceman sealed in the corner"
+    // and the describe's "a forward inside and below the puck carrier, sealing them toward the
+    // corner" carry it. (History: "seals the wall" was too wide before; "the seal" was rejected as
+    // the glossary's goalie word; breakouts.mjs keeps "seals the wall".)
+    { id: 'F1', team: 'opp', pos: 'F', at: XI_F1 },
     { id: 'F2', team: 'opp', pos: 'F', at: XI_F2, label: 'in the middle' },
     // labelHint: level with F3, out to the left, with no leader. Placed by the table the label
     // went up into the shaded zone and sat on its dashed left edge, where it read as the
     // zone's own label (diagram review, 27 Oct 2026). Same shape as "the far outlet" below it.
-    { id: 'F3', team: 'opp', pos: 'F', at: XI_F3, label: 'slides across', labelHint: [-14, -1] },
+    // W642 (1 Dec 2026), labelFloor: [-14, -1] was refused at the floor size and the label went
+    // back into the shaded zone. Two lines, "slides / across", at [-12, 0] keep the old shape.
+    { id: 'F3', team: 'opp', pos: 'F', at: XI_F3, label: 'slides across', labelHint: [-12, 0], labelWrap: true },
   ],
 
   // NOT `numbered`. The pass and the slide are one instant, not two steps: the whole
@@ -1196,6 +1203,7 @@ const bothDToThePuck = {
   title: 'Both defencemen and one puck',
   owner: OWNER,
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1240,9 +1248,17 @@ const bothDToThePuck = {
 
   players: [
     { id: 'G',  pos: 'G', at: { at: 'crease', dx: 1 } },                              // (87, 0)
-    { id: 'A1', team: 'opp', pos: 'F', at: BOTH_D_OPP, label: 'battles for it' },
+    // NO LABEL ON A1 (W642, 1 Dec 2026, labelFloor). "battles for it" never had a slot of its own:
+    // the placer relaxed it into the sweep at HEAD, where it sat under the upper D and read as that
+    // D's second line (box-to-glyph 2.3 ft from the D against 4.4 from A1). At the floor size it was
+    // 0.8 against 3.8, and no hint in a full grid was honoured. The caption's "Both have gone to a
+    // puck battle in the corner" and the describe's "An opposition forward ... deep in the
+    // strong-side corner with a loose puck near them" carry it.
+    { id: 'A1', team: 'opp', pos: 'F', at: BOTH_D_OPP },
     { id: 'D',  pos: 'D', at: BOTH_D1, label: 'goes to the puck' },
-    { id: 'D',  pos: 'D', at: BOTH_D2, label: 'goes too' },
+    // W642 labelHint: left of him, a little lower, with no leader. The placer's slot laid the
+    // words along the top of the circle (check_label_paint --severe "runs along").
+    { id: 'D',  pos: 'D', at: BOTH_D2, label: 'goes too', labelHint: [-14, -1.5] },
   ],
 
   // No routes at all, for the same reason `breakout-five-roles` and

@@ -119,6 +119,7 @@ const playingTheAngle = {
   title: 'Goalie playing the angle',
   owner: 'content/positions/goaltender.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -200,6 +201,7 @@ const frontDoorBackDoor = {
   title: 'Front door and back door',
   owner: 'content/positions/goaltender.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -228,10 +230,12 @@ const frontDoorBackDoor = {
     // off the goal line, with the words as near the shooter as the goalie (SG103, SG108).
     // The pass's reserve blocks everything left of the goalie. "deeper" says what the section
     // means: "Pass available across the slot: back off" (goaltender.md:118), and Key Takeaways
-    // "Play deeper against passes" (:1727). It is 8 ft wide and fits directly above the G:
-    // a 5 ft leader, its tip 1.4 ft off the goal line. Slots behind the goal line were
-    // honoured too and rejected: "deeper" there reads as a place behind the net.
-    { id: 'G', pos: 'G', at: ON_LINE_STRONG_4, label: 'deeper', labelHint: [1, 6] },
+    // "Play deeper against passes" (:1727). It sits directly above the G on a short leader.
+    // Slots behind the goal line were honoured too and rejected: "deeper" there reads as a
+    // place behind the net. W642 (label floor): at 11 px the old [1, 6] was refused and the
+    // placer fell back to almost exactly [2, 8], which is now the hint, so the spec says what
+    // is drawn. The word straddles the goal line, as it did before the floor.
+    { id: 'G', pos: 'G', at: ON_LINE_STRONG_4, label: 'deeper', labelHint: [2, 8] },
   ],
 
   // The pass the depth decision is about — "a pass available across the slot", the
@@ -265,6 +269,7 @@ const angleClosesWide = {
   title: 'Goalie on a wide, low puck',
   owner: 'content/positions/goaltender.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -285,7 +290,9 @@ const angleClosesWide = {
     'drawn: the picture is one position on the goalie’s arc, not the journey to it.',
 
   players: [
-    { id: 'F1', team: 'opp', pos: 'F', at: SHOOTER_WIDE, label: 'the shooter' },
+    // W642 (label floor): to his left, inside the circle below its dot. Unhinted at 11 px the
+    // words sat under him and ran across the goal line.
+    { id: 'F1', team: 'opp', pos: 'F', at: SHOOTER_WIDE, label: 'the shooter', labelHint: [-16, -2] },
     { id: 'G', pos: 'G', at: AT_POST_R, label: 'at the post' },
   ],
 
@@ -310,6 +317,7 @@ const failureModes = {
   title: 'Goalie too deep, goalie too far out',
   owner: 'content/positions/goaltender.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -334,7 +342,9 @@ const failureModes = {
   players: [
     { id: 'F1', team: 'opp', pos: 'F', at: TOP_CIRCLE_R, label: 'the shooter' },
     { id: 'G', pos: 'G', at: ON_LINE_2, label: 'too deep' },
-    { id: 'G', pos: 'G', at: ON_LINE_HASH_MARKS, label: 'too far out' },
+    // W642 (label floor): below the circle on a short leader. Unhinted at 11 px the words sat
+    // across the circle's bottom hash marks.
+    { id: 'G', pos: 'G', at: ON_LINE_HASH_MARKS, label: 'too far out', labelHint: [-6, -10] },
   ],
 
   puck: PUCK_TOP_CIRCLE,
@@ -489,6 +499,7 @@ const safeOutlets = {
   owner: 'content/positions/goaltender.md',
   title: 'Outlets from behind your net',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -548,7 +559,11 @@ const safeOutlets = {
 
   players: [
     { id: 'G', pos: 'G', at: G_BEHIND_NET, label: 'you', labelHint: [-9, -8] },
-    { id: 'D1', pos: 'D', at: D_STRONG_WALL, label: 'on the wall' },
+    // W642 (label floor): inside the circle and ABOVE its dot. Unhinted at 11 px the words sat
+    // on the faceoff dot and the renderer knocked the dot out; nothing here uses that dot as a
+    // landmark, but a picture of the zone should keep its spots. There is no room for a word
+    // this wide above the circle or between it and the boards.
+    { id: 'D1', pos: 'D', at: D_STRONG_WALL, label: 'on the wall', labelHint: [-18, -4] },
     { id: 'W', pos: 'F', at: W_FAR, label: 'the far winger' },
   ],
 
@@ -594,6 +609,7 @@ const rimStopOrClear = {
   owner: 'content/positions/goaltender.md',
   title: 'The rim: stop it or clear it',
   half: true,
+  labelFloor: true,
   width: 900,
 
   // SHORTENED 23 Oct 2026 (longest voiced caption, 1,686 chars). Cut because the one host,
@@ -672,10 +688,14 @@ const rimStopOrClear = {
   zones: [{ points: TRAPEZOID_ZONE, stroke: 'none', fill: 'rgba(15,90,143,0.16)' }],
 
   players: [
-    { id: 'G', pos: 'G', at: G_KILL_RIM, label: 'kill it and leave it' },
-    // labelHint: inside the circle, above the dot. The unhinted slot put the words across the
-    // faceoff dot at the end of a long leader (label audit, 3 Nov 2026).
-    { id: 'D1', pos: 'D', at: D_COMING_BACK, label: 'your defenceman', labelHint: [-21, -4] },
+    // W642 (label floor): it wraps at 11 px. Unhinted, the upper circle's bottom hash mark
+    // ended right where "kill" starts, reading as "| kill it"; this slot clears it.
+    { id: 'G', pos: 'G', at: G_KILL_RIM, label: 'kill it and leave it', labelHint: [-18, -2] },
+    // Two lines, directly beside him at the top edge of the circle, well above the dot. The
+    // unhinted slot put the words across the faceoff dot at the end of a long leader (label
+    // audit, 3 Nov 2026); at the 11 px floor (W642) the old one-line slot inside the circle,
+    // [-21, -4], ran across the circle's arc at both ends and sat on a 17 ft leader.
+    { id: 'D1', pos: 'D', at: D_COMING_BACK, label: 'your defenceman', labelHint: [-15, -1], labelWrap: true },
   ],
 
   routes: [{ from: RIM_START, to: RIM_KILL_END, kind: 'pass', bow: 8 }],
@@ -722,6 +742,7 @@ const breakawayRetreat = {
   title: 'Goalie facing a breakaway',
   owner: 'content/positions/goaltender.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -747,7 +768,9 @@ const breakawayRetreat = {
 
   players: [
     { id: 'F1', team: 'opp', pos: 'F', at: BREAKAWAY_CARRIER, label: 'the shooter' },
-    { id: 'G', pos: 'G', at: G_MEET_OUT, label: 'meet them out' },
+    // W642 (label floor): two lines below him. On one line at 11 px it ran across the goal
+    // line and the circle's hash marks.
+    { id: 'G', pos: 'G', at: G_MEET_OUT, label: 'meet them out', labelWrap: true },
   ],
 
   routes: [
@@ -798,6 +821,7 @@ const readingATip = {
   title: 'Point shot with a tip threat',
   owner: 'content/positions/goaltender.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -824,7 +848,8 @@ const readingATip = {
 
   players: [
     { id: 'D1', team: 'opp', pos: 'D', at: TIP_POINT, label: 'the point shot' },
-    { id: 'F1', team: 'opp', pos: 'F', at: TIPPER, label: 'blade in the lane' },
+    // W642 (label floor): two lines above him. On one line at 11 px it ran across the goal line.
+    { id: 'F1', team: 'opp', pos: 'F', at: TIPPER, label: 'blade in the lane', labelWrap: true },
     { id: 'G', pos: 'G', at: G_TIP_DEPTH, label: 'stay tall' },
   ],
 
@@ -871,6 +896,7 @@ const reboundCornersNotSlot = {
   title: 'Steering rebounds away from the slot',
   owner: 'content/positions/goaltender.md',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -894,7 +920,9 @@ const reboundCornersNotSlot = {
 
   players: [
     { id: 'D1', team: 'opp', pos: 'D', at: REBOUND_POINT, label: 'the shot' },
-    { id: 'F1', team: 'opp', pos: 'F', at: SLOT_ATTACKER, label: 'waiting for it' },
+    // W642 (label floor): two lines above him and to the right of the faceoff dot. On one line
+    // at 11 px the words sat under the dot and the renderer knocked it out.
+    { id: 'F1', team: 'opp', pos: 'F', at: SLOT_ATTACKER, label: 'waiting for it', labelHint: [4, 10], labelWrap: true },
     { id: 'G', pos: 'G', at: G_REBOUND, label: 'you' },
   ],
 
@@ -938,6 +966,7 @@ const fiftyFiftyPuck = {
   owner: 'content/positions/goaltender.md',
   title: 'The fifty-fifty puck',
   half: true,
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -957,7 +986,10 @@ const fiftyFiftyPuck = {
 
   players: [
     { id: 'G', pos: 'G', at: G_OUT_OF_NET, label: 'out of your net' },
-    { id: 'F1', team: 'opp', pos: 'F', at: FORECHECKER, label: 'the forechecker' },
+    // W642 (label floor): above the circle, between it and the boards. Unhinted at 11 px it sat
+    // one line above "out of your net" and overlapping it, so the two read as one two-line
+    // label, "the forechecker out of your net".
+    { id: 'F1', team: 'opp', pos: 'F', at: FORECHECKER, label: 'the forechecker', labelHint: [-24, 4] },
   ],
 
   puck: LOOSE_PUCK_CORNER,
