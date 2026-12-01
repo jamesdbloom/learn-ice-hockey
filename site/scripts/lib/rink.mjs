@@ -334,10 +334,41 @@ const clipT = (ax, ay, bx, by, X0, X1, Y0, Y1) => {
  *   or, with `split: true`, each entry's marker and leader (`under`) apart from its text
  *   (`over`), so the caller can paint the leader beneath the glyph bodies.
  */
+// Where a floored label breaks into two lines (W640). Only labels of WRAP_MIN characters or
+// more with a space are candidates; and `placeLabels` tries the wrap only when the one-line
+// placement fails (sweep, relaxation) or the spec asks, so a label that fits never wraps.
+// Breaks only at spaces, so a hyphenated compound ("back-door") is never split. Among the
+// ACCEPTABLE breaks it picks the one that balances the two lines, preferring one just after
+// a comma, colon or dash (a phrase boundary). A break is REFUSED outright -- never taken,
+// however balanced -- if it leaves a function word dangling at the end of line 1 ("to the /
+// high slot"), a line of two letters or fewer, a line 2 opening on a dash, or a lone word of
+// four letters or fewer as line 2 ("to the high / slot"). If every break is refused the label
+// does not wrap at all (returns null) and stays on one line, so each half always reads on
+// its own.
+const WRAP_MIN = 8;
+const WRAP_DANGLE = new Set(['a', 'an', 'the', 'to', 'of', 'or', 'and', 'at', 'in',
+  'not', 'as', 'is', 'has', 'by', 'for', 'with', 'from']);
+export function wrapLabel(text) {
+  if (text.length < WRAP_MIN || !text.includes(' ')) return null;
+  const words = text.split(' ');
+  let best = null;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+    if (WRAP_DANGLE.has(words[i - 1].toLowerCase())) continue;   // dangling function word
+    if (a.length <= 2 || b.length <= 2) continue;                 // a line too short to read
+    if (/^[—–]/.test(b)) continue;                                // line 2 opening on a dash
+    if (!b.includes(' ') && b.length <= 4) continue;              // orphaned short last word
+    let cost = Math.max(a.length, b.length);
+    if (/[,:;—–]$/.test(a)) cost -= 4;
+    if (!best || cost < best.cost) best = { cost, lines: [a, b] };
+  }
+  return best ? best.lines : null;
+}
+
 function placeLabels(entries, opts = {}) {
   const { size = 2.4, dot = 0, half = false, reserve = [], avoid = [], leaderMin,
           noCrossLeaders = false, split = false, paint = null, onRelax = null,
-          inkAvoid = [] } = opts;
+          inkAvoid = [], wrap = false } = opts;
   // A label further than this from its point gets a leader line drawn to it. Below
   // it no leader is drawn, so nothing can be crossed and `avoid` does not apply.
   //
@@ -376,6 +407,18 @@ function placeLabels(entries, opts = {}) {
   };
   const CH = size * 0.56;   // approximate character width
   const LH = size * 1.25;   // line height
+  // TWO-LINE LABELS (W640, 1 Dec 2026). Only with `wrap` (play diagrams whose spec sets
+  // `labelFloor`); everywhere else `e.lines` is never set and every expression below that
+  // reads `maxLen`/`upOf` reduces to the single-line arithmetic it replaced, operand for
+  // operand (`x - 0` and `x + 0` are exact), so unfloored SVGs are byte-identical.
+  // A wrapped entry carries `e.lines` (two strings). Its anchor `y` is then the MIDPOINT
+  // between the two baselines, which sit LH/2 above and below it; the reservation box is
+  // 2 x LH tall, centred there, exactly as a single line's 1 x LH box is centred on its
+  // baseline. Every glyph-box test (leader clipping, visible leader, hazard, ink, ownership
+  // distance) widens its vertical extent by `upOf(e)` on each side.
+  const maxLen = (e) => (e.lines ? Math.max(...e.lines.map((l) => l.length)) : e.text.length);
+  const upOf = (e) => (e.lines ? LH / 2 : 0);
+  const inkHalf = (e) => (e.lines ? Math.max(...e.lines.map(inkHalfWidth)) : inkHalfWidth(e.text));
   const placed = [...reserve];  // {x, y, w, h} in rink feet — `reserve` blocks out
                                 // space the caller has already drawn into, e.g. the
                                 // player glyphs a label must not sit on top of.
@@ -385,9 +428,22 @@ function placeLabels(entries, opts = {}) {
   // being placed anywhere near the goal line, which is the one place that label belongs.
   // A reserve box may carry an `owner`; the entry of that name ignores it. Every other
   // label still keeps off it.
+  // ⚠️ TWO-LINE BLOCKS NEED A VISIBLE GAP (W640 review F1). Two wrapped labels one line
+  // spacing apart read as ONE four-line label (`dump-hard-rim` stacked "rims it, / low and
+  // hard" over "stepping up, / from inside"). So when either box is a wrapped label, the two
+  // label boxes must be at least SEP (one line height) apart, on whichever axis separates
+  // them. Only label boxes carry `label`; reserves (players, routes, zones) are unaffected,
+  // and nothing here can fire without `wrap`, so unfloored diagrams are unchanged.
+  // Side by side the gap must be TWO line heights: one line height still read as a staircase
+  // (one block's line 2 level with the next block's line 1, a word-gap apart).
+  const SEP = LH;
   const collides = (a, e) =>
-    placed.some((b) => (!b.owner || !e || b.owner !== e.name)
-      && Math.abs(a.x - b.x) * 2 < a.w + b.w && Math.abs(a.y - b.y) * 2 < a.h + b.h);
+    placed.some((b) => {
+      if (b.owner && e && b.owner === e.name) return false;
+      const sep = wrap && b.label && (b.wrapped || (e && e.lines));
+      const gx = sep ? 4 * SEP : 0, gy = sep ? 2 * SEP : 0;
+      return Math.abs(a.x - b.x) * 2 < a.w + b.w + gx && Math.abs(a.y - b.y) * 2 < a.h + b.h + gy;
+    });
 
   // Keep labels off the boards — text running over the dasher is unreadable and
   // was the first thing to go wrong on the crowded end of the play diagrams.
@@ -506,10 +562,10 @@ function placeLabels(entries, opts = {}) {
   // vocabulary overlay is unchanged.
   const visibleLen = (e, cand) => {
     const ax = e.x, ay = py(e.y), bx = cand.x, by = py(cand.y);
-    const cw = e.text.length * size * CLIP_ADV;
+    const cw = maxLen(e) * size * CLIP_ADV;
     const t = clipT(ax, ay, bx, by,
       cand.x - cw / 2 - LEADER_GAP, cand.x + cw / 2 + LEADER_GAP,
-      by - size * CAP_H - LEADER_GAP, by + size * DESC_H + LEADER_GAP);
+      by - upOf(e) - size * CAP_H - LEADER_GAP, by + upOf(e) + size * DESC_H + LEADER_GAP);
     const len = t === null ? Math.hypot(bx - ax, by - ay) : Math.hypot(bx - ax, by - ay) * t;
     return len - reachOf(e, cand.x - e.x, cand.y - e.y);
   };
@@ -529,10 +585,10 @@ function placeLabels(entries, opts = {}) {
   const leaderHazard = (cand, e) => {
     if (!paint || !e.reach) return false;
     if (Math.hypot(cand.x - e.x, cand.y - e.y) <= LEADER_MIN) return false;
-    const cw = e.text.length * size * CLIP_ADV;
+    const cw = maxLen(e) * size * CLIP_ADV;
     const t = clipT(e.x, e.y, cand.x, cand.y,
       cand.x - cw / 2 - LEADER_GAP, cand.x + cw / 2 + LEADER_GAP,
-      cand.y - size * DESC_H - LEADER_GAP, cand.y + size * CAP_H + LEADER_GAP);
+      cand.y - upOf(e) - size * DESC_H - LEADER_GAP, cand.y + upOf(e) + size * CAP_H + LEADER_GAP);
     const full = Math.hypot(cand.x - e.x, cand.y - e.y);
     const end = (t === null ? 1 : t) * full;
     const start = Math.min(reachOf(e, cand.x - e.x, cand.y - e.y), end);
@@ -569,8 +625,8 @@ function placeLabels(entries, opts = {}) {
   const inkHits = (cand, e) => {
     if (!inkAvoid.length) return false;
     const halo = LABEL_HALO / 2;
-    const hw = (inkHalfWidth(e.text) + halo) * size;
-    const lo = cand.y - (0.211 + halo) * size, hi = cand.y + (0.733 + halo) * size;
+    const hw = (inkHalf(e) + halo) * size;
+    const lo = cand.y - upOf(e) - (0.211 + halo) * size, hi = cand.y + upOf(e) + (0.733 + halo) * size;
     return inkAvoid.some((b) => Math.abs(cand.x - b.x) < hw + b.w / 2
       && hi > b.y - b.h / 2 && lo < b.y + b.h / 2);
   };
@@ -591,9 +647,9 @@ function placeLabels(entries, opts = {}) {
     const insideFree = (cand) => inside(cand) && !collides(cand, e) && !(inkOn && inkHits(cand, e));
     // Distance from a player's anchor to this label's glyph box, rink feet.
     const boxDist = (cand, x, y) => {
-      const hw = e.text.length * size * CLIP_ADV / 2;
+      const hw = maxLen(e) * size * CLIP_ADV / 2;
       const ddx = Math.max(cand.x - hw - x, 0, x - cand.x - hw);
-      const ddy = Math.max(cand.y - size * DESC_H - y, 0, y - cand.y - size * CAP_H);
+      const ddy = Math.max(cand.y - upOf(e) - size * DESC_H - y, 0, y - cand.y - upOf(e) - size * CAP_H);
       return Math.hypot(ddx, ddy);
     };
     // Does the label read as this entry's to someone judging by the nearest TOKEN to the
@@ -727,7 +783,7 @@ function placeLabels(entries, opts = {}) {
   };
 
   return order.map((e) => {
-    const w = e.text.length * CH, h = LH;
+    const solve = (w, h) => {
     // Strict first, then again without the leader-clearance rule. The old last resort was
     // "18 ft below the point and hope", which ignored collisions entirely; there is no
     // last resort that ignores collisions any more, because one is worse than none.
@@ -759,7 +815,7 @@ function placeLabels(entries, opts = {}) {
       }
       return null;
     };
-    let put = attempt(true);
+    let put = attempt(true), relax = null;
     if (paint && e.reach && (!put || put.fromSweep)) {
       put = attempt(false);
       // ⚠️ THE RELAXATION ABOVE IS SILENT BY DESIGN AND MUST NOT BE INVISIBLE. A label placed
@@ -771,9 +827,29 @@ function placeLabels(entries, opts = {}) {
       // reader sees is not worth a warning.
       if (onRelax && put && !put.noLeader && Math.hypot(put.x - e.x, put.y - e.y) > LEADER_MIN
           && leaderHazard(put, e)) {
-        onRelax({ text: e.text, x: e.x, y: e.y, fromSweep: !!put.fromSweep });
+        relax = { text: e.text, x: e.x, y: e.y, fromSweep: !!put.fromSweep };
       }
     }
+    return { put, relax };
+    };
+    // ⚠️ ONE LINE WHEN IT FITS (W640). A wrappable label is tried on one line first and kept
+    // there unless that placement fell to the grid sweep, needed the leader-hazard relaxation,
+    // or failed outright -- or the spec asks for the wrap (`labelWrap: true` on the player).
+    // The two-line attempt is then taken if it reached a hint or table slot without
+    // relaxation; if both fell to the sweep, the nearer one wins. `labelWrap: false` forbids it.
+    let { put, relax } = solve(e.text.length * CH, LH);
+    const lines = wrap && e.wrap !== false ? wrapLabel(e.text) : null;
+    if (lines && (e.wrap === true || !put || put.fromSweep || relax)) {
+      e.lines = lines;
+      const r2 = solve(maxLen(e) * CH, 2 * LH);
+      const fits = (r) => r.put && !r.put.fromSweep && !r.relax;
+      const d = (q) => Math.hypot(q.x - e.x, q.y - e.y);
+      const take = fits(r2) || (r2.put && (!put
+        || (put.fromSweep && r2.put.fromSweep && !r2.relax && d(r2.put) < d(put))));
+      if (take) ({ put, relax } = r2);
+      else delete e.lines;
+    }
+    if (relax) onRelax(relax);
     // Named, never silent: only the FINAL slot is tested, because an intermediate one may be
     // superseded by the `leaderHazard` relaxation above.
     if (put && inkHits(put, e)) {
@@ -786,7 +862,7 @@ function placeLabels(entries, opts = {}) {
         'Loud on purpose: a label that silently does not render is the defect this file ' +
         'has already shipped once.');
     }
-    placed.push(put);
+    placed.push(wrap ? { ...put, label: true, wrapped: !!e.lines } : put);
     const moved = Math.hypot(put.x - e.x, put.y - e.y) > LEADER_MIN && !put.noLeader;
     if (moved) drawn.push([e.x, e.y, put.x, put.y]);
     // ⚠️ A LEADER MUST STOP SHORT OF THE WORDS, NOT RUN INTO THEM.
@@ -817,10 +893,13 @@ function placeLabels(entries, opts = {}) {
     // occludes them. That is now done (`split`, and `playSvg`'s paint order) — and it DID
     // cost length, the body's reach, which `pushOut` above gives back by moving the label.
     // The label half-width uses CLIP_ADV, not CH -- see the note at CLIP_ADV above.
-    const cw = e.text.length * size * CLIP_ADV;
+    // A two-line label's box is both lines' extent, so a leader stops at the edge nearest
+    // its player (above the top line, below the bottom one, or at a side) and aims at the
+    // block's centre.
+    const cw = maxLen(e) * size * CLIP_ADV;
     const tEnter = clipT(ax, ay, bx, by,
       put.x - cw / 2 - LEADER_GAP, put.x + cw / 2 + LEADER_GAP,
-      by - size * CAP_H - LEADER_GAP, by + size * DESC_H + LEADER_GAP);
+      by - upOf(e) - size * CAP_H - LEADER_GAP, by + upOf(e) + size * DESC_H + LEADER_GAP);
     // tEnter === null: the line never reaches the box, so it already stops short.
     // tEnter <= 0: the anchor is inside the label's own box — draw nothing rather
     // than a zero-length or backwards line.
@@ -847,8 +926,32 @@ function placeLabels(entries, opts = {}) {
     const text =
       `<text x="${put.x.toFixed(2)}" y="${py(put.y).toFixed(2)}" font-size="${size}" text-anchor="middle" ` +
       `fill="${PALETTE.label}" paint-order="stroke" stroke="#fff" ` +
-      `stroke-width="${(size * LABEL_HALO).toFixed(2)}">${e.text}</text>`;
-    return split ? { under: marker + leader, over: text } : marker + leader + text;
+      `stroke-width="${(size * LABEL_HALO).toFixed(2)}">${e.lines
+        ? e.lines.map((l, i) => `<tspan x="${put.x.toFixed(2)}" y="${(py(put.y) + (i ? LH : -LH) / 2).toFixed(2)}">${l}</tspan>`).join('')
+        : e.text}</text>`;
+    // ⚠️ A HALF-COVERED SPOT READS AS A SMUDGE (W640 review F3). On a floored sheet, a painted
+    // spot that a label's ink box touches at all is knocked out whole -- a white disc a little
+    // larger than the spot, painted beneath the leader and the words -- so the reader sees
+    // words on clean ice, never a red crescent peeping past a letter. Prefer a hint that
+    // clears the spot; this is the fallback where no slot both clears it and stays nearest
+    // its own player. check_label_paint still lists it, correctly.
+    let knock = '';
+    if (wrap && paint && paint.dots) {
+      const ls = e.lines ?? [e.text];
+      const ys = e.lines ? [put.y + LH / 2, put.y - LH / 2] : [put.y];
+      for (const [dx0, dy0, r] of paint.dots) {
+        // Only a spot the WORDS actually sit on: its centre inside the line's ink width and the
+        // spot overlapping the ink height. A spot the halo merely grazes is left alone -- knocking
+        // it out would delete a marking nobody saw covered.
+        const hit = ls.some((l, i) => {
+          const hw = inkHalfWidth(l) * size;
+          const lo = ys[i] - 0.211 * size, hi = ys[i] + 0.733 * size;
+          return Math.abs(dx0 - put.x) < hw && dy0 + r > lo && dy0 - r < hi;
+        });
+        if (hit) knock += `<circle cx="${dx0}" cy="${py(dy0)}" r="${(r + 0.35).toFixed(2)}" fill="${PALETTE.ice}"/>`;
+      }
+    }
+    return split ? { under: knock + marker + leader, over: text } : knock + marker + leader + text;
   });
 }
 
@@ -1803,6 +1906,10 @@ function ticks(f, t, bow = 0) {
  * the books protect unconditionally, "reported by nothing" belongs on the record.
  */
 export const ARRIVAL = { glyph: 2.9, noArrow: 9.0 };
+// Minimum role/zone label size, in rink feet, for a spec with `labelFloor: true`
+// (see PHONE LABEL FLOOR in playSvg). 3.95 ft in a 104 ft half-sheet viewBox is ~11 px
+// at a 288-291 px phone column.
+export const LABEL_MIN = 3.95;
 
 /**
  * The two arrowhead marker sizes, and how much route each one eats.
@@ -1957,6 +2064,20 @@ export function playSvg(spec, opts = {}) {
   // the geometry does not. Player letters are deliberately NOT scaled — they sit
   // inside a glyph and would overflow it.
   const TXT = (spec.half ?? opts.half ?? true) ? 1 : 1.7;
+  // PHONE LABEL FLOOR (owner, 1 Dec 2026: "both, module by module"). A spec that sets
+  // `labelFloor: true` draws its role and zone labels at no less than LABEL_MIN ft, which
+  // is ~11 px on a 320 px phone on a half sheet. Opt-in per spec so one module moves at a
+  // time and a module's own pictures stay one size (a page that borrows a diagram from an
+  // unmigrated module will still mix sizes until that module moves). Full
+  // sheets (2.8 * 1.7 = 4.76) are already above it and do not change. Route tags (2.6) are
+  // deliberately NOT floored: raising them collided. A floored HALF sheet carries
+  // `data-label-floor` on its root so global.css can cap its desktop width (labels there
+  // would otherwise grow to ~30 px); unfloored half sheets keep today's desktop size.
+  // A floored half sheet also lets a player label wrap to two lines when one line will not
+  // fit beside its player (TWO-LINE LABELS in `placeLabels`); a player's `labelWrap: true`
+  // asks for the wrap, `labelWrap: false` forbids it. Neither has any effect unfloored.
+  const FLOOR = spec.labelFloor === true;
+  const floored = (s) => (FLOOR ? Math.max(s, LABEL_MIN) : s);
 
   const base = rinkSvg({ half: opts.half ?? true, width: opts.width ?? 820, ns,
                          footer: opts.footer ?? spec.footer });
@@ -2025,7 +2146,7 @@ export function playSvg(spec, opts = {}) {
           //    the nudged box would let something land back on the centroid. Reserve
           //    where the text could be; draw where it is.
           const zdx = z.labelDx ?? 0, zdy = z.labelDy ?? 0;
-          const zs = 3.2 * TXT;
+          const zs = floored(3.2 * TXT);
           zoneReserve.push({ x: c.x, y: c.y, w: z.label.length * zs * 0.56, h: zs * 1.4 });
           return `<text x="${(c.x + zdx).toFixed(2)}" y="${py(c.y + zdy).toFixed(2)}" font-size="${zs.toFixed(2)}" ` +
                  `text-anchor="middle" fill="${P.home}" font-weight="700" ` +
@@ -2492,8 +2613,9 @@ export function playSvg(spec, opts = {}) {
     // line; a spec without one places exactly as before.
     labelled.map((pl) => { const p = loc(pl.at);
       return { text: pl.label, x: p.x, y: p.y, reach: (dx, dy) => bodyReach(pl.pos, dx, dy),
-               ...(pl.labelHint ? { hint: pl.labelHint } : {}) }; }),
-    { size: 2.8 * TXT, half: opts.half ?? true, split: true,
+               ...(pl.labelHint ? { hint: pl.labelHint } : {}),
+               ...(FLOOR && pl.labelWrap !== undefined ? { wrap: pl.labelWrap } : {}) }; }),
+    { size: floored(2.8 * TXT), half: opts.half ?? true, split: true, wrap: FLOOR && 2.8 * TXT < LABEL_MIN,
       // `opts.onRelax(spec.id, label)` is called for each label whose leader-hazard rule was
       // relaxed (see `onRelax` in `placeLabels`). Absent, nothing is reported.
       onRelax: opts.onRelax ? (r) => opts.onRelax(spec.id, r) : null,
@@ -2507,6 +2629,24 @@ export function playSvg(spec, opts = {}) {
           points: [[0, 0, 0.5],
             ...[...ends, F.neutral_dot_x, -F.neutral_dot_x].flatMap((x) => ys.map((y) => [x, y, 1])),
             ...(spec.puck ? [(() => { const q = loc(spec.puck); return [q.x, q.y, 1.1]; })()] : [])],
+          // The painted spots alone (drawn radius 1; the centre spot too), never the puck: what a
+          // floored label may knock out rather than leave as a half-covered crescent. Read only
+          // with `wrap`, so unfloored output is unchanged. SAFEGUARDS (W640 re-review): a spot is
+          // never eligible (a) within ~1 ft of anything the picture anchors on it -- a player, the
+          // puck, a route end or a zone corner -- or (b) at all when the caption or describe talks
+          // about a dot or spot, because then the spot is part of what the diagram teaches.
+          dots: (() => {
+            const all = [[0, 0, 1],
+              ...[...ends, F.neutral_dot_x, -F.neutral_dot_x].flatMap((x) => ys.map((y) => [x, y, 1]))];
+            if (/\b(dots?|spots?)\b/i.test(`${spec.caption ?? ''} ${spec.describe ?? ''}`)) return [];
+            const anchors = [
+              ...(spec.players ?? []).map((pl) => loc(pl.at)),
+              ...(spec.puck ? [loc(spec.puck)] : []),
+              ...(spec.routes ?? []).flatMap((r) => [loc(r.from), loc(r.to)]),
+              ...(spec.zones ?? []).flatMap((z) => (z.points ?? []).map(loc)),
+            ];
+            return all.filter(([x, y, r]) => anchors.every((q) => Math.hypot(q.x - x, q.y - y) > r + 1));
+          })(),
         };
       })(),
       reserve: [
@@ -2551,6 +2691,7 @@ export function playSvg(spec, opts = {}) {
     (_d ? `<desc>${esc(_d)}</desc>` : '');
 
   return hideLabels(base
+    .replace('<svg ', FLOOR && 2.8 * TXT < LABEL_MIN ? '<svg data-label-floor="" ' : '<svg ')
     .replace('<defs>', `${a11y}<defs>`)
     .replace('</svg>', `  ${defsOut()}\n    ${zones}\n    ${routes}\n    ${players}\n    ${puck}\n</svg>`));
 }

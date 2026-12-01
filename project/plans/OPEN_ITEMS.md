@@ -26,7 +26,9 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## In flight
 
-- None. W639 (IIHF archived copies, rink token letters) shipped with record `w639_iihf_archived_copies_and_rink_tokens_2026-12-01.md`. The next work is the rink label floor, module by module, starting with zone_entries plus the desktop width cap.
+- **W641 (1 Dec).** Rink label floor on four more modules in parallel, each owning one module file and rendering only to scratch: offensive_zone_play, positions, forechecking_systems, special_teams. The coordinator runs build-diagrams once all four are done. Carry with it: the desktop figcaption under a capped figure should match the 560 px width, e.g. `figure.diagram:has(> svg[data-label-floor]):not(.diagram--full) figcaption { max-width: 560px; margin-inline: auto; }` (W640 site review).
+- W640 (zone_entries, plus the shared LABEL_MIN, labelFloor, two-line wrap, label gap and guarded spot knockout in rink.mjs) is going to the gate.
+- W639 shipped as 442523c2.
 - W638 shipped as 4e984036 with record `w638_owner_rulings_drill_floor_faceoff_labels_2026-12-01.md`.
 - W637 shipped with record `w637_diagram_focus_crisis_guard_2026-11-23.md`.
 - W636 B shipped as b49e766b, with record `w636b_renderer_rule_numbers_2026-11-23.md`. W636 A shipped as ed2991c8, with record `w636_shared_facts_lines_2026-11-23.md`.
@@ -53,8 +55,8 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 - **Rink diagram labels on a phone (measured W639, 1 Dec; the OWNER chose "both, module by module" on 1 Dec).** Every size is a per-call literal in `site/scripts/lib/rink.mjs` (no floor). At 320 px on a half sheet: role labels 7.84 px, D tokens 7.28, two-character D 6.02, rink-map vocabulary 6.72. 197 of 201 rink diagrams have text under 11 px. The proposal:
   - (1) DONE in W639: one-character forward tokens fs 3 → 3.9 (10.9 px on a half sheet at 320; ~12.2 px on a full sheet, which is held at 640 px), 348 tokens in 139 SVGs, nothing else moved;
-  - (2) `LABEL_MIN = 3.95` ft for role and zone labels in `playSvg` (11.06 px at 320), staged module by module behind a per-spec flag;
-  - (3) a CSS width cap of about 560 px on half sheets, so desktop labels stay at ~21 px;
+  - (2) DONE in W640 for zone_entries: `LABEL_MIN = 3.95` ft for role and zone labels (10.9 px at 320 in a 288 px column), behind a per-spec `labelFloor` flag, with two-line wrapping, a label gap and a guarded spot knockout. The other modules follow;
+  - (3) DONE in W640: a CSS width cap of 560 px on FLOORED half sheets only, so desktop labels stay at ~21 px;
   - excluded: route tags (collisions) and `rink-map-end-zone`, which needs a redesign, not a floor.
 
   Simulated cost of (2): 0 collisions, but 110 of 154 half sheets change and 218 labels move. +43 labels sit nearer another glyph (the W405 wrong-player risk), so each changed diagram needs a diagram-reviewer read. Two-character tokens and D triangles can't grow without a bigger glyph (radius 2.9 is asserted by check-arrivals and check_geometry). The worklist and data are in that session's scratchpad (`w639_rink/worklist_P3.95_F3.9.tsv`); regenerate them if they are gone.

@@ -41,9 +41,19 @@ ATTR = re.compile(r'(\w[\w-]*)="([^"]*)"')
 
 def boxes(svg):
     out = []
+    # W640: a wrapped label is one <text> with two <tspan>s, each carrying its own x/y.
+    # Treat each tspan as its own line box (inheriting the parent's font-size and anchor);
+    # stripping the tags instead would join both lines into one over-wide box at the parent's y.
+    lines = []
     for m in re.finditer(r'<text ([^>]*?)>(.*?)</text>', svg, re.S):
         d = dict(ATTR.findall(m.group(1)))
-        lab = re.sub(r'<[^>]+>', '', m.group(2)).strip()
+        if '<tspan' in m.group(2):
+            for t in re.finditer(r'<tspan ([^>]*?)>([^<]*)</tspan>', m.group(2)):
+                lines.append(({**d, **dict(ATTR.findall(t.group(1)))}, t.group(2)))
+        else:
+            lines.append((d, m.group(2)))
+    for d, body in lines:
+        lab = re.sub(r'<[^>]+>', '', body).strip()
         if not lab: continue
         try: x, y, fs = float(d['x']), float(d['y']), float(d.get('font-size', 3))
         except (KeyError, ValueError): continue

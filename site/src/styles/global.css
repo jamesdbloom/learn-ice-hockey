@@ -2844,6 +2844,18 @@ figure.drill svg {
   margin-inline: auto;
   display: block;
 }
+/* W640 (1 Dec 2026): the same trade for rink diagrams whose labels were floored at ~11 px
+   on a 320 px phone (`labelFloor` in site/scripts/lib/rink.mjs, which marks the SVG root
+   with `data-label-floor`). Uncapped, those labels reach ~30 px in a 792 px desktop column;
+   at 560 px they are ~21 px, the same as an unfloored half sheet at full column width.
+   SCOPED TO FLOORED SHEETS ON PURPOSE: capping every half sheet would shrink the
+   unfloored 2.8 ft labels from ~21 px to ~15 px on desktop for no phone gain. Full sheets
+   are excluded (they scroll at 640 px, are already above the floor and never carry the attribute). The column is narrower than
+   560 below ~600 px, so a phone is untouched. */
+figure.diagram:not(.diagram--full) svg[data-label-floor] {
+  max-width: 560px;
+  margin-inline: auto;
+}
 figure.diagram figcaption {
   margin-top: 0.6rem;
   font-size: 0.9rem;

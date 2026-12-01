@@ -69,6 +69,11 @@ const threeLanes = {
   title: 'Three lanes at the line',
   owner: 'content/systems/zone_entries.md',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ THIS CAPTION SAYS `on the blue line` AND MUST NOT GO BACK TO `on the paint`.
@@ -146,9 +151,9 @@ const threeLanes = {
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 15, dy: -12 } },  // (40, -12)
 
     // Own team. The frozen shape is the lesson: two on the line, one behind it.
-    { id: 'F', pos: 'F', at: WIDE_R,   label: 'wide lane, at the line' },
+    { id: 'F', pos: 'F', at: WIDE_R,   label: 'wide lane, at the line', labelHint: [0, 7] },
     { id: 'F', pos: 'F', at: WIDE_L,   label: 'wide lane, at the line' },
-    { id: 'F', pos: 'F', at: LAST_MAN, label: 'carrier, a stride behind' },
+    { id: 'F', pos: 'F', at: LAST_MAN, label: 'carrier, a stride behind', labelHint: [0, -11], labelWrap: true },
   ],
 
   // Not numbered. Numbering would assert an order between the two wide players,
@@ -182,6 +187,11 @@ const wideEntry = {
   title: 'The wide entry',
   owner: 'content/systems/zone_entries.md',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -247,7 +257,7 @@ const wideEntry = {
     // The defenceman being beaten: inside the carrier and level with him, which is
     // what "outside the defenceman" means.
     { id: 'D',  team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 12, dy: 27 },  // (37, 27)
-      label: 'has to turn and skate' },
+      label: 'has to turn and skate', labelHint: [0, -9] },
     // The partner. Two opposition defencemen is not decoration — the section's own
     // failure case is arriving "alone below the goal line with three defenders
     // between you and the net", and a wide entry drawn against one defender would
@@ -257,14 +267,14 @@ const wideEntry = {
     // Short label on purpose. The placer works in rink feet and a long one
     // anchored this close to the left edge of the frame has no legal box near its
     // own player, so it gets thrown across the ice on a leader line.
-    { id: 'F',  pos: 'F', at: WIDE_CARRIER, label: 'goes outside' },
-    { id: 'F',  pos: 'F', at: NET_DRIVER,   label: 'driving the net' },
+    { id: 'F',  pos: 'F', at: WIDE_CARRIER, label: 'goes outside', labelHint: [-18, -3] },
+    { id: 'F',  pos: 'F', at: NET_DRIVER,   label: 'driving the net', labelHint: [-21, -3] },
     // "A third player high for the back-door or point option" — the section's own
     // words, and one player genuinely offering either, so the label says both.
     { id: 'F',  pos: 'F', at: { at: 'top-of-circle:left', dy: 8 },               // (54, -14)
-      // labelHint: about 8 ft left of where the placer put it. The unhinted slot put "point" across the faceoff
-      // dot; the label is too long to clear the circle's arc as well (label audit, 3 Nov 2026).
-      label: 'high: back-door or point', labelHint: [-8, -6] },
+      // labelHint (W640): below him on a short leader, under the faceoff dot rather than
+      // across it, which is what the 3 Nov label audit asked for; the words still cross the arc.
+      label: 'high: back-door or point', labelHint: [-2, -12] },
   ],
 
   routes: [
@@ -344,6 +354,11 @@ const delayCurl = {
   title: 'The delay and curl-back',
   owner: 'content/systems/zone_entries.md',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   // ✂️ W291, 12 November 2026 (1,033 -> 943 chars). Two hosts, rendered: zone_entries.md
@@ -455,8 +470,11 @@ const delayCurl = {
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 4, dy: -14 } },  // (29, -14)
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 5, dy: 6 } },    // (30, 6)
 
-    // SG165 labelHint: under F, below the neutral-zone dot rather than through it.
-    { id: 'F', pos: 'F', at: DELAY_AT, label: 'alone: turn away, do not stop', labelHint: [0.75, -15.8] },
+    // labelHint (W640, review F3): left of and below him on two lines, leaderless. SG165 put the
+    // label below the neutral-zone dot; at the floor size every slot that clears the dot is
+    // nearer the blue-line D than him, so the words sit over the dot and the spot is knocked
+    // out WHOLE under them (rink.mjs placeLabels) instead of showing as a half-covered crescent.
+    { id: 'F', pos: 'F', at: DELAY_AT, label: 'turn away, don\u2019t stop', labelHint: [-10, -9.5] },
     { id: 'F', pos: 'F', at: DELAY_SUPPORT, label: 'late support, arriving' },
   ],
 
@@ -502,6 +520,11 @@ const hardRim = {
   title: 'The hard rim',
   owner: 'content/systems/zone_entries.md',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -525,13 +548,13 @@ const hardRim = {
     // any route from here finishes pointing at the carrier, and the corpus does
     // not draw arrows that read as a collision.
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'boards:right', dx: -30, dy: -14 },   // (39, 28.5)
-      label: 'stepping up, from inside' },
+      label: 'stepping up, from inside', labelHint: [18, -1.5], labelWrap: true },
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'high-slot', dx: 4, dy: -12 },        // (73, -12)
-      label: 'the partner, has to rotate' },
+      label: 'the partner, has to rotate', labelHint: [-18, -4.5] },
 
-    { id: 'F', pos: 'F', at: RIM_CARRIER, label: 'rims it, low and hard' },
+    { id: 'F', pos: 'F', at: RIM_CARRIER, label: 'rims it, low and hard', labelHint: [-16, -9] },
     { id: 'F', pos: 'F', at: { at: 'boards:left', dx: -18, dy: 6 },                   // (51, -36.5)
-      label: 'coming down the far wall' },
+      label: 'coming down the far wall', labelHint: [-18, 1.5], labelWrap: true },
   ],
 
   routes: [
@@ -564,6 +587,11 @@ const softAreaDump = {
   title: 'The soft area dump',
   owner: 'content/systems/zone_entries.md',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -584,10 +612,10 @@ const softAreaDump = {
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'faceoff-dot:left', dx: 6, dy: 8 },   // (75, -14)
-      label: 'has to turn and retrieve' },
+      label: 'has to turn and retrieve', labelHint: [-10, 11] },
 
-    { id: 'F', pos: 'F', at: SOFT_CARRIER, label: 'places it, does not fire it' },
-    { id: 'F', pos: 'F', at: SOFT_CHASER,  label: 'chaser, two seconds' },
+    { id: 'F', pos: 'F', at: SOFT_CARRIER, label: 'places it, does not fire it', labelHint: [-4, 9] },
+    { id: 'F', pos: 'F', at: SOFT_CHASER,  label: 'chaser', labelHint: [-12, -3.5] },
   ],
 
   routes: [
@@ -624,6 +652,11 @@ const chipPast = {
   title: 'The chip past a defenceman',
   owner: 'content/systems/zone_entries.md',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -647,8 +680,8 @@ const chipPast = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D', team: 'opp', pos: 'D', at: CHIP_D, label: 'committing hard and early' },
-    { id: 'F', pos: 'F', at: CHIP_CARRIER, label: 'chips early' },
+    { id: 'D', team: 'opp', pos: 'D', at: CHIP_D, label: 'committing hard and early', labelHint: [8, -15], labelWrap: true },
+    { id: 'F', pos: 'F', at: CHIP_CARRIER, label: 'chips early', labelHint: [-6, -9] },
   ],
 
   routes: [
@@ -682,6 +715,11 @@ const crossCorner = {
   title: 'The cross-corner dump',
   owner: 'content/systems/zone_entries.md',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -702,27 +740,26 @@ const crossCorner = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    // labelHint (W403): below him, shifted toward the net to clear the dump's line. The
-    // placer's slot above him laid the words along the top of the faceoff circle he stands
-    // in; from below, the circle crosses them once, steeply, at its left edge.
+    // labelHint (W640): above him on two lines, leaderless, clear of the dump's line.
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'top-of-circle:right', dx: 2, dy: 2 },  // (56, 24)
-      label: 'best placed — taken out of it', labelHint: [5.5, -8] },
+      label: 'best placed — taken out of it', labelHint: [-2, 9] },
     // Moved off the diagonal. At (62, -16) this triangle sat under four feet from
     // the dump's own line and rendered with the puck path drawn straight through
     // the glyph. From here, in front of his own net on the weak side, the length
     // of the retrieval is also visible, which is the point of the play.
     // W440: was "long backhand retrieval", which no hint could lift off the bottom arc of
     // the upper circle or the top of his own (W403). "long retrieval" is the section's own
-    // phrase ("a long retrieval on their backhand"), and at this length it fits above him,
-    // between the two circles' hash marks; the caption still says "backhand".
+    // phrase ("a long retrieval on their backhand"); the caption still says "backhand".
+    // labelHint (W640, review F2): above him on two lines, on HIS side of the dump's line, so
+    // neither the words nor the leader cross the puck's path; the wrapped-block gap keeps it
+    // clear of "best placed" above.
     { id: 'D', team: 'opp', pos: 'D', at: WEAK_SIDE_D,     // (71, -8)
-      label: 'long retrieval', labelHint: [-4, 7] },
+      label: 'long retrieval', labelHint: [-4, 9], labelWrap: true },
 
-    // labelHint (W403): up and to his right, inside the zone. Moving "best placed" freed the
-    // slot this label used to take, and the placer then put it over the blue line, the line
-    // through "diagonally". Here the words clear the line entirely.
-    { id: 'F', pos: 'F', at: CROSS_CARRIER, label: 'shoots it diagonally', labelHint: [16, 6] },
-    { id: 'F', pos: 'F', at: CROSS_WINGER,  label: 'far winger, already going' },
+    // labelHint (W640): above him and toward the centre line, on two lines, leaderless; the
+    // words touch the blue line (they cannot clear it and stay nearest him).
+    { id: 'F', pos: 'F', at: CROSS_CARRIER, label: 'shoots it diagonally', labelHint: [-6, 9] },
+    { id: 'F', pos: 'F', at: CROSS_WINGER,  label: 'far winger, already going', labelHint: [-2, 7.5] },
   ],
 
   routes: [
@@ -777,6 +814,10 @@ const flipOverTrap = {
   title: 'The flip over a trap',
   owner: 'content/systems/zone_entries.md',
   half: false,
+  // W640 (1 Dec 2026): set for consistency with the rest of the module, but a FULL sheet is
+  // already above LABEL_MIN (2.8 x 1.7 = 4.76 ft) and never wraps, so nothing here moved and
+  // this diagram is byte-identical to before; its labelHint comments below are current.
+  labelFloor: true,
   width: 900,
 
   // The shorthanded-icing scope (USA Hockey 624(b)(1) classifications; NHL 81.6 major
@@ -871,6 +912,11 @@ const trapezoidAim = {
   title: 'Dumping and the trapezoid',
   owner: 'content/systems/zone_entries.md',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -928,9 +974,9 @@ const trapezoidAim = {
     // on which they may play the puck"). Player kept; no route or puck moved.
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'behind-net', dx: 2.5 } },   // (96.5, 0)
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'faceoff-dot:right', dx: 10, dy: -6 },  // (79, 16)
-      label: 'has to go and get it' },
+      label: 'has to go and get it', labelHint: [0, -9], labelWrap: true },
 
-    { id: 'F', pos: 'F', at: TRAP_CARRIER, label: 'aims for the corner' },
+    { id: 'F', pos: 'F', at: TRAP_CARRIER, label: 'aims for the corner', labelHint: [0, -7.5] },
     { id: 'F', pos: 'F', at: TRAP_CHASER,  label: 'forechecker arriving' },
   ],
 
@@ -983,6 +1029,11 @@ const outsideShoulder = {
   owner: 'content/systems/zone_entries.md',
   title: 'Attacking the outside shoulder',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1026,6 +1077,11 @@ const outsideShoulder = {
         { at: 'blue-line', dy: -4 },              // (25, -4)
       ],
       label: 'the inside lane',
+      // labelDx (W640): at the floor size the bold label's left end reached the blue line,
+      // drawn in the same blue, where the halo cannot separate them. Moved 1 ft toward the
+      // tops of the circles -- the LABEL only; the polygon above is unchanged. (2 ft cleared
+      // the line too but overran the zone's dashed right edge; 1 ft leaves ~4 CSS px of ice.)
+      labelDx: 1,
     },
   ],
 
@@ -1099,6 +1155,11 @@ const middleDrive = {
   owner: 'content/systems/zone_entries.md',
   title: 'The middle drive',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1133,9 +1194,9 @@ const middleDrive = {
     { id: 'D', team: 'opp', pos: 'D', at: MD_D_HIGH },
     { id: 'D', team: 'opp', pos: 'D', at: MD_D_LOW },
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    // labelHint: above him, toward the boards. The unhinted slot put the words across the
-    // neutral-zone dot (label audit, 3 Nov 2026).
-    { id: 'F', pos: 'F', at: MD_CARRIER, label: 'carrier, wide', labelHint: [0, 7] },
+    // labelHint: above him, a little toward the centre line, leaderless; below him the words
+    // cover the neutral-zone dot (label audit, 3 Nov 2026).
+    { id: 'F', pos: 'F', at: MD_CARRIER, label: 'carrier, wide', labelHint: [-4, 7] },
     { id: 'F', pos: 'F', at: MD_DRIVER,  label: 'no puck, full speed' },
   ],
 
@@ -1264,6 +1325,11 @@ const trailSkateDrag = {
   owner: 'content/systems/zone_entries.md',
   title: 'The trail-skate drag',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   // ⚠️⚠️ BOOK SCOPE OF THE SPOKEN CAPTION, 26 Sep 2026. The comment block above was
@@ -1310,7 +1376,7 @@ const trailSkateDrag = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D', team: 'opp', pos: 'D', at: DRAG_D, label: 'standing up at the line' },
+    { id: 'D', team: 'opp', pos: 'D', at: DRAG_D, label: 'standing up at the line', labelHint: [16, -1.5], labelWrap: true },
     // ⚠️ LABEL: `on the line`, NOT `on the paint`. A player label is read in total
     // isolation on the picture, and `the paint` is an OWNED TERM: language_and_glossary.md's Glossary
     // defines it as the light-blue CREASE, and the corpus's own instruction is `stay out of
@@ -1322,8 +1388,8 @@ const trailSkateDrag = {
     // SECTION, NOT AGAINST THIS LABEL: zone_entries.md:148 (a `facts` line, voiced ALONE),
     // :163, :173 and :188 all say "the paint" meaning the twelve inches of blue line.
     // Reported to the coordinator; content/ is not this file's to change.
-    { id: 'F', pos: 'F', at: DRAG_WINGER, label: 'trail skate on the line' },
-    { id: 'F', pos: 'F', at: DRAG_CARRIER, label: 'carrier, a stride behind' },
+    { id: 'F', pos: 'F', at: DRAG_WINGER, label: 'trail skate on the line', labelHint: [4, 9.5] },
+    { id: 'F', pos: 'F', at: DRAG_CARRIER, label: 'a stride behind', labelHint: [-8, -11] },
   ],
 
   // Not numbered: both routes happen in the same instant, not in sequence.
@@ -1367,6 +1433,11 @@ const dropPass = {
   owner: 'content/systems/zone_entries.md',
   title: 'The drop pass',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1388,8 +1459,8 @@ const dropPass = {
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 8, dy: 10 } },   // (33, 10)
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 9, dy: -6 } },   // (34, -6)
-    { id: 'F', pos: 'F', at: DROP_CARRIER, label: 'drove on as the decoy' },
-    { id: 'F', pos: 'F', at: DROP_TRAILER, label: 'arriving, has not touched it yet' },
+    { id: 'F', pos: 'F', at: DROP_CARRIER, label: 'drove on as the decoy', labelHint: [16, -7.5] },
+    { id: 'F', pos: 'F', at: DROP_TRAILER, label: 'arriving, has not touched it yet', labelHint: [32, -7.5] },
   ],
 
   routes: [
@@ -1441,6 +1512,11 @@ const highTriangle = {
   owner: 'content/systems/zone_entries.md',
   title: 'The high triangle',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1460,15 +1536,18 @@ const highTriangle = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D', team: 'opp', pos: 'D', at: TRI_D_NEAR, label: 'slides to the carrier', labelHint: [5, 13] },   // W520: was [0, -7.5], which put the words between the two D glyphs with no visible leader. Now above him, past his own arrowhead and toward the carrier, on a diagonal leader that clears the arrow. The carrier's own label is displaced above him as a result, with its own leader.
+    // labelHint (W640, review F4a): right of him on two lines, short leader. HEAD's slot above
+    // him toward the carrier (W520) cannot be reached at the floor size: a joint search over
+    // this label and the carrier's found no arrangement with it there and every label nearest
+    // its own player.
+    { id: 'D', team: 'opp', pos: 'D', at: TRI_D_NEAR, label: 'slides to the carrier', labelHint: [20, -1], labelWrap: true },
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'blue-line', dx: 10, dy: -8 } },  // (35, -8)
-    { id: 'F', pos: 'F', at: TRI_CARRIER, label: 'drives wide, has the puck', labelHint: [0, -7.5] },
-    { id: 'F', pos: 'F', at: TRI_WIDE, label: 'drives wide, no puck', labelHint: [0, 6] },   // [0, 8] sat on the neutral-zone dot; [0, 6] mirrors the carrier's label (3 Nov 2026)
-    // W558 labelHint (20 Nov 2026): [11.03, -15.25] ran the words ALONG the centre circle's arc
-    // (--severe "runs along"). [12, 6] is one of only two hints the placer honours here: still across
-    // the circle and the blue line (34 ft of label in a 25 ft gap cannot clear both), but no longer
-    // running along either.
-    { id: 'F', pos: 'F', at: TRI_TRAILER, label: 'trails to the high slot', labelHint: [12, 6] },
+    { id: 'F', pos: 'F', at: TRI_CARRIER, label: 'drives wide, has the puck', labelHint: [32, -6] },
+    { id: 'F', pos: 'F', at: TRI_WIDE, label: 'drives wide, no puck', labelHint: [26, -5] },   // W640: right of him under his route, short leader; nearer slots cover the neutral-zone dot
+    // labelHint (W640): below-right of him on two lines ("trails into / the high slot", the
+    // section's own phrase), leaderless; the words cross the centre circle and the blue line but
+    // run along neither (W558's concern).
+    { id: 'F', pos: 'F', at: TRI_TRAILER, label: 'trails into the high slot', labelHint: [8, -10] },
   ],
 
   // Not numbered: three players arriving together, the same convention
@@ -1543,6 +1622,11 @@ const vsStandingUp = {
   owner: 'content/systems/zone_entries.md',
   title: 'Against a standing-up defence',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1563,10 +1647,10 @@ const vsStandingUp = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D', team: 'opp', pos: 'D', at: STAND_D1, label: 'holds the line, no momentum' },
-    { id: 'D', team: 'opp', pos: 'D', at: STAND_D2, label: 'holds the line' },
-    { id: 'F', pos: 'F', at: STAND_CARRIER, label: 'chips it past them' },
-    { id: 'F', pos: 'F', at: STAND_LATE, label: 'late, unmarked' },
+    { id: 'D', team: 'opp', pos: 'D', at: STAND_D1, label: 'holds the line, no momentum', labelHint: [22, -4], labelWrap: true },
+    { id: 'D', team: 'opp', pos: 'D', at: STAND_D2, label: 'holds the line', labelHint: [-8, -7.5] },
+    { id: 'F', pos: 'F', at: STAND_CARRIER, label: 'chips it past them', labelHint: [-8, -13.5] },
+    { id: 'F', pos: 'F', at: STAND_LATE, label: 'late, unmarked', labelHint: [6, -10], labelWrap: true },
   ],
 
   routes: [
@@ -1632,6 +1716,11 @@ const squashAndSlide = {
   owner: 'content/systems/zone_entries.md',
   title: 'Squash-and-slide',
   half: true,
+  // W640 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1654,11 +1743,12 @@ const squashAndSlide = {
 
   players: [
     { id: 'G', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D', pos: 'D', at: SLIDE_D_NEAR, label: 'forces the carrier outside' },
-    { id: 'D', pos: 'D', at: SLIDE_D_FAR, label: 'slides the same distance' },
-    { id: 'F', pos: 'F', at: SLIDE_F, label: 'protects the slot, not the puck' },
-    // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'F', team: 'opp', pos: 'F', at: SLIDE_CARRIER, label: 'carries in wide', labelHint: [4.5, 10.5] },
+    { id: 'D', pos: 'D', at: SLIDE_D_NEAR, label: 'forces the carrier outside', labelHint: [-4, -7.5] },
+    { id: 'D', pos: 'D', at: SLIDE_D_FAR, label: 'slides the same distance', labelHint: [-6, -7.5] },
+    { id: 'F', pos: 'F', at: SLIDE_F, label: 'protects the slot, not the puck', labelHint: [2, -9] },
+    // labelHint (W640): above-left of him on two lines, leaderless, so no leader can run along
+    // paint (the 27 Oct leader-hazard relaxation this hint was first written to avoid).
+    { id: 'F', team: 'opp', pos: 'F', at: SLIDE_CARRIER, label: 'carries in wide', labelHint: [-6, 9], labelWrap: true },
   ],
 
   routes: [

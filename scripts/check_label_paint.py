@@ -81,12 +81,29 @@ def attrs(tag: str) -> dict[str, str]:
     return dict(ATTR.findall(tag))
 
 
-def label_boxes(svg: str):
-    for m in re.finditer(r"<text\b([^>]*)>([^<]*)</text>", svg):
+def text_lines(svg: str):
+    """Yield (attrs, text) per rendered LINE. A wrapped label (W640: two-line labels on
+    floored diagrams) is one <text> holding two <tspan>s, each with its own x/y; the old
+    `([^<]*)</text>` pattern skipped those silently and under-counted. A tspan inherits the
+    parent's font-size, anchor and paint-order, and overrides x/y.
+    ⚠️ So the total counts LINES, not labels: a wrapped label whose two lines both cross paint
+    scores twice. Validated 1 Dec 2026: on HEAD's unwrapped SVGs this reports 454, the same as
+    before the change. Do not compare a post-W640 total with a pre-W640 one as if both were labels."""
+    for m in re.finditer(r"<text\b([^>]*)>(.*?)</text>", svg, re.S):
         a = attrs(m.group(1))
+        body = m.group(2)
+        if "<tspan" not in body:
+            yield a, re.sub(r"<[^>]+>", "", body)
+            continue
+        for t in re.finditer(r"<tspan\b([^>]*)>([^<]*)</tspan>", body):
+            yield {**a, **attrs(t.group(1))}, t.group(2)
+
+
+def label_boxes(svg: str):
+    for a, raw in text_lines(svg):
         if a.get("paint-order") != "stroke":
             continue
-        text = m.group(2).strip()
+        text = raw.strip()
         if not text:
             continue
         try:
