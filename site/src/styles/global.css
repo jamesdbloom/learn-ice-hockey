@@ -2856,6 +2856,13 @@ figure.diagram:not(.diagram--full) svg[data-label-floor] {
   max-width: 560px;
   margin-inline: auto;
 }
+/* W641 (W640 site review): under a capped figure the caption and the key link ran the full
+   792 px column, starting 116 px left of the picture. Hold them to the picture's width. */
+figure.diagram:not(.diagram--full):has(svg[data-label-floor]) > figcaption,
+figure.diagram:not(.diagram--full):has(svg[data-label-floor]) > .diagram-source {
+  max-width: 560px;
+  margin-inline: auto;
+}
 figure.diagram figcaption {
   margin-top: 0.6rem;
   font-size: 0.9rem;

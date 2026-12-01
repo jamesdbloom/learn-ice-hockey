@@ -128,6 +128,11 @@ const forecheckAngling = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'Angling the retrieval',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -150,11 +155,14 @@ const forecheckAngling = {
     // restored and what it costs (one reviewed WARN, shared with forecheck-212 on this
     // identical route, never a build failure).
     { id: 'G', team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'D', team: 'opp', pos: 'D', at: CARRIER, label: 'retrieving the puck', labelHint: [-13.5, 6] },
-    // labelHint: directly below F with no leader; the placer's own slot was 21 ft away with the
-    // faceoff dot inside "forechecker" (faceoff-dot census, 27 Oct 2026).
-    { id: 'F', pos: 'F', at: F1_AT,                label: 'the forechecker', labelHint: [-4, -6] },
+    // labelHint (W641): up and left of him on two lines, short leader across the goal line. The
+    // 27 Oct slot (a leader clear of painted lines, dots and the puck) no longer fits at the floor
+    // size; this one's leader crosses the goal line once and runs along nothing.
+    { id: 'D', team: 'opp', pos: 'D', at: CARRIER, label: 'retrieving the puck', labelHint: [-15, 6], labelWrap: true },
+    // labelHint (W641): left of F, level with him, leaderless, the words across the goal line and
+    // the top of the faceoff circle, clear of its dot. Directly below F (27 Oct) would run off the
+    // ice at the floor size: the label is wider than the gap between F and the boards.
+    { id: 'F', pos: 'F', at: F1_AT,                label: 'the forechecker', labelHint: [-21, -2] },
   ],
 
   routes: [
@@ -172,6 +180,11 @@ const forecheck212 = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'The 2-1-2 forecheck',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -308,23 +321,32 @@ const forecheck212 = {
     // section's headline concession is that it is not ("What it concedes:
     // everything behind it").
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER,                              label: 'puck carrier' },
-    // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'D2', team: 'opp', pos: 'D', at: { at: 'corner:left', dx: -4, dy: 6 }, label: 'the reverse', labelHint: [-13.5, 3] },
+    // W641 wording: "carrier", not "puck carrier" -- the section's own word ("The carrier behind
+    // their net will turn up the wall", 2-1-2 section; the caption's "angles the carrier"). At the
+    // floor size "puck carrier" had no slot nearer D1 than the goaltender; "carrier" sits just
+    // left of him, nearer him than the G. It touches route tag 2 (placeLabels names it): there is
+    // no tag-free slot beside him, and the two stay legible at 288 px.
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER,                              label: 'carrier' },
+    // No labelHint (W641): the 27 Oct [-13.5, 3] is not taken at the floor size; the placer's
+    // own slot (left of D2 on a short leader, beside the faceoff spot) is identical without it.
+    { id: 'D2', team: 'opp', pos: 'D', at: { at: 'corner:left', dx: -4, dy: 6 }, label: 'the reverse' },
     { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right',                    label: 'first option' },
-    // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'W2', team: 'opp', pos: 'F', at: 'half-wall:left',                     label: 'cross-ice option', labelHint: [-16.5, 0] },
+    // No labelHint (W641): the 27 Oct [-16.5, 0] is not taken at the floor size and the placer's
+    // own slot is identical without it; no label in this diagram needs the leader-hazard relaxation.
+    { id: 'W2', team: 'opp', pos: 'F', at: 'half-wall:left',                     label: 'cross-ice option' },
 
     // Own team. Two deep, one high, two on the line — the shape the facts block states.
     // F3's coordinate is the section's own phrase rather than a guess: the facts
     // block says "roughly the top of the circles", so it is top-of-circle with the
     // sided offset taken back out, i.e. (54, 0).
-    // labelHint: level with F1 and to its left, on a short leader. Placed by the table the label
-    // sat by the lower circle's top, nearer F3 than F1 and almost stacked with "high, middle",
-    // on a long leader that followed the circle at its upper end (diagram review, 27 Oct 2026).
-    { id: 'F1', pos: 'F', at: F1_AT,                                  label: 'takes the weak side', labelHint: [-20, -2] },
-    { id: 'F2', pos: 'F', at: F2_AT,                                  label: 'takes the option' },
-    { id: 'F3', pos: 'F', at: { at: 'top-of-circle:right', dy: -22 }, label: 'high, middle' },
+    // No labelHint (W641): the 27 Oct [-20, -2] (level with F1, to its left) is not taken at the
+    // floor size. The placer's own slot is just below-left of F1 on a short leader, nearest F1,
+    // clear of "high, middle" -- not the 27 Oct failure of a long leader along the circle.
+    { id: 'F1', pos: 'F', at: F1_AT,                                  label: 'takes the weak side' },
+    // labelHints (W641): "takes the option" up and left of F2 on two lines, leaderless (one line
+    // below him collided with D1's label); "high, middle" below F3, leaderless.
+    { id: 'F2', pos: 'F', at: F2_AT,                                  label: 'takes the option', labelHint: [-15, 5], labelWrap: true },
+    { id: 'F3', pos: 'F', at: { at: 'top-of-circle:right', dy: -22 }, label: 'high, middle', labelHint: [0, -10] },
     { id: 'D',  pos: 'D', at: 'point:right',                          label: 'holds the line' },
     { id: 'D',  pos: 'D', at: 'point:left',                           label: 'holds the line' },
   ],
@@ -432,6 +454,11 @@ const forecheck212Stacked = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'The stacked 2-1-2',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -504,12 +531,16 @@ const forecheck212Stacked = {
     // "F1 and F2 both come from the same side to overload one corner". F1 is at
     // the same depth as the spread version's F1 and on the opposite side of the
     // net, so the two pictures differ in exactly the thing being compared.
-    { id: 'F1', pos: 'F', at: STACK_F1,                       label: 'first in', labelHint: [-0.73, 6.75] },
-    { id: 'F2', pos: 'F', at: STACK_F2,                       label: 'same corner' },
+    // labelHints (W641): "first in" below-left of F1, leaderless, clear of D1; "same corner" up
+    // and left of F2 on a short leader. Below F2 every slot sits nearer F1 at the floor size, and
+    // the placer's own slot put the words under W1.
+    { id: 'F1', pos: 'F', at: STACK_F1,                       label: 'first in', labelHint: [-9, -7] },
+    { id: 'F2', pos: 'F', at: STACK_F2,                       label: 'same corner', labelHint: [-16.5, 3] },
     // "F3 shades to the puck side instead, so that all three forwards overload
     // one corner and the far-side breakout is conceded deliberately." Same depth
     // as the spread version's F3 (x 54); only the side has changed.
-    { id: 'F3', pos: 'F', at: { at: 'top-of-circle:right', dy: -6 }, label: 'shades to the puck' },
+    // labelHint (W641): below-left of him on two lines ("shades / to the puck"), leaderless.
+    { id: 'F3', pos: 'F', at: { at: 'top-of-circle:right', dy: -6 }, label: 'shades to the puck', labelHint: [-9, -10], labelWrap: true },
     { id: 'D',  pos: 'D', at: 'point:right',                  label: 'holds the line' },
     { id: 'D',  pos: 'D', at: 'point:left',                   label: 'holds the line' },
   ],
@@ -554,6 +585,11 @@ const forecheck122 = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'The 1-2-2 forecheck',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -654,8 +690,13 @@ const forecheck122 = {
     { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
     // The section's own counter to this system: "D-to-D passes to shift the wall",
     // and "if the whole shape simply shifts across ... D-to-D is a free reset".
-    { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2,             label: 'the D-to-D reset' },
-    { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right',  label: 'the outlet' },
+    // labelHint (W641): up and left of him on two lines, short leader.
+    { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2,             label: 'the D-to-D reset', labelHint: [-15, 6], labelWrap: true },
+    // Unlabelled (W641 diagram review): at the floor size "the outlet" had no slot beside W1 and
+    // landed nearer F2's glyph than W1's. F2 is the player who jumps the outlet, so it read as
+    // F2 BEING the outlet (W405). The describe and the section prose carry "the outlet"; route
+    // three is the pass to W1. W2 is unlabelled too.
+    { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right' },
     { id: 'W2', team: 'opp', pos: 'F', at: 'half-wall:left' },
 
     // One glyph deep (x 78), two level in the middle band (x 54 and 57), two on
@@ -663,11 +704,14 @@ const forecheck122 = {
     // not fit: the placer sizes a label by its character count, and the long
     // versions crowded the carrier's corner badly enough to move other labels
     // onto the goaltender. The caption carries the jobs.
-    { id: 'F1', pos: 'F', at: F1_STEER,                        label: 'the dog' },
-    { id: 'F2', pos: 'F', at: F2_FOX,                          label: 'the fox' },
+    // labelHints (W641): "the dog" left of F1 and "the fox" below F2, both leaderless. With
+    // "the fox" to F2's right (and W1 still labelled), the placer stacked "the fox", "the outlet"
+    // and "the dog" in the circle as one three-line label; below F2 it reads as F2's alone.
+    { id: 'F1', pos: 'F', at: F1_STEER,                        label: 'the dog', labelHint: [-12, 0] },
+    { id: 'F2', pos: 'F', at: F2_FOX,                          label: 'the fox', labelHint: [0, -7] },
     // "F3 (hawk) roams the high middle, protecting the centre lane." Level with
     // F2 rather than behind it, because the shape's middle layer is a layer.
-    { id: 'F3', pos: 'F', at: { at: 'high-slot', dx: -12 },     label: 'the hawk' },
+    { id: 'F3', pos: 'F', at: { at: 'high-slot', dx: -12 },     label: 'the hawk', labelHint: [-6, -8] },
     { id: 'D',  pos: 'D', at: 'point:right',                    label: 'holds the line' },
     // "the weak-side D stays home in the middle as the safety" — and the counter
     // section is explicit that this player is "the safety *inside* the shape,
@@ -749,6 +793,11 @@ const forecheck131 = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'The 1-3-1 forecheck',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -832,28 +881,31 @@ const forecheck131 = {
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
     { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
     { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2 },
-    { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right', label: 'the outlet' },
+    // labelHint (W641): below W1, inside the circle, leaderless.
+    { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right', label: 'the outlet', labelHint: [3, -8] },
     { id: 'W2', team: 'opp', pos: 'F', at: 'half-wall:left' },
 
     // 1 — 3 — 1, counted from the goal line outwards: F1 at x 78, the line at
     // x 54, the safety at x 25. Three unambiguous bands.
-    // labelHint: moves this label off a neighbour's label, where the two stacked and read
-    // as one player's two-line label (label audit, 27 Oct 2026).
-    { id: 'F1', pos: 'F', at: F1_STEER,   label: 'steers, does not chase', labelHint: [-21, 1.5] },
-    // labelHint: left of F2. Below it, the words sat over F1's "steers, does not chase" and
-    // read as F2's two-line label, with the leader on the circle (diagram review, 27 Oct 2026).
-    { id: 'F2', pos: 'F', at: LINE3_WALL, label: 'on the wall', labelHint: [-13, 0] },
+    // labelHint (W641): one line, left of him across the circle, on a leader. At the floor size
+    // the label is ~49 ft long; no two-line slot near him is free (the circle, its dot and the
+    // wall labels crowd it), and the 27 Oct slot sat on a neighbour's label.
+    { id: 'F1', pos: 'F', at: F1_STEER,   label: 'steers, does not chase', labelHint: [-28.5, 2] },
+    // labelHint (W641): below-left of F2, leaderless, clear of "the outlet" above and of
+    // "steers, does not chase" below (27 Oct: below him the two read as one two-line label).
+    { id: 'F2', pos: 'F', at: LINE3_WALL, label: 'on the wall', labelHint: [-6, -8] },
     // "with the defenceman in the middle as the read-maker" — a defender triangle
     // in the middle of the line of three is what makes this a 1-3-1 rather than
     // the three-forward shape the section explicitly rules out.
-    { id: 'D',  pos: 'D', at: LINE3_MID,  label: 'the read-maker' },
-    { id: 'F3', pos: 'F', at: LINE3_FAR,  label: 'the far wall' },
+    { id: 'D',  pos: 'D', at: LINE3_MID,  label: 'the read-maker', labelHint: [9, -12] },
+    { id: 'F3', pos: 'F', at: LINE3_FAR,  label: 'the far wall', labelHint: [-18, -2] },
     // "The single high player is the safety, responsible for anything that gets
     // behind the line of three." One player, in the middle, behind the line.
-    // labelHint: under the D, shifted toward our end, with a short diagonal leader that
-    // crosses the blue line instead of running down it; to the right it stacked over
-    // "the read-maker" (27 Oct 2026).
-    { id: 'D',  pos: 'D', at: 'centre-point', label: 'the safety, last man', labelHint: [-8.5, -7] },
+    // No labelHint (W641): the 27 Oct [-8.5, -7] (under the D, toward our end, short leader across
+    // the blue line rather than down it) is not taken at the floor size, and the placer's own slot is
+    // identical without it: directly under the D, leaderless, the words across the blue line and
+    // clear of "the read-maker" (which stacked with it when it sat to the right, 27 Oct 2026).
+    { id: 'D',  pos: 'D', at: 'centre-point', label: 'the safety, last man' },
   ],
 
   // Unnumbered on purpose. "As the puck commits to one side, the whole line
@@ -943,6 +995,11 @@ const forecheckPinch = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'The pinch from the point',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1131,14 +1188,16 @@ const forecheckPinch = {
     // enough to collide with F1's glyph in every slot near the carrier, so it fell
     // through to the grid fallback and landed nearer F1 than the carrier it named.
     // The route and the caption say what a rim is.
-    { id: 'D1', team: 'opp', pos: 'D', at: 'corner:right',   label: 'the rim' },
+    // labelHint (W641): just below him, leaderless; the placer's own slot was a leader nearer
+    // F1's glyph than his.
+    { id: 'D1', team: 'opp', pos: 'D', at: 'corner:right',   label: 'the rim', labelHint: [3, -7] },
     // "by the time their defenceman has the puck down there their forwards have
     // already released above it — climbing towards their blue line looking for
     // the exit". Drawn because it is the reason the weak-side defenceman stays
     // home; without an opponent going the other way, a safety looks like a player
     // doing nothing.
     { id: 'W2', team: 'opp', pos: 'F', at: { at: 'top-of-circle:left', dx: -6, dy: -4 },
-      label: 'already climbing' },
+      label: 'already climbing', labelHint: [0, -7] },
 
     // Two deep, one high, two on the line — the 2-1-2 of the section above, with
     // the puck now in the corner rather than behind the net.
@@ -1151,8 +1210,10 @@ const forecheckPinch = {
     // point you are vacating. This is the exchange that makes pinching safe: you
     // go down, F3 comes back. If F3 is in the corner, the exchange is not
     // available."
-    { id: 'F3', pos: 'F', at: F3_HIGH,                                     label: 'covers the point' },
-    { id: 'D',  pos: 'D', at: D_STRONG,                                    label: 'arrive on contact', labelHint: [-11, -7] },
+    // labelHints (W641): "covers the point" below F3, leaderless; "arrive on contact" left of the
+    // D on two lines, leaderless, off the blue line.
+    { id: 'F3', pos: 'F', at: F3_HIGH,                                     label: 'covers the point', labelHint: [-6, -8] },
+    { id: 'D',  pos: 'D', at: D_STRONG,                                    label: 'arrive on contact', labelHint: [-15, -2], labelWrap: true },
     { id: 'D',  pos: 'D', at: { at: 'point:left', dy: 12 },                label: 'the safety' },
   ],
 
@@ -1221,6 +1282,11 @@ const forecheckRolesRotate = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'The roles rotate mid-shift',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ TRIMMED AGAIN 25 October 2026 (1,311 chars). CUT: "nobody has swapped position, they
@@ -1339,16 +1405,23 @@ const forecheckRolesRotate = {
 
   players: [
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, SG103, 27 Oct 2026).
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER,             label: 'the D-to-D', labelHint: [-16, 0] },
+    // Unlabelled (W641 diagram review): "the D-to-D" had no slot beside D1 at the floor size and
+    // landed nearer F2's glyph than D1's -- a wrong-player read (W405). The caption opens "Drawn
+    // just after the opponents pass it defenceman to defenceman" and the dashed D1 -> D2 pass
+    // shows it, so the picture loses nothing.
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
     { id: 'D2', team: 'opp', pos: 'D', at: ROT_D2,              label: 'the new carrier' },
     { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right' },
     { id: 'W2', team: 'opp', pos: 'F', at: 'half-wall:left' },
 
     // GLYPH = the new role, LABEL = the old one. See the header note.
-    { id: 'F3', pos: 'F', at: ROT_BEATEN,  label: 'was F1, beaten' },
-    { id: 'F1', pos: 'F', at: ROT_NEAREST, label: 'was F2, closest' },
-    { id: 'F2', pos: 'F', at: ROT_HIGH,    label: 'was F3, high' },
+    { id: 'F3', pos: 'F', at: ROT_BEATEN,  label: 'was F1, beaten', labelHint: [-12, 8] },
+    { id: 'F1', pos: 'F', at: ROT_NEAREST, label: 'was F2, closest', labelHint: [-21, -4] },
+    // labelHints (W641): "was F1, beaten" up and left on a leader, "was F2, closest" and "was F3,
+    // high" left of their players, leaderless. "the new carrier" keeps the placer's slot with a
+    // leader: no hint is taken at the floor size, and it sat nearer another glyph than D2 at the
+    // old size too. The caption needs it.
+    { id: 'F2', pos: 'F', at: ROT_HIGH,    label: 'was F3, high', labelHint: [-18, 0] },
     // Unlabelled deliberately: five labels is already the ceiling the placer
     // handles well here, and these two do not rotate, which is the caption's job
     // to say rather than the picture's.
@@ -1425,6 +1498,11 @@ const forecheck23Lock = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'The left-wing lock',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   // ⚠️ SHORTENED 23 October 2026 (voiced 1,933 chars). CUT: the cost sentence (fifth attacker,
@@ -1511,19 +1589,23 @@ const forecheck23Lock = {
 
     // "Two forwards forechecking aggressively" — the stacked 2-1-2's two, on the
     // same two points, so the comparison isolates the third forward.
-    // W586 labelHints (20 Nov 2026): "first in" crossed the goal line and a faceoff circle, and both
-    // "holds the line" labels sat across the blue line. [-6, -11] puts "first in" in front of the goal
-    // line below-left of F1, leader to F1; [11, 9] and [11, -6] put each "holds the line" just inside
-    // the zone beside its defenceman, leader to each. All three clear paint (check_label_paint), tested
-    // together; the placer honours each.
-    { id: 'F1', pos: 'F', at: STACK_F1,    label: 'first in', labelHint: [-6, -11] },
-    { id: 'F2', pos: 'F', at: STACK_F2,    label: 'second in' },
+    // W586 labelHints (20 Nov 2026) kept "first in" off the goal line and a faceoff circle and both
+    // "holds the line" labels off the blue line, at the old 2.8 ft size.
+    // W641 (floor size): "first in" below-left of F1 on a short leader; "second in" below-left of
+    // F2, leaderless. Neither W586 slot for "holds the line" is taken any more (the label is ~31 ft
+    // long), so each sits across the blue line beside its defenceman, leaderless, as on the other
+    // forecheck diagrams; the two-line slots off the line covered or abutted a neutral-zone dot and
+    // pushed "the winger locks" onto a leader.
+    { id: 'F1', pos: 'F', at: STACK_F1,    label: 'first in', labelHint: [-9, -8] },
+    { id: 'F2', pos: 'F', at: STACK_F2,    label: 'second in', labelHint: [-6, -8] },
     // 11 ft above their winger, which is what lets him lock: he is between that
     // winger and the line he has to get back to. At the bare half-wall datum the
     // two glyphs sit on the same point.
-    { id: 'F3', pos: 'F', at: LOCK_WINGER, label: 'the winger locks', labelHint: [-21, 1] },
-    { id: 'D',  pos: 'D', at: 'point:right', label: 'holds the line', labelHint: [11, 9] },
-    { id: 'D',  pos: 'D', at: 'point:left',  label: 'holds the line', labelHint: [11, -6] },
+    // No labelHint (W641): [-21, 1] is not taken at the floor size; the placer's own slot is the
+    // same with or without it (left of him, short leader).
+    { id: 'F3', pos: 'F', at: LOCK_WINGER, label: 'the winger locks' },
+    { id: 'D',  pos: 'D', at: 'point:right', label: 'holds the line', labelHint: [0, 7] },
+    { id: 'D',  pos: 'D', at: 'point:left',  label: 'holds the line' },
   ],
 
   // One route, and it is the conditional half of the job: "if the puck is not
@@ -1556,6 +1638,11 @@ const forecheckPress = {
   owner: 'content/systems/forechecking_systems.md',
   title: 'Forwards deep, both defencemen stepping down',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player (the
+  // W641 notes below); a hint the placer no longer takes at that size was removed.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1643,9 +1730,10 @@ const forecheckPress = {
     { id: 'F2', pos: 'F', at: STACK_F2 },
     // 11.2 ft off their far-side defenceman and 20.9 off their far winger, so the
     // glyph reads as a third forechecker rather than as a man marking either.
-    { id: 'F3', pos: 'F', at: PRESS_F3,      label: 'deep as well' },
-    { id: 'D',  pos: 'D', at: 'point:right', label: 'pinches' },
-    { id: 'D',  pos: 'D', at: 'point:left',  label: 'pinches' },
+    // labelHints (W641): each left of its player, leaderless.
+    { id: 'F3', pos: 'F', at: PRESS_F3,      label: 'deep as well', labelHint: [-18, -2] },
+    { id: 'D',  pos: 'D', at: 'point:right', label: 'pinches', labelHint: [-12, -2] },
+    { id: 'D',  pos: 'D', at: 'point:left',  label: 'pinches', labelHint: [-12, 0] },
   ],
 
   // Both defencemen down both walls — the one thing that separates this from the

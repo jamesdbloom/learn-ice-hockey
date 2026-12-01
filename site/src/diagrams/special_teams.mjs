@@ -132,6 +132,11 @@ const pp131 = {
   title: '1-3-1 power play',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -173,7 +178,10 @@ const pp131 = {
     // rink.json names this spot for exactly this player: "the middle player of a
     // 1-3-1". "roughly the middle of the slot", between point and net front.
     { id: 'B', pos: 'F', at: 'bumper',            label: 'bumper' },
-    { id: 'N', pos: 'F', at: NET_FRONT,           label: 'net front' },
+    // labelHint + labelWrap (W641): two lines above and right of him, between the passing
+    // lanes' arrowheads and the goal line. Unhinted (and at HEAD) the words sat below him with a
+    // leader, nearer the goalie's glyph than his.
+    { id: 'N', pos: 'F', at: NET_FRONT,           label: 'net front', labelHint: [6.5, 11], labelWrap: true },
   ],
 
   // Deliberately NOT numbered. These are four things available at the same
@@ -249,6 +257,11 @@ const ppUmbrella = {
   title: 'Umbrella power play',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -304,6 +317,11 @@ const ppOverload = {
   title: 'Overload power play',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -326,11 +344,25 @@ const ppOverload = {
     { id: 'G', team: 'opp', pos: 'G', at: G_AT },
     // "a player below the goal line" — beside the net, clear of the goal frame,
     // which occupies x 89 to 92.3 and y plus or minus 3.
-    { id: 'F', pos: 'F', at: { at: 'goal-line', dx: 3, dy: 11 },  label: 'below the line', labelHint: [-15.02, -2.25] },
+    // labelHint (W641): wrapped to two lines inside the circle, left of the first pass, nearer him
+    // than the corner man. At LABEL_MIN the words still graze pass 1's badge (the placer warns): no
+    // slot that reads as his clears it. [-15.02, -2.25] was the one-line 2.8 ft placement.
+    // ⚠️ dy -0.5 is load-bearing for the corner label below: it keeps this two-line block the
+    // wrapped-label gap below 'corner'. Any higher and 'corner' is refused and thrown up-left
+    // under 'half-wall'; any lower and these words read as nearer the corner man than this one.
+    { id: 'F', pos: 'F', at: { at: 'goal-line', dx: 3, dy: 11 },  label: 'below the line', labelHint: [-15, -0.5] },
     // "one in the corner or low circle" — drawn as the corner. The low-circle
     // version put this player directly on the line of the cycle pass beneath him.
-    { id: 'F', pos: 'F', at: 'corner:right',                      label: 'the corner' },
-    { id: 'F', pos: 'F', at: 'half-wall:right',                   label: 'half-wall', labelHint: [-13, 0] },
+    // W641 (LABEL_MIN): 'the corner' -> 'corner' (coordinator's ruling, 1 Dec 2026; the caption's
+    // "in the corner" still matches it). At 11 px 'the corner' was wider than the ice between passes
+    // 1 and 3 inside the circle, where it sat at 2.8 ft, so the placer threw it up-left under
+    // 'half-wall', where the two read as one stacked label nearer the half-wall man. 'corner' fits
+    // that gap with almost nothing to spare: labelHint [-6.4, -11] centres it between pass 3's and
+    // pass 1's reserves, below pass 1's arrowhead. Move it by more than ~0.1 ft and it is refused.
+    { id: 'F', pos: 'F', at: 'corner:right',                      label: 'corner', labelHint: [-6.4, -11] },
+    // W641: the old labelHint [-13, 0] is refused at LABEL_MIN (it reaches his own glyph) and was
+    // removed; the placer's own slot sets the words just left of him, on the wall.
+    { id: 'F', pos: 'F', at: 'half-wall:right',                   label: 'half-wall' },
     { id: 'D', pos: 'D', at: 'point:right',                       label: 'the point' },
     { id: 'F', pos: 'F', at: 'top-of-circle:left',                label: 'release valve' },
   ],
@@ -355,6 +387,11 @@ const ppSpread = {
   title: '5-on-3 spread power play',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -384,8 +421,11 @@ const ppSpread = {
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'net-front', dx: -3, dy: -7 } },
     // W440: was "the triangle" with no hint, laid along the bottom arc and hash marks of the
     // upper circle, and no hint cleared it (W403). "triangle" is the section's own word ("a
-    // tight triangle around the slot") and fits above him, between the hash marks.
-    { id: 'F', team: 'opp', pos: 'F', at: { at: 'high-slot', dx: -6 },         label: 'triangle', labelHint: [3, 10] },
+    // tight triangle around the slot") and fitted above him, between the hash marks, at 2.8 ft.
+    // W641 (LABEL_MIN): above him there is no longer room for both this label and A5's, and the
+    // pass along x 54 walls off the ice to his left; so the word sits left of that pass on a leader
+    // that crosses it at right angles, level with him and nearer him than any other glyph.
+    { id: 'F', team: 'opp', pos: 'F', at: { at: 'high-slot', dx: -6 },         label: 'triangle', labelHint: [-20.5, -2.5] },
 
     // Five attackers. "two low, one on each side of the net just outside the
     // posts" — the posts are at y plus or minus 3.
@@ -394,13 +434,20 @@ const ppSpread = {
     // reader took the attacker at the post for a goalie. It also contradicted this
     // diagram's own caption ("what is fixed is the spacing, not who plays which spot"),
     // and collided with the pass-order badges, which are numerals too.
-    { id: 'A1', pos: 'F', at: { at: 'goal-line', dx: -1, dy: 8 },   label: 'outside the post' },
+    // W641 labelHints (LABEL_MIN): A1's words wrap to two lines up the ice from him on a leader,
+    // the only slot clear of A5's label and the goal line; A3's sit up-left of him, clear of the
+    // pass leaving him.
+    { id: 'A1', pos: 'F', at: { at: 'goal-line', dx: -1, dy: 8 },   label: 'outside the post', labelHint: [-7, 20], labelWrap: true },
     { id: 'A2', pos: 'F', at: { at: 'goal-line', dx: -1, dy: -8 } },
-    { id: 'A3', pos: 'D', at: 'top-of-circle:right',                label: 'high and wide' },
+    { id: 'A3', pos: 'D', at: 'top-of-circle:right',                label: 'high and wide', labelHint: [-18, 5] },
     { id: 'A4', pos: 'D', at: 'top-of-circle:left' },
     // "one in the middle of the slot" — the slot runs from the goalmouth out to
     // the tops of the circles, so its middle is four feet up-ice of `slot`.
-    { id: 'A5', pos: 'F', at: { at: 'slot', dx: -4 },              label: 'middle of slot' },
+    // labelHint + labelWrap (W641): two lines above him on a leader. Boxed in by the high killer,
+    // both low killers and the second pass, no slot at LABEL_MIN reads as his by proximity alone --
+    // the words stay nearer a low killer's glyph than his (as at HEAD, where they sat higher still);
+    // the leader carries the ownership.
+    { id: 'A5', pos: 'F', at: { at: 'slot', dx: -4 },              label: 'middle of slot', labelHint: [-4, 12.5], labelWrap: true },
   ],
 
   routes: [
@@ -418,6 +465,11 @@ const pp23 = {
   title: '2-3 power play',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -456,7 +508,9 @@ const pp23 = {
     // of the pass leaving it.
     { id: 'F', pos: 'F', at: 'faceoff-dot:right' },
     { id: 'F', pos: 'F', at: 'faceoff-dot:left',   label: 'one per circle' },
-    { id: 'N', pos: 'F', at: NET_FRONT,            label: 'net front' },
+    // labelHint (W641): just above him, left of the goal line. Unhinted at LABEL_MIN the
+    // words sat under the near circle, nearer that circle's F than this player.
+    { id: 'N', pos: 'F', at: NET_FRONT,            label: 'net front', labelHint: [0, 6.5] },
   ],
 
   routes: [
@@ -537,6 +591,11 @@ const ppBackdoor = {
   title: 'The back door on a power play',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -563,7 +622,9 @@ const ppBackdoor = {
     // W558 labelHint (20 Nov 2026): [0.7, 12] put the words across a faceoff dot, the circle and a
     // hash mark. [-9, 7] sits them inside the faceoff circle, below its dot, clear of all three, with a
     // leader to D.
-    { id: 'D', team: 'opp', pos: 'D', at: { at: 'net-front', dx: -4, dy: 10 }, label: 'strong side, low', labelHint: [-9, 7] },
+    // W641 (LABEL_MIN): [-9, 7] is refused at the larger size (the words reach the net-front man's
+    // glyph); the label wraps to two lines straight above D on a leader, above the faceoff dot.
+    { id: 'D', team: 'opp', pos: 'D', at: { at: 'net-front', dx: -4, dy: 10 }, label: 'strong side, low', labelHint: [0, 15.5], labelWrap: true },
     { id: 'N', pos: 'F', at: NET_FRONT,          label: 'net front' },
     { id: 'P', pos: 'F', at: 'point:right',      label: 'puck up top' },
     // `BD` for backdoor, not a bare letter. Every other id in this file is
@@ -623,6 +684,11 @@ const ppWalkDown = {
   title: 'Half-wall walk-down on a power play',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -647,9 +713,13 @@ const ppWalkDown = {
     { id: 'G', team: 'opp', pos: 'G', at: G_AT },
     // Same strong-side-low offset as pk-box and ppBackdoor above: the low
     // defender who has to choose between the carrier and the net front.
-    { id: 'D', team: 'opp', pos: 'D', at: { at: 'net-front', dx: -4, dy: 10 }, label: 'strong side, low' },
-    { id: 'N', pos: 'F', at: NET_FRONT,          label: 'net front' },
-    { id: 'F', pos: 'F', at: 'half-wall:right',  label: 'the walk-down' },
+    // labelHints (W641), re-tuned at LABEL_MIN: D's words wrap to two lines up and right of him,
+    // clear of the carry's arrowhead; N's sit below-left of him, nearer him than the goalie (at HEAD
+    // they sat under N nearer the G's glyph); the carrier's sit left of him on the wall, which also
+    // ends the leader-hazard relaxation the unhinted slot needed at this size.
+    { id: 'D', team: 'opp', pos: 'D', at: { at: 'net-front', dx: -4, dy: 10 }, label: 'strong side, low', labelHint: [6.5, 9.5] },
+    { id: 'N', pos: 'F', at: NET_FRONT,          label: 'net front', labelHint: [-10, -7] },
+    { id: 'F', pos: 'F', at: 'half-wall:right',  label: 'the walk-down', labelHint: [-19, -2.5] },
   ],
 
   // ⚠️ THE PASS WAS DROPPED this round, having collapsed into an unreadable
@@ -691,11 +761,17 @@ const ppWalkDown = {
 // labelHint on H: beside each half-wall man, toward the blue line. Unhinted, the lower one's words
 // stacked under 'weak side, low' and read as one label. N takes no hint: every slot tried within
 // 14 ft was rejected, and the placer's own slot runs the words across the goal line under their halo.
+// W641 (LABEL_MIN): H and B moved out to -15 and -16 ft, because at the larger size the old -12 and
+// -11 put the words on their own glyph's reserve and were silently refused (H then sat under the top
+// man, directly over 'strong side, low', and 'uncovered' went beside the strong-side D). N now wraps
+// to two lines above and right of him; it is still nearer the goalie's glyph than his, as at HEAD
+// (one line, right of him) -- no slot clears both the goalie and the two low D at this size, and
+// 'net front' is the describe's own phrase, so it is not reworded.
 const PK_BOX_OPP_LABELS = {
   P: { label: 'point' },
-  H: { label: 'half-wall', labelHint: [-12, 0] },
+  H: { label: 'half-wall', labelHint: [-15, 0] },
   N: { label: 'net front' },
-  B: { label: 'uncovered', labelHint: [-11, 0] },
+  B: { label: 'uncovered', labelHint: [-16, -1] },
 };
 
 const pkBox = {
@@ -703,6 +779,11 @@ const pkBox = {
   title: 'Box penalty kill',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -732,11 +813,14 @@ const pkBox = {
     // "Two players high — both forwards, one on each side". Level with the tops of
     // the circles and inside them: high enough to deny the point, close enough to
     // stay in the shooting lanes.
-    // W409 labelHint [-11.9, 6]: pins this label where it sat before the strong-side D's label
-    // moved (up-left of F, mirroring the lower F's). Unpinned, the placer's next slot put the
-    // words against the faceoff dot once the D's label no longer reserved that space.
-    { id: 'F', pos: 'F', at: { at: 'top-of-circle:right', dx: 2, dy: -10 }, label: 'high, in the lane', labelHint: [-11.9, 6] },
-    { id: 'F', pos: 'F', at: { at: 'top-of-circle:left', dx: 2, dy: 10 },   label: 'high, in the lane' },
+    // W409 labelHint [-11.9, 6] pinned this label up-left of F, mirroring the lower F's. W641: at
+    // LABEL_MIN that slot collides with F's own glyph and is refused. Unhinted, the placer's fallback
+    // set the words on the blue line, beside a neutral-zone dot that read as a bullet; [-18, 5] with
+    // labelWrap puts them on two lines up-left of F, inside the zone (diagram review, 1 Dec 2026).
+    { id: 'F', pos: 'F', at: { at: 'top-of-circle:right', dx: 2, dy: -10 }, label: 'high, in the lane', labelHint: [-18, 5], labelWrap: true },
+    // labelHint (W641): 6 ft left of the placer's own slot below him, so the words end short of the
+    // bottom circle's faceoff dot instead of knocking it out (the dot is a landmark: see pk-diamond).
+    { id: 'F', pos: 'F', at: { at: 'top-of-circle:left', dx: 2, dy: 10 },   label: 'high, in the lane', labelHint: [-6, -10.8] },
     // "two players low, both defencemen, covering the two low corners and the
     // goalmouth". Strong side is the puck side.
     // W409 labelHint [-7.5, 7]: between the faceoff dot and D, 7.5 ft left, which keeps the words
@@ -746,7 +830,12 @@ const pkBox = {
     // across the goal line; level with the dot, any slot far enough left to clear the line puts
     // the words on the dot. Previewed before the build: no other label in this file moved except
     // the upper F's, which is pinned above.
-    { id: 'D', pos: 'D', at: { at: 'net-front', dx: -4, dy: 10 },  label: 'strong side, low', labelHint: [-7.5, 7] },
+    // W641 (LABEL_MIN): the W409 slot is refused at the larger size (it reaches F's glyph and the
+    // wrapped net-front label). [-2, 13] sets the words above the faceoff dot on a leader, nearer D
+    // than any other glyph; the notes above record the 2.8 ft placements. The dot's top touches the
+    // words' baseline under "strong" but no letter covers it, so it is not knocked out; every nearby
+    // slot that would lift the words clear of it is refused or reads as another player's.
+    { id: 'D', pos: 'D', at: { at: 'net-front', dx: -4, dy: 10 },  label: 'strong side, low', labelHint: [-2, 13] },
     // W407: this label read 'goalmouth', on a glyph 9 ft off the goal line and 10 ft wide of
     // centre. special_teams.md defines the goalmouth as "the immediate net front, within a
     // stick's length of the goal line", so the label named a place the glyph is not in. The
@@ -756,7 +845,9 @@ const pkBox = {
     // ran the last word onto the red goal line, and W407's [-1.5, -9.7] cleared the line but
     // left the words across the faceoff circle. W409's [-7, -9.7] sits them inside the circle,
     // below D and above the dot, clear of both (previewed before the build).
-    { id: 'D', pos: 'D', at: { at: 'net-front', dx: -4, dy: -10 }, label: 'weak side, low', labelHint: [-7, -9.7] },
+    // W641 (LABEL_MIN): [-7, -9.7] was refused at the larger size; [-2.5, -7] sits the words just
+    // under D, above the dot, nearer him than the bumper or the goalie.
+    { id: 'D', pos: 'D', at: { at: 'net-front', dx: -4, dy: -10 }, label: 'weak side, low', labelHint: [-2.5, -7] },
 
     // W409 (4) labelHint [-11, 0]: level with the bumper on the slot side, in the empty ice the
     // label is about. Unhinted, the placer put it up against the strong-side D's triangle, where it
@@ -774,6 +865,11 @@ const pkDiamond = {
   title: 'Diamond penalty kill',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -800,9 +896,14 @@ const pkDiamond = {
     { id: 'A1', pos: 'F', at: { at: 'centre-point', dx: 20 }, label: 'the apex' },
     // "two in the middle on either side" — each takes a half-wall, and both
     // collapse onto the bumper, so they sit between the two.
-    { id: 'M', pos: 'F', at: { at: 'faceoff-dot:right', dx: -2, dy: -8 }, label: 'wall and bumper' },
-    // labelHint: below the dot, mirroring the label above. The unhinted slot put the words
-    // across the faceoff dot (label audit, 3 Nov 2026).
+    // labelHint (W641): one line above him and above the faceoff dot, with the dot left clear (the
+    // knockout is not used: how_to_watch_hockey.md defines the half-wall by the faceoff dot, so the
+    // dot is a landmark). Level with the dot the words covered it, below him the circle's arc ran
+    // along them, and at dy 12 they read as the half-wall man's. labelWrap: false keeps it one line,
+    // like the lower M's.
+    { id: 'M', pos: 'F', at: { at: 'faceoff-dot:right', dx: -2, dy: -8 }, label: 'wall and bumper', labelHint: [0, 11], labelWrap: false },
+    // labelHint: below the dot. The unhinted slot put the words across the faceoff dot (label
+    // audit, 3 Nov 2026). The label above mirrors it (W641).
     { id: 'M', pos: 'D', at: { at: 'faceoff-dot:left', dx: -2, dy: 8 },   label: 'wall and bumper', labelHint: [0, -12.5] },
     { id: 'L', pos: 'D', at: { at: 'net-front', dx: -3, dy: -4 },         label: 'alone, low' },
 
@@ -845,6 +946,11 @@ const pkWedge = {
   title: 'Wedge+1 penalty kill',
   owner: 'content/systems/special_teams.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. Every labelHint/labelWrap in
+  // this spec was re-tuned at that size so each label sits nearest its own player; older
+  // labelHint comments below record the placements at the previous 2.8 ft size.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -969,14 +1075,21 @@ const pkWedge = {
     // boxing out is standing on the same ice: at the true distance the two shapes
     // are drawn on top of each other. The tightness is stated in the caption
     // instead, which is the honest place for a thing the picture cannot scale.
-    // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'W', pos: 'D', at: { at: 'goal-line', dx: -4, dy: 11 },  label: 'the wedge', labelHint: [4.5, 6] },
+    // W641 (1 Dec 2026): 'the wedge' MOVED from this D to the slot W below. At LABEL_MIN no slot
+    // beside this D both stayed on the ice and read as his: the words are wider than the ice between
+    // him and the boards, and the placer's fallback set them beside the +1, which read as "the +1 is
+    // the wedge". The label names the three-man triangle, so it sits on its middle member, where
+    // there is open ice. (The 27 Oct hint [4.5, 6] here was the old leader-hazard fix at 2.8 ft.)
+    { id: 'W', pos: 'D', at: { at: 'goal-line', dx: -4, dy: 11 } },
     { id: 'W', pos: 'D', at: { at: 'goal-line', dx: -4, dy: -11 } },
-    // "one forward at the mid-to-high slot".
-    { id: 'W', pos: 'F', at: { at: 'high-slot', dx: 3, dy: -2 } },
+    // "one forward at the mid-to-high slot". labelHint (W641): below him and a little up-ice,
+    // inside the bottom circle's top (not along its arc), nearer him than either D.
+    { id: 'W', pos: 'F', at: { at: 'high-slot', dx: 3, dy: -2 }, label: 'the wedge', labelHint: [-5, -9] },
     // The +1, working outward from the net toward the puck: on the line between
     // the goalmouth and the carrier rather than beside it.
-    { id: '+1', pos: 'F', at: { at: 'faceoff-dot:right', dx: 8, dy: -2 }, label: 'pressures the puck' },
+    // labelHint (W641): one line just below-left of him, under the circle's dot rather than
+    // across it; unhinted at LABEL_MIN it wrapped and its first line sat on the dot.
+    { id: '+1', pos: 'F', at: { at: 'faceoff-dot:right', dx: 8, dy: -2 }, label: 'pressures the puck', labelHint: [-16, -7] },
 
     ...PP_131_OPP.map((p) =>
       // The bumper "constantly adjusts his angle so a passing lane exists from at
@@ -1055,6 +1168,9 @@ const pkNz13 = {
   title: '1-3 neutral zone penalty kill',
   owner: 'content/systems/special_teams.md',
   half: false,
+  // W641: set for uniformity with the module's half sheets. A full sheet's labels (4.76 ft)
+  // are already above LABEL_MIN, so this changes nothing in this picture.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1124,6 +1240,9 @@ const pkNz112 = {
   title: '1-1-2 neutral zone penalty kill',
   owner: 'content/systems/special_teams.md',
   half: false,
+  // W641: set for uniformity with the module's half sheets. A full sheet's labels (4.76 ft)
+  // are already above LABEL_MIN, so this changes nothing in this picture.
+  labelFloor: true,
   width: 900,
 
   // W602 (21 Nov 2026), caption-echo cut: the 1-1-2's positions went; the host's "The 1-1-2"

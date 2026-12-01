@@ -943,9 +943,23 @@ function placeLabels(entries, opts = {}) {
         // Only a spot the WORDS actually sit on: its centre inside the line's ink width and the
         // spot overlapping the ink height. A spot the halo merely grazes is left alone -- knocking
         // it out would delete a marking nobody saw covered.
+        // W641 review: the descender depth (0.211 em) is reserved only for a line that HAS a
+        // descending letter. Reserving it for every line knocked out oz-half-wall-options' weak-side
+        // dot under "the seam" -- a 0.13 ft overlap with ink that does not exist -- deleting a dot
+        // the same document teaches as a seam target. A line with no descender ends near its baseline.
+        // Per GLYPH, not per line (W641 review, pk-box "strong side, low": the line has a "g" and a
+        // ",", but the letters over the spot are "ro"). Letters are spaced evenly across the line's
+        // ink width -- an estimate -- and the depth is reserved only if a descending letter's slot
+        // overlaps the spot's x-range.
         const hit = ls.some((l, i) => {
           const hw = inkHalfWidth(l) * size;
-          const lo = ys[i] - 0.211 * size, hi = ys[i] + 0.733 * size;
+          const step = (2 * hw) / Math.max(l.length, 1), x0 = put.x - hw;
+          const descOver = [...l].some((ch, k) => /[gjpqy,;()]/.test(ch)
+            && x0 + (k + 1) * step > dx0 - r && x0 + k * step < dx0 + r);
+          // 0, not a small pad: pk-box's strong-side spot TOUCHES the baseline of "ro" (top edge on
+          // the baseline) and a 0.02 em pad was enough to knock it out -- contact is not cover.
+          const desc = descOver ? 0.211 : 0;
+          const lo = ys[i] - desc * size, hi = ys[i] + 0.733 * size;
           return Math.abs(dx0 - put.x) < hw && dy0 + r > lo && dy0 - r < hi;
         });
         if (hit) knock += `<circle cx="${dx0}" cy="${py(dy0)}" r="${(r + 0.35).toFixed(2)}" fill="${PALETTE.ice}"/>`;

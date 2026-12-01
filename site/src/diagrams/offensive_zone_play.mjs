@@ -92,6 +92,10 @@ const homePlate = {
   title: 'Home plate in the offensive zone',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   // CAPTION LENGTH, 15 Sep 2026: 145 words before. The corner-for-corner recitation of
@@ -161,6 +165,10 @@ const royalRoad = {
   title: 'The royal road',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -227,7 +235,9 @@ const royalRoad = {
 
   players: [
     { id: 'G', team: 'opp', pos: 'G', at: GOALIE },
-    { id: 'F', pos: 'F', at: HALF_WALL, label: 'the passer' },
+    // labelHint (W641): level with him, out to the left along the boards, no leader. Unhinted
+    // at the floor size the placer put the words on the circle's arc with a leader along it.
+    { id: 'F', pos: 'F', at: HALF_WALL, label: 'the passer', labelHint: [-15, -1] },
     // "your first scan is the far side of the slot — the backdoor (the far post,
     // behind the defence) and the weak-side dot." The backdoor is not drawn: a
     // route to the far post runs across the goal mouth, which this notation will
@@ -291,6 +301,10 @@ const fiveManShape = {
   title: 'Five attackers, puck on the half-wall',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -332,8 +346,9 @@ const fiveManShape = {
     // the carrier is drawn on the wall and the caption does not claim he is the
     // inside-lane support player, because he is not; that description belongs to
     // the level player on the frames where somebody else has the puck.
-    // SG165 labelHint: under F1, 1.5 ft right so the leader clears route tag 2.
-    { id: 'F1', pos: 'F', at: HALF_WALL,     label: 'the carrier', labelHint: [1.5, -11] },
+    // labelHint (W641): left of F1 along the boards, leader to him. SG165's [1.5, -11] (under
+    // F1, clear of route tag 2) is refused at the floor size: the label meets the tags and routes.
+    { id: 'F1', pos: 'F', at: HALF_WALL,     label: 'the carrier', labelHint: [-22, 0] },
     { id: 'F2', pos: 'F', at: DEEP_CORNER,   label: 'below the puck' },
     { id: 'F3', pos: 'F', at: HIGH_F,        label: 'above the puck' },
     { id: 'D',  pos: 'D', at: 'point:right', label: 'holds the line' },
@@ -359,6 +374,10 @@ const afterRotation = {
   title: 'Offensive-zone rotation, one pass later',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -413,6 +432,10 @@ const halfWallOptions = {
   title: 'Options from the half-wall',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -443,11 +466,19 @@ const halfWallOptions = {
 
   players: [
     { id: 'F1', pos: 'F', at: HALF_WALL,     label: 'the carrier' },
-    { id: 'F2', pos: 'F', at: DEEP_CORNER,   label: 'low — the corner' },
+    // LABEL "low", NOT "low — the corner" (W641). At the floor size no slot for the longer label
+    // clears the two routes that box F2 in (the pass into the corner above, the carry below-left)
+    // and the corner boards; it fell to the grid sweep 28 ft away, nearer the D than F2. "Low" is
+    // the section's own name for the option ("1. **Low — to the corner or behind the net.**",
+    // offensive_zone_play.md:788) and the pass route still ends in the corner; the caption says
+    // "low to the corner or behind the net". It now sits just under F2, no leader.
+    { id: 'F2', pos: 'F', at: DEEP_CORNER,   label: 'low' },
     // SG165 labelHint: under F3, half a foot higher so the words clear the faceoff dot.
     { id: 'F3', pos: 'F', at: SEAM_TARGET,   label: 'the seam', labelHint: [0, -10.3] },
-    // W611 labelHint (21 Nov 2026): "high — the point" was drawn across the blue line. [12, -6] sits it inside the zone right of the D, leader to the D, clear of paint.
-    { id: 'D',  pos: 'D', at: 'point:right', label: 'high — the point', labelHint: [12, -6] },
+    // W611 labelHint (21 Nov 2026): "high — the point" was drawn across the blue line. W641: at the
+    // floor size [12, -6] is refused and the label fell back across the line; [19, -12] sits it inside
+    // the zone, below-right of the D on a leader, with a clear gap under "the carrier".
+    { id: 'D',  pos: 'D', at: 'point:right', label: 'high — the point', labelHint: [19, -12], labelWrap: false },
     { id: 'D',  pos: 'D', at: 'point:left' },
     { id: 'G',  team: 'opp', pos: 'G', at: GOALIE },
   ],
@@ -517,6 +548,10 @@ const lowToHigh = {
   title: 'The low-to-high play',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
   numbered: true,
 
@@ -561,13 +596,24 @@ const lowToHigh = {
     'stays on the blue line. The goalie is in the crease; no other defenders are drawn.',
 
   players: [
-    // labelHint: HEAD's slot, left of F1 along the wall. Without it the pushed placer put
-    // the label in the circle, stacked on "high-slot option" (diagram review, 27 Oct 2026).
-    { id: 'F1', pos: 'F', at: HALF_WALL,           label: 'passes, then supports', labelHint: [-28.5, 0.25] },
-    { id: 'F2', pos: 'F', at: NET_FRONT,           label: 'screen and tip' },
-    { id: 'F3', pos: 'F', at: HIGH_SLOT_SUPPORT,   label: 'high-slot option' },
-    // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
-    { id: 'D',  pos: 'D', at: 'point:right',       label: 'walks, then shoots', labelHint: [-9, 9] },
+    // W641 (1 Dec 2026), at the floor size. LABEL "supports", NOT "passes, then supports":
+    // route 1 (the pass) runs out of F1 along the wall, so his label has to sit left of x 52 on
+    // the boards, and there the 21-character label reaches back over the blue line and lies
+    // as near the strong-side D as F1 (the placer refuses every such slot; the fallback read
+    // as the D's). "supports" is the section's own bolded word ("feeds the point and then
+    // **supports**", offensive_zone_play.md:468); route 1 still shows the pass, and the
+    // caption's (2) still says "the passer supports". labelHint: left along the boards,
+    // leader to F1, clear of the pass route.
+    { id: 'F1', pos: 'F', at: HALF_WALL,           label: 'supports', labelHint: [-24.5, 0], labelWrap: false },
+    // labelHint (W641): two lines above and right of him, clear of route 2's end; leaderless.
+    { id: 'F2', pos: 'F', at: NET_FRONT,           label: 'screen and tip', labelHint: [4, 9], labelWrap: true },
+    // labelHint (W641): two lines below him, under the shot route and left of its head.
+    { id: 'F3', pos: 'F', at: HIGH_SLOT_SUPPORT,   label: 'high-slot option', labelHint: [-5, -16], labelWrap: true },
+    // labelHint (W641): two lines inside the zone, right of route 3 and its tag, between the pass's end and
+    // the shot. The old [-9, 9] slot (above-left, in the neutral zone) is still legal, but a
+    // wrapped block there keeps every other label two line heights away, which left F1's label
+    // no room on the boards.
+    { id: 'D',  pos: 'D', at: 'point:right',       label: 'walks, then shoots', labelHint: [18, -4], labelWrap: true },
     { id: 'D',  pos: 'D', at: 'point:left',        label: 'reads the rebound' },
     { id: 'G',  team: 'opp', pos: 'G', at: GOALIE },
   ],
@@ -606,6 +652,10 @@ const netFrontScreen = {
   title: 'Net-front screen position',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -767,7 +817,9 @@ const netFrontScreen = {
     // says "just outside the blue paint"; the label said stand on the one line the diagram
     // exists to keep you off. The glyph is unmoved at (79.5, 3), 3.936 ft clear of the
     // nearest crease boundary, so this is the words and not the position.
-    { id: 'F', pos: 'F', at: { at: 'goal-line', dx: -9.5, dy: 3 }, label: 'outside the paint' },
+    // labelHint (W641): two lines above and right of him, short leader. Unhinted at the floor
+    // size the one-line label sat under him, along the top of the weak-side circle, beside the G.
+    { id: 'F', pos: 'F', at: { at: 'goal-line', dx: -9.5, dy: 3 }, label: 'outside the paint', labelHint: [5, 10], labelWrap: true },
     { id: 'G', team: 'opp', pos: 'G', at: GOALIE },
   ],
 
@@ -810,6 +862,10 @@ const behindTheNet = {
   title: 'Attacking from behind the net',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -855,8 +911,14 @@ const behindTheNet = {
     'reverse that restarts the cycle. The goalie is in the crease. No defenders are drawn.',
 
   players: [
-    { id: 'F1', pos: 'F', at: BEHIND,       label: 'the carrier' },
-    { id: 'F2', pos: 'F', at: DEEP_CORNER,  label: 'the reverse' },
+    // labelHint (W641 review): left of him, a little above his level, on a leader. The placer's
+    // own slot was barely nearer F1 than the G (8.1 against 8.5 ft); this is 6.5 against 9.5.
+    // Slots nearer him are refused: the two pass routes leave him there, and a leader to them
+    // runs along the goal line.
+    { id: 'F1', pos: 'F', at: BEHIND,       label: 'the carrier', labelHint: [-20, 3], labelWrap: false },
+    // labelHint (W641): level with F2, out to the left on a leader. Unhinted at the floor size
+    // it sat one line above "the carrier" and the two read as one two-line label.
+    { id: 'F2', pos: 'F', at: DEEP_CORNER,  label: 'the reverse', labelHint: [-20, 0], labelWrap: false },
     // "Look for the high-slot forward or the backdoor player." The backdoor
     // player is not drawn: a route to the far post crosses the goal mouth.
     { id: 'F3', pos: 'F', at: { at: 'high-slot', dx: -8, dy: -6 }, label: 'high-slot forward' },
@@ -923,6 +985,10 @@ const crossTheRoadYourself = {
   id: 'oz-cross-the-road-yourself',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
   title: 'Crossing the road yourself',
 
@@ -983,7 +1049,8 @@ const crossTheRoadYourself = {
 
   players: [
     { id: 'G',  team: 'opp', pos: 'G', at: GOALIE },
-    { id: 'F1', pos: 'F', at: HALF_WALL, label: 'drives inside' },
+    // labelHint (W641): level with him along the boards, no leader, as in `oz-royal-road`.
+    { id: 'F1', pos: 'F', at: HALF_WALL, label: 'drives inside', labelHint: [-18, -1] },
     { id: 'F2', pos: 'F', at: BEHIND,    label: 'curls out' },
   ],
 
@@ -1058,6 +1125,10 @@ const cycleRim = {
   id: 'oz-cycle-rim',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
   title: 'The rim in the cycle',
 
@@ -1114,16 +1185,22 @@ const cycleRim = {
     'for the passer.',
 
   players: [
-    { id: 'F1', pos: 'F', at: CYCLE_CARRIER,               label: 'the carrier' },
+    // labelHint (W641): the three labels in this corner sit level with their own players,
+    // one line each, out to the left on leaders: "the carrier" at F1's height, "sealing you in"
+    // at the checker's (over the faceoff dot, which is knocked out under it), "behind the net"
+    // above F2. Unhinted at the floor size "behind the net" went under the net beside the G and
+    // "the carrier" read as the checker's; wrapped, "sealing you in" stacked on "behind the net"
+    // and read as one label. Every slot nearer F2 is nearer the checker or the G.
+    { id: 'F1', pos: 'F', at: CYCLE_CARRIER,               label: 'the carrier', labelHint: [-22, 0] },
     // Inside him and two feet nearer the goal line. At (86, 23) he is 8.25 ft from
     // the carrier — the glyph body is 2.9 ft in radius, so two markers need more
     // than 5.8 ft between their centres or they touch.
-    { id: 'F',  team: 'opp', pos: 'F', at: { at: 'corner:right', dx: 4, dy: -11 }, label: 'sealing you in' },
+    { id: 'F',  team: 'opp', pos: 'F', at: { at: 'corner:right', dx: 4, dy: -11 }, label: 'sealing you in', labelHint: [-21, -1], labelWrap: false },
     // The teammate the rim is aimed at: behind the goal line, to the strong side.
     // (94, 6) is 4.4 ft off the end boards, 9.2 ft from the goaltender, and 7.83 ft
     // from the crease arc's centre against its 6 ft radius, so it is clear of the
     // paint.
-    { id: 'F2', pos: 'F', at: { at: 'behind-net', dy: 6 }, label: 'behind the net' },
+    { id: 'F2', pos: 'F', at: { at: 'behind-net', dy: 6 }, label: 'behind the net', labelHint: [-19, 4], labelWrap: false },
     { id: 'G',  team: 'opp', pos: 'G', at: GOALIE },
   ],
 
@@ -1157,6 +1234,10 @@ const cycleReverse = {
   id: 'oz-cycle-reverse',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
   title: 'The reverse in the cycle',
 
@@ -1198,11 +1279,13 @@ const cycleReverse = {
     'No other opposition players are drawn, and no route is drawn for the passer.',
 
   players: [
-    // W558 labelHint (20 Nov 2026): the auto slot put the words over the faceoff dot and across the
-    // circle. [-9, -6] cleared both but had NO leader and sat level with the filled opposition F, so a
-    // diagram review read it as possibly the opponent's -- which flips who has the puck. [-12, -7]
-    // (honoured by the placer, checked) keeps it clear of paint and draws a leader to F1.
-    { id: 'F1', pos: 'F', at: CYCLE_CARRIER, label: 'the carrier', labelHint: [-12, -7] },
+    // W558 (20 Nov 2026) hinted this [-12, -7]: the auto slot then put the words over the faceoff
+    // dot, and [-9, -6] had NO leader and sat level with the filled opposition F, so a review read
+    // it as possibly the opponent's -- which flips who has the puck. W641 (1 Dec 2026): at the floor
+    // size no hint is honoured -- "gone / past you" wraps under the checker and a two-line block
+    // keeps other labels two line heights clear -- so the hint is gone. The placer's own slot is
+    // left of and just below F1, on a leader to him, clear of the dot and nearer F1 than anyone.
+    { id: 'F1', pos: 'F', at: CYCLE_CARRIER, label: 'the carrier' },
     // Past him: (89, 26) is 7.07 ft from the carrier, deeper and inside, on the
     // goal line. He came from up the wall, which is where the space now is.
     { id: 'F',  team: 'opp', pos: 'F', at: { at: 'corner:right', dx: 7, dy: -8 }, label: 'gone past you' },
@@ -1214,7 +1297,9 @@ const cycleReverse = {
     // or below-left drew a leader running beside the arc for its whole visible length (the
     // earlier [-10.5, -7.5] lay within about 1.2 ft of it); a label level with the player needs no
     // line to cross the circle at all. Measured in the built SVG, 27 Oct 2026.
-    { id: 'F2', pos: 'F', at: HALF_WALL, label: 'arriving behind you', labelHint: [-18.5, -1] },
+    // W641: [-18.5, -1] laid the larger floor-size words over the glyph and was refused (the
+    // placer then drew a leader); [-25, -1] is the same slot moved out by the extra width.
+    { id: 'F2', pos: 'F', at: HALF_WALL, label: 'arriving behind you', labelHint: [-25, -1] },
     { id: 'G',  team: 'opp', pos: 'G', at: GOALIE },
   ],
 
@@ -1272,6 +1357,10 @@ const postShotShape = {
   title: 'Shape after a shot',
   owner: 'content/systems/offensive_zone_play.md',
   half: true,
+  // W641 (1 Dec 2026): labels drawn at LABEL_MIN (~11 px on a 320 px phone); a label that
+  // does not fit on one line beside its player may wrap to two. labelHints in this module
+  // were re-tuned at that size; older labelHint notes record placements at 2.8 ft.
+  labelFloor: true,
   width: 900,
 
   caption:
@@ -1296,9 +1385,15 @@ const postShotShape = {
     'this is the shape at a moment, not a sequence.',
 
   players: [
-    { id: 'F3', pos: 'F', at: HIGH_F,               label: 'the safety' },
-    { id: 'F',  pos: 'F', at: NET_FRONT,            label: 'screen and tip' },
-    { id: 'F',  pos: 'F', at: STRONG_SIDE_REBOUND,  label: 'hunts the rebound' },
+    // labelHints (W641): "screen / and tip" two lines below-left of the net-front F, nearer him
+    // than the G (unhinted it sat under him along the top of the weak-side circle, beside the G);
+    // "the safety" then left of F3 and a little low, so it does not stack under "holds the line".
+    { id: 'F3', pos: 'F', at: HIGH_F,               label: 'the safety', labelHint: [-15, -4], labelWrap: false },
+    { id: 'F',  pos: 'F', at: NET_FRONT,            label: 'screen and tip', labelHint: [-12, -9], labelWrap: true },
+    // labelHint (W641 review): above him on a short leader, ink clear above the strong-side dot
+    // (top at y 23). Unhinted the words sat across the dot, and it cannot be knocked out: the
+    // describe places this player by it ("closer to the strong-side faceoff dot").
+    { id: 'F',  pos: 'F', at: STRONG_SIDE_REBOUND,  label: 'hunts the rebound', labelHint: [-2, 11.5], labelWrap: false },
     { id: 'D',  pos: 'D', at: 'point:right',        label: 'holds the line' },
     { id: 'D',  pos: 'D', at: 'point:left',         label: 'holds the line' },
     { id: 'G',  team: 'opp', pos: 'G', at: GOALIE },
