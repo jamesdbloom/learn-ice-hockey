@@ -139,7 +139,7 @@ Ask who coaches it, what level it suits, how many players there are per coach an
 
 ### Anywhere else
 
-> - The IIHF's [Member National Associations](https://www.iihf.com/en/associations) page lists every national body it recognises. Start there, then ring the rink.
+> - Search for your country's national ice hockey federation by name, then ring the rink. If you don't know its name, the IIHF lists every federation it recognises; its own page is offline for now, so use the [archived copy of the list](https://web.archive.org/web/20261031123030/https://www.iihf.com/en/associations).
 
 ---
 
@@ -184,6 +184,6 @@ Ask who coaches it, what level it suits, how many players there are per coach an
 
 *Canada: [Hockey Canada — Frequently Asked Questions by Hockey Parents](https://www.hockeycanada.ca/en-ca/hockey-programs/parents/faq) — the non-member league clause · [Hockey Canada — Pathway to Minor Hockey](https://www.hockeycanada.ca/en-ca/hockey-programs/parents/pathway) · [Hockey Canada — Adult Recreational Hockey](https://www.hockeycanada.ca/en-ca/hockey-programs/adult-rec) · [Skate Canada — Find a Club](https://skatecanada.ca/learn-to-skate/find-a-club/) · [Adult Safe Hockey League — Individuals](https://www.ashl.ca/individuals/)*
 
-*International: [IIHF — Member National Associations](https://www.iihf.com/en/associations)*
+*International: [IIHF — Member National Associations](https://www.iihf.com/en/associations) ([archived copy](https://web.archive.org/web/20261031123030/https://www.iihf.com/en/associations))*
 
 *Link notes: `findhockey.usahockey.com`, `tryhockeyforfree.com` and `scottishicehockey.co.uk` could not be reached on 22 October 2026 from the network used, so each is reached through a page that links it. Whether USA Hockey's finder covers adult hockey could not be checked.*

@@ -2441,6 +2441,15 @@ export function playSvg(spec, opts = {}) {
                      `stroke="#fff" stroke-width="1.95"/>`);
       shape = `<circle cx="${p.x}" cy="${py(p.y)}" r="${r}" fill="${fill}" ` +
               `stroke="${ink}" stroke-width="0.75"/>`;
+      // ONE-CHARACTER IDS GROW TO fs 3.9 (owner, 1 Dec 2026: token text toward ~11 px on a
+      // 320 px phone). Two-character ids (F1, RW…) stay at 3: they are already the widest
+      // ink the circle holds. dy = 0.35·fs puts the cap-height centre on the anchor.
+      // Measured from bold outlines, not chosen: the widest letter, W, reaches 2.27 ft
+      // (SF Pro), 2.32 (Helvetica Neue), 2.33 (Arial) from the centre, against the stroke's
+      // inner edge at r − 0.75/2 = 2.525. That is ~0.2 ft of white, and it shrinks by ~0.06
+      // per 0.1 of fs — so this is the ceiling for W, not a step on the way up. The radius
+      // is the arrival rule's and does not move to make room.
+      if (String(pl.id ?? '').length === 1) { fs = 3.9; dy = 0.35 * fs; }
     }
     // A pylon carries no label; without this guard it emitted an empty <text>.
     const id = pl.pos === 'pylon' ? '' :

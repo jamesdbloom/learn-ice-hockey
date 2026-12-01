@@ -33,7 +33,11 @@ DOCS=(
   # filename says -v1 while the document says Version 1.1; that is the IIHF's, not a typo here.
   # Do NOT substitute the rbihf.be mirror: it is a Ghostscript re-distillation whose broken
   # fi/fl ToUnicode map needs the ligature repair in sources/README.md. This file does not.
-  "iihf_rules|https://www.iihf.com/|https://blob.iihf.com/iihf-media/iihfmvc/media/contentimages/3_the_iihf/2025-26_iihf_rulebook_22122025-v1.pdf"
+  # ⚠️ 1 Dec 2026: blob.iihf.com is NXDOMAIN (the whole IIHF document host is gone; www.iihf.com
+  # is a rebuild holding page). The IIHF lines below fetch byte-identical Wayback `id_` captures,
+  # each verified by MD5 or byte-identical extraction against the file on disk (sources/README.md).
+  # The original URL stays inside each Wayback URL. Re-point to iihf.com if the documents return.
+  "iihf_rules|https://www.iihf.com/|https://web.archive.org/web/20261116100957id_/https://blob.iihf.com/iihf-media/iihfmvc/media/contentimages/3_the_iihf/2025-26_iihf_rulebook_22122025-v1.pdf"
   # ⚠️ THIS URL CHANGED WHAT IT SERVES WITHOUT CHANGING. It fetched **v1.0, June 2025** in July
   # 2026 (that file is sources/iihf_situations.txt) and serves **v1.1, August 2025** as of
   # 29 August 2026. The publisher replaced the document behind an unchanged link, so this line
@@ -45,7 +49,7 @@ DOCS=(
   # See "The IIHF Situation Handbook changed underneath its own URL" in sources/README.md.
   # There is no v1.0 URL to re-fetch from — that document is only still here because it was
   # already on disk. Do not delete it.
-  "iihf_situations_v1.1|https://www.iihf.com/|https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/officiating%20files/situation%20handbook/2025_iihf_situationhandbook_17082025-v1_1.pdf"
+  "iihf_situations_v1.1|https://www.iihf.com/|https://web.archive.org/web/20250903051640id_/https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/officiating%20files/situation%20handbook/2025_iihf_situationhandbook_17082025-v1_1.pdf"
   # ⚠️ THE 2026/27 BOOKS. Published June 2026 and found on 29 August 2026 — by an agent auditing
   # link TARGETS, not link liveness. The IIHF book is the base rule set at EVERY level of British
   # hockey, and the corpus's IIHF layer is still 2025/26 across 13 documents. Rules 76.6 and 76.7
@@ -56,9 +60,12 @@ DOCS=(
   # See "The IIHF published 2026/27 books, and the faceoff regime changed" in sources/README.md.
   # ⚠️ These are ADDITIONAL files, not replacements. Do not point the 2025/26 entries at them —
   # the corpus cites 2025/26 by name and those citations are honest about their edition.
-  "iihf_rules_2026-27|https://www.iihf.com/|https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf"
+  "iihf_rules_2026-27|https://www.iihf.com/|https://web.archive.org/web/20261028182404id_/https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf"
+  # ⚠️ 1 Dec 2026: DEAD, and NOT re-pointed. The Wayback Machine holds one capture (20260815095500)
+  # and it is TRUNCATED at 5,242,880 of 32,298,048 bytes. No complete archived copy is known.
+  # sources/iihf_situations_2026-27.txt was extracted on 29 Aug 2026 from the full file; keep it.
   "iihf_situations_2026-27|https://www.iihf.com/|https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/officiating%20files/situation%20handbook/2026-27_iihf_situation_handbook.pdf"
-  "iihf_disciplinary_regs_2026|https://www.iihf.com/|https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/regulations/2026/2026_iihf_disciplinary_regulations_-_final.pdf"  # in effect 6 Oct 2025; see sources/README.md
+  "iihf_disciplinary_regs_2026|https://www.iihf.com/|https://web.archive.org/web/20260318215815id_/https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/regulations/2026/2026_iihf_disciplinary_regulations_-_final.pdf"  # in effect 6 Oct 2025; see sources/README.md
   # adultsskatetoo_how_to_fall is an HTML page, not a PDF, so this script does not fetch it:
   # https://adultsskatetoo.com/pages/how-to-fall-safely-and-get-back-up-on-ice (browser UA; see sources/README.md)
   "nhl_rules|https://www.nhl.com/|https://media.d3.nhle.com/image/private/t_document/prd/slwjuaqwmuvj5bkplixo.pdf"

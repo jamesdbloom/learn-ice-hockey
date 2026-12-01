@@ -69,6 +69,15 @@ v1.1, from its own server, at a path nobody had tried:
 
     https://blob.iihf.com/iihf-media/iihfmvc/media/contentimages/3_the_iihf/2025-26_iihf_rulebook_22122025-v1.pdf
 
+⚠️⚠️ **SUPERSEDED 1 December 2026: THE WHOLE `blob.iihf.com` HOST IS GONE.** `dig` returns NXDOMAIN from the authoritative Cloudflare zone, and `www.iihf.com` is a *"We're building a new website"* holding page that links no rulebook. **Every `blob.iihf.com` document URL the corpus cites is dead**: 123 citations across five documents. ⚠️ The corpus's ~24 `www.iihf.com/en/...` citations (coaching drills, news, associations) now redirect to the holding page too; they are a separate plan row and are NOT covered here. **Four are archived byte-identically** on the Wayback Machine, and content/ now carries an *"archived copy"* link beside each original:
+- 2025/26 rulebook v1.1: `20261116100957`. PDF MD5 `ca5e829a949581491ddf435d92e98af5`, identical to the 28 Aug fetch below. All 17 CDX rows share one digest, and a 200 capture exists from the day before the 17 Nov 404.
+- 2026/27 rule book v1.0: `20261028182404`. PDF MD5 `97fde0a92dbefd066b3a45388963ae95`, 13,597,164 bytes. Its `-layout` extraction is **byte-identical** to `iihf_rules_2026-27.txt`. The CDX also holds a different 15 Aug 2026 digest, which was NOT used.
+- 2025/26 Situation Handbook v1.1: `20250903051640`. PDF MD5 `a95a79f8aa1d624119ed80dd4d9a9586`, 4,965,288 bytes. Its extraction is **byte-identical** to `iihf_situations_v1.1.txt`, and it differs from the v1.0 `iihf_situations.txt`.
+- 2026 Disciplinary Regulations: `20260318215815`. The PDF is **byte-identical** to `iihf_disciplinary_regs_2026.pdf`.
+- ⚠️ **2026/27 Situation Handbook: NO COMPLETE ARCHIVED COPY.** The only capture, `20260815095500`, is truncated at 5,242,880 of 32,298,048 bytes, so its 18 citations are left as plain dead links. `iihf_situations_2026-27.txt` was extracted from the full file on 29 Aug 2026. **Do not delete it; it cannot be re-fetched.**
+
+`scripts/fetch_sources.sh` now fetches the four from their `id_` captures. ⚠️ **The `iihf_rules` line still replaces the rbihf-mirror `iihf_rules.txt` on a `--force` run** (see the table row above), so the warning there stands. Measured and recorded in W639.
+
 ⚠️ **THIS URL NOW RETURNS 404 — measured 17 November 2026** (223 bytes, `application/xml`, Azure `ResourceNotFound`, with a browser user-agent and an iihf.com referer; a W429 source-verifier found it first). **The publisher has taken the v1.1 file down; the text on disk is unaffected** and remains the edition the In-House Rules' Introduction names (their cover says *"the Current IIHF Rule Book"* — see the edition contradiction recorded above). The corpus still cites this URL (run `grep -rl 2025-26_iihf_rulebook_22122025-v1 content/ | wc -l`); whether to keep, relabel or re-point those citations is an open plan row, not decided here. **When fetched on 28 August 2026 it returned:**
 
 200, 11,795,028 bytes, 228pp, MD5 `ca5e829a949581491ddf435d92e98af5`, marker
