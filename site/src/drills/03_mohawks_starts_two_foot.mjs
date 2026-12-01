@@ -33,9 +33,10 @@ const mohawk = (stepping) => {
       ? 'Down a lane in a heel-to-heel mohawk stance, each glide a curved arc from one side of the lane to the other. At each side the skater turns the shoulders into the new direction first, loads the legs, and jumps from skate to skate onto the new lead foot, then curves back across with that foot leading.'
       : 'Down a lane in a heel-to-heel mohawk stance, each glide a curved arc from one side of the lane to the other. At each side the skater pivots on the leading foot and turns into the mohawk with the other leg leading, then curves back across.',
   });
-  // lane edges
-  d.iceLine(1, 1.1, 21, 1.1, '#9fb6c8');
-  d.iceLine(1, 9.7, 21, 9.7, '#9fb6c8');
+  // lane edges, 0.15 ft further in than first drawn so the labels in the margins outside them clear
+  // the lines at the 0.84 ft text floor (1 Dec 2026)
+  d.iceLine(1, 1.25, 21, 1.25, '#9fb6c8');
+  d.iceLine(1, 9.55, 21, 9.55, '#9fb6c8');
   // Arc A: right foot leads, curves from heading right to heading down. Arc B: left leads, curves up. Arc C: as A.
   const T = 2.3, Bt = 8.4; // top and bottom of the arcs
   const arc = (x0, down) => {
@@ -64,7 +65,10 @@ const mohawk = (stepping) => {
       d.skate(px, py, v > 0 ? 45 : -45, lead, { len: 1.3 });
       d.raw(`<circle cx="${(px * 30).toFixed(1)}" cy="${(py * 30).toFixed(1)}" r="24" fill="none" stroke="${COL.ink}" stroke-width="1.5" stroke-dasharray="4 3"/>`);
       d.track(`M ${E[0] - 0.5} ${E[1] - v * 1.5} Q ${E[0] + 1.9} ${E[1] - v * 1.7} ${E[0] + 1.9} ${E[1] - v * 0.25}`, other, { width: 2 });
-      d.text(E[0] + 1.25, E[1] + (down ? 0.95 : -0.55), `pivot on the ${lead === 'R' ? 'right' : 'left'} foot`, { size: 0.42, color: COL[lead], weight: 600, anchor: 'start' });
+      // Bottom pivot: beside it, below the arc. Top pivot: centred over it in the margin above the lane
+      // line, since at the 0.84 ft text floor it no longer fits to its right.
+      if (down) d.text(E[0] + 1.25, E[1] + 0.75, `pivot on the ${lead === 'R' ? 'right' : 'left'} foot`, { size: 0.42, color: COL[lead], weight: 600, anchor: 'start' });
+      else d.text(E[0] + 0.2, 0.8, `pivot on the ${lead === 'R' ? 'right' : 'left'} foot`, { size: 0.42, color: COL[lead], weight: 600 });
     } else {
       // Shoulders lead, then a jump from skate to skate (owner's source, 28 Oct 2026: Hockey Tutorial,
       // "Master The Elite Mohawk Turn", 13:30-14:01 — "add a shoulder motion jumping from skate to skate…
@@ -78,24 +82,25 @@ const mohawk = (stepping) => {
       d.skate(cx + ux * gap, cy + uy * gap, dirNew, other, { len: 1.1 });
       d.skate(cx - ux * gap, cy - uy * gap, dirNew + 180, lead, { len: 1.1 });
       // One line each, in the margin outside the lane (the larger type no longer fits two lines inside it).
-      if (down) d.text(1.0, 10.55, 'shoulders turn, then jump skate to skate', { size: 0.42, anchor: 'start', weight: 600 });
+      if (down) d.text(1.0, 10.6, 'shoulders turn, then jump skate to skate', { size: 0.42, anchor: 'start', weight: 600 });
       else d.text(21.3, 0.8, 'shoulders turn, then jump skate to skate', { size: 0.42, anchor: 'end', weight: 600 });
     }
   });
   d.text(3.2, 5.0, 'heels in line', { size: 0.42 });
-  d.text(3.2, 5.7, 'curve across', { size: 0.42 });
+  d.text(3.2, 6.0, 'curve across', { size: 0.42 });
   const m0 = bezPt(legs[0].P, 0.5), m1 = bezPt(legs[1].P, 0.5);
   d.step(legs[0].P[0][0], legs[0].P[0][1] + 0.9, 1);
   d.step(m0.x + 1.5, m0.y - 0.9, 2);
-  d.step(legs[0].P[3][0] - 1.3, legs[0].P[3][1] + 0.3, 3);
+  // Stepping: badge 3 sits left of the jump's dotted track, which starts where it used to be.
+  d.step(legs[0].P[3][0] - (stepping ? 2.3 : 1.3), legs[0].P[3][1] + (stepping ? -0.3 : 0.3), 3);
   if (stepping) {
     // Page steps: 3 shoulders turn (end of arc A), 4 jump and land heel to heel, 5 curve back on arc B.
-    d.step(legs[0].P[3][0] + 1.1, legs[0].P[3][1] + 0.75, 4);
+    d.step(legs[0].P[3][0] + 2.6, legs[0].P[3][1] - 1.2, 4);
     d.step(m1.x + 1.5, m1.y + 0.9, 5);
   } else {
     d.step(m1.x + 1.5, m1.y + 0.9, 4);
   }
-  d.travel(16.5, 10.3, 20.5, 10.3);
+  d.travel(17, 10.3, 21, 10.3);
   return d.svg();
 };
 
@@ -125,12 +130,12 @@ const vStart = (() => {
     const side = f === 'R' ? 1 : -1;
     d.track(`M ${x - 0.3} ${y + side * 0.25} L ${x - 0.9} ${y + side * 1.25}`, f, { width: 2 });
   });
-  d.text(5.3, 9.0, 'first two: short, driving', { size: 0.44 });
-  d.text(16.8, 9.0, 'longer, toes come round', { size: 0.44 });
-  d.step(4.6, 7.85, 2);
+  d.text(5.3, 9.6, 'first two: short, driving', { size: 0.44 });
+  d.text(16.8, 9.6, 'longer, toes come round', { size: 0.44 });
+  d.step(5.1, 8.2, 2); // below the stride's toe, which is the point of the drill
   d.step(8.4, 3.2, 3);
   d.step(17.2, 3.2, 4);
-  d.travel(4, 10.2, 12, 10.2);
+  d.travel(4, 10.45, 11, 10.45);
   return d.svg();
 })();
 
@@ -148,25 +153,25 @@ const xStart = (() => {
   // 1: side-on stance, toes up the page. Left foot is on the skater's left (-x).
   d.skate(1.8, 6.6, -90, 'L', { len: 1.3 });
   d.skate(3.4, 6.6, -90, 'R', { len: 1.3 });
-  d.text(2.6, 9.55, 'side-on,', { size: 0.42 });
-  d.text(2.6, 10.25, 'knees bent', { size: 0.42 });
+  d.text(2.6, 9.75, 'side-on,', { size: 0.42 });
+  d.text(2.6, 10.7, 'knees bent', { size: 0.42 });
   d.step(1.0, 4.9, 1);
   // 2: the left foot lifts, crosses over in front (up the page) and lands on the far side of the right foot;
   //    the right foot pushes under the body, sideways towards the skater's left, on its outside edge.
   d.track('M 1.9 5.6 Q 3.0 3.3 5.0 5.6', 'L', { air: true, width: 2.5 });
   d.skate(5.4, 6.3, -35, 'L', { len: 1.3 });
-  d.text(0.6, 3.75, 'left crosses over in front', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
+  d.text(0.6, 2.5, 'left crosses over in front', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
   d.track('M 4.0 7.3 L 2.2 7.6', 'R', { width: 2.5 });
   d.tag(3.1, 8.3, 'OUT', 'R');
-  d.text(4.15, 8.5, 'right pushes under', { size: 0.42, color: COL.R, weight: 600, anchor: 'start' });
-  d.step(6.45, 4.75, 2);
+  d.text(4.4, 8.6, 'right pushes under', { size: 0.42, color: COL.R, weight: 600, anchor: 'start' });
+  d.step(5.6, 4.6, 2);
   // 3: short, quick running strides on the toes, feet turned out in a V, then longer strides.
   const strides = [[7.8, 7.4, 35, 'R'], [9.4, 5.8, -35, 'L'], [11.0, 7.3, 30, 'R'], [13.0, 5.9, -28, 'L'], [16.0, 7.1, 20, 'R'], [19.4, 6.0, -15, 'L']];
   strides.forEach(([x, y, a, f]) => d.skate(x, y, a, f, { len: 1.3 }));
-  d.step(7.75, 4.45, 3);
-  d.text(11.2, 3.95, 'short, quick steps', { size: 0.42 });
-  d.text(11.2, 4.65, 'on your toes', { size: 0.42 });
-  d.text(17.9, 4.65, 'then longer strides', { size: 0.42 });
+  d.step(7.3, 4.7, 3);
+  d.text(11.6, 3.95, 'short, quick steps', { size: 0.42 });
+  d.text(11.6, 4.9, 'on your toes', { size: 0.42 });
+  d.text(18.0, 8.9, 'then longer strides', { size: 0.42 });
   d.text(21.3, 1.0, 'facing this way ↑', { size: 0.42, anchor: 'end' });
   d.travel(8, 10.2, 19, 10.2);
   return d.svg();
@@ -227,24 +232,25 @@ const fwdX = (() => {
   const g2 = crossLeg(d, { x0: g1.stop[0], y0: g1.stop[1], ang: -30, lead: 'L', backward: false, skipStart: true });
   const s1 = g1.stop, s2 = g2.stop;
   d.tag(s1[0] + 0.2, s1[1] + 1.4, 'IN', 'R');
-  d.text(s1[0] + 1.7, s1[1] + 1.55, 'stop', { size: 0.46, weight: 600, color: COL.ink, anchor: 'start' });
+  d.text(s1[0] + 1.3, s1[1] + 1.65, 'stop', { size: 0.46, weight: 600, color: COL.ink, anchor: 'start' });
   d.tag(s2[0] + 1.2, s2[1] - 1.1, 'IN', 'L');
   d.text(s2[0] + 1.5, s2[1] + 0.6, 'stop', { size: 0.46, weight: 600, color: COL.ink, anchor: 'start' });
-  d.text(7.6, 1.5, 'left crosses over in front,', { size: 0.42, color: COL.L, weight: 600 });
-  d.text(7.6, 2.2, 'toe down first, twice', { size: 0.42, color: COL.L, weight: 600 });
-  d.text(21.3, 6.7, 'right crosses over', { size: 0.42, color: COL.R, weight: 600, anchor: 'end' });
-  d.text(21.3, 7.4, 'in front, twice', { size: 0.42, color: COL.R, weight: 600, anchor: 'end' });
+  d.text(7.6, 1.15, 'left crosses over in front,', { size: 0.42, color: COL.L, weight: 600 });
+  d.text(7.6, 2.1, 'toe down first, twice', { size: 0.42, color: COL.L, weight: 600 });
+  d.text(21.3, 8.4, 'right crosses over', { size: 0.42, color: COL.R, weight: 600, anchor: 'end' });
+  d.text(21.3, 9.35, 'in front, twice', { size: 0.42, color: COL.R, weight: 600, anchor: 'end' });
   d.step(1.0, 3.6, 1);
   d.step(s1[0] - 2.2, s1[1] + 1.5, 2);
-  d.step(s1[0] + 3.4, s1[1] + 0.4, 3);
+  d.step(s1[0] + 3.95, s1[1], 3);
   d.step(s2[0] - 1.4, s2[1] - 1.4, 4);
-  d.text(3.0, 10.4, 'facing this way →', { size: 0.42 });
+  d.text(0.6, 10.4, 'facing this way →', { size: 0.42, anchor: 'start' });
   d.travel(13, 10.2, 19, 10.2);
   return d.svg();
 })();
 
 const bwdX = (() => {
   const d = diagram({
+    h: 11.8,
     title: 'Backwards cross over 2 or 3 steps & stop, diagonal zig-zag',
     desc: 'Skating backwards, facing left, travelling right down the ice. Two or three crossover steps (two drawn) diagonally backwards and to the right: the left foot crosses over in front of the right, and the right steps out from behind, then a two-foot stop with the heels pushed out. Then two or three crossover steps diagonally backwards and to the left, the right foot crossing over, and the same stop. The path zig-zags down the ice.',
   });
@@ -252,17 +258,20 @@ const bwdX = (() => {
   const g2 = crossLeg(d, { x0: g1.stop[0], y0: g1.stop[1], ang: 30, lead: 'L', backward: true, skipStart: 'all' });
   const s1 = g1.stop, s2 = g2.stop;
   d.text(s1[0] + 2.0, s1[1] - 1.5, 'heels out, stop', { size: 0.44, weight: 600, color: COL.ink, anchor: 'start' });
-  d.text(s2[0] - 2.4, s2[1] + 1.9, 'heels out, stop', { size: 0.44, weight: 600, color: COL.ink });
-  d.text(0.6, 2.6, 'left crosses over', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
-  d.text(0.6, 3.3, 'in front, 2 or 3 times', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
-  d.text(11.2, 7.55, 'right crosses over', { size: 0.42, color: COL.R, weight: 600 });
-  d.text(11.2, 8.25, 'in front, 2 or 3 times', { size: 0.42, color: COL.R, weight: 600 });
+  d.text(21.3, s2[1] + 2.45, 'heels out, stop', { size: 0.44, weight: 600, color: COL.ink, anchor: 'end' });
+  // Three lines, same words: two lines at the 0.84 ft text floor ran into step 2 and the blue track.
+  d.text(0.6, 1.5, 'left crosses over', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
+  d.text(0.6, 2.45, 'in front,', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
+  d.text(0.6, 3.4, '2 or 3 times', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
+  d.text(10.2, 7.7, 'right crosses over', { size: 0.42, color: COL.R, weight: 600 });
+  d.text(10.2, 8.65, 'in front, 2 or 3 times', { size: 0.42, color: COL.R, weight: 600 });
   d.step(1.0, 6.3, 1);
-  d.step(s1[0] - 1.6, s1[1] - 1.4, 2);
+  d.step(s1[0] - 1.0, s1[1] - 1.9, 2);
   d.step(s1[0] + 3.4, s1[1] - 0.4, 3);
   d.step(s2[0] + 1.6, s2[1] - 1.6, 4);
-  d.text(3.0, 10.4, 'facing this way ←  travelling →', { size: 0.42, anchor: 'start' });
-  d.travel(13, 10.2, 19, 10.2);
+  d.text(0.6, 11.0, 'facing this way ←  travelling →', { size: 0.42, anchor: 'start' });
+  // The second stop's label sits clear of its skate; the travel arrow drops below it.
+  d.travel(14.5, 10.85, 20.5, 10.85);
   return d.svg();
 })();
 
@@ -308,16 +317,16 @@ const lemons = (back, cross) => {
     d.tag(13.0, Y + 2.9, 'IN', bot);
     d.tag(20.0, Y - 1.25, 'OUT', top);
     d.tag(20.0, Y + 1.25, 'OUT', bot);
-    d.text(6.0, Y + 2.7, 'feet cross under', { size: 0.42 });
+    d.text(6.0, Y + 3.2, 'feet cross under', { size: 0.42 });
     // The card's progression: small lemons, then wide ones. Rolling and crossing is step 3 for both.
-    d.text(0.8, 9.3, 'progression:', { size: 0.44, anchor: 'start', weight: 600, color: COL.ink });
-    d.text(4.7, 9.3, 'small', { size: 0.44, anchor: 'start' });
-    d.text(13.0, 9.3, 'wide', { size: 0.44 });
+    d.text(0.8, 10.25, 'progression:', { size: 0.44, anchor: 'start', weight: 600, color: COL.ink });
+    d.text(6.4, 10.25, 'small', { size: 0.44, anchor: 'start' });
+    d.text(13.0, 10.25, 'wide', { size: 0.44 });
   } else {
     d.tag(4.05, Y - 1.85, 'IN', top);
     d.tag(4.05, Y + 1.85, 'IN', bot);
     d.text(6.5, Y + 1.0, 'touch', { size: 0.44, weight: 600, color: COL.ink });
-    d.text(13.8, 9.0, 'boots, ideally blades, touch every time', { size: 0.44 });
+    d.text(13.8, 9.3, 'boots, ideally blades, touch every time', { size: 0.44 });
   }
   const sk = (x, aTop, aBot, h) => {
     d.skate(x, Y - h, aTop, top);
@@ -332,7 +341,7 @@ const lemons = (back, cross) => {
     sk(mid, 180, 180, wide);
   }
   d.step(1.0, 7.4, 1);
-  d.step(cross ? 4.2 : 4.05, cross ? 2.6 : 2.7, 2);
+  d.step(cross ? 3.8 : 4.05, cross ? 2.2 : 2.1, 2);
   d.step(cross ? 6.0 : 6.5, cross ? 7.0 : 7.7, 3);
   if (cross) d.step(7.7, 2.6, 4);
   if (back) d.text(19.0, 1.0, 'backwards', { size: 0.46 });

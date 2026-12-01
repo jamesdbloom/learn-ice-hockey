@@ -57,18 +57,18 @@ const tStop = (() => {
   // placed in a T behind the right heel, still lifted
   d.skate(9.6, 6.4, 0, 'R');
   d.skate(8.6, 5.6, -90, 'L', { lifted: true });
-  d.step(8.6, 3.9, 2);
+  d.step(8.6, 3.6, 2);
   // drag: left blade on the ice, scrape band behind it
   skid(d, 10.6, 5.6, 13.4, 5.6);
   d.skate(14.4, 6.4, 0, 'R');
   d.skate(13.4, 5.6, -90, 'L');
   d.spray(13.7, 4.95, -10, { n: 4, len: 0.8, spread: 40 });
-  d.tag(11.8, 4.4, 'OUT', 'L');
-  d.step(13.4, 3.9, 3);
+  d.tag(11.3, 4.05, 'OUT', 'L'); // just above the scrape band, not on it
+  d.step(13.4, 3.6, 3); // above the blade's toe arrowhead
   // stopped
   d.skate(19.2, 6.4, 0, 'R');
   d.skate(18.2, 5.6, -90, 'L');
-  d.step(18.2, 3.9, 4);
+  d.step(18.2, 3.6, 4);
   d.text(11, 8.6, 'left instep tucked behind the right heel');
   d.travel(3, 10, 10, 10);
   d.text(21.3, 0.95, 'repeat on the other foot', { size: 0.44, anchor: 'end', weight: 600, color: COL.ink });
@@ -99,7 +99,7 @@ function hockeyStop({ title, desc, gap, note, stagger = 0 }) {
   d.skate(xR, yR, -90, 'R');
   d.spray(xR + 0.15, yR, 0, { n: 6, len: 1.1, spread: 70 });
   if (stagger) {
-    d.tag(xL - 1.2, yL - 0.2, 'OUT', 'L');
+    d.tag(xL - 1.5, yL - 1.7, 'OUT', 'L'); // above its scrape band, not on it
     d.tag(xR + 0.1, yR + 1.5, 'IN', 'R');
     // toe-level guides showing the fore-aft split
     const gx = xR + 1.9;
@@ -107,12 +107,12 @@ function hockeyStop({ title, desc, gap, note, stagger = 0 }) {
     d.track(`M ${gx} ${yR - 0.95} L ${gx} ${yL - 0.75}`, 'ink', { width: 2 });
   } else {
     d.tag(xL - 0.9, yL + 1.9, 'OUT', 'L');
-    d.tag(xR - 0.3, yR + 1.9, 'IN', 'R');
+    d.tag(xR + 0.05, yR + 1.9, 'IN', 'R');
   }
-  d.step(xL - 1.1, stagger ? 2.85 : 3.3, 3);
+  d.step(stagger ? xL - 3.7 : xL - 1.1, stagger ? 2.7 : 3.3, 3);
   // A long note would run off the right edge at the larger type size, so it ends at the margin.
   const long = (xL + xR) / 2 + note.length * 0.15 > 21.3; // ~0.3 ft per character at the default size
-  d.text(long ? 21.3 : (xL + xR) / 2, 2.1, note, long ? { anchor: 'end' } : {});
+  d.text(long ? 21.3 : (xL + xR) / 2, 1.4, note, long ? { anchor: 'end' } : {});
   d.travel(3, 10, 10, 10);
   return d.svg();
 }
@@ -159,8 +159,8 @@ function oneFootStop(edge) {
   d.tag(out ? 17.9 : 15.4, out ? 7.6 : 8.0, edge, 'R');
   d.step(17.6, 4.2, 3);
   if (out) d.text(21.3, 2.6, 'right heel in front of the left foot', { size: 0.44, anchor: 'end' });
-  d.text(11, 9.1, 'left foot stays up the whole time');
-  d.travel(3, 10, 10, 10);
+  d.text(21.3, 9.5, 'left foot stays up the whole time', { anchor: 'end' });
+  d.travel(2, 10, 8, 10);
   d.text(21.3, 0.95, 'repeat on the other foot', { size: 0.44, anchor: 'end', weight: 600, color: COL.ink });
   return d.svg();
 }

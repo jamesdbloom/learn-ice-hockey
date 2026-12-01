@@ -25,13 +25,13 @@ function bez(P, t) {
 const off = (p, ang, dist) => ({ x: p.x + Math.cos((ang * Math.PI) / 180) * dist, y: p.y + Math.sin((ang * Math.PI) / 180) * dist });
 
 // A hand touching the ice: a small grey palm print with a short label.
-function hand(d, x, y, label = 'hand touches ice', below = false) {
+function hand(d, x, y, label = 'hand touches ice', below = false, lx = 0) {
   d.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.26)}" fill="${COL.muted}" fill-opacity="0.75"/>` +
     [-50, -20, 10, 40].map((a) => {
       const rad = ((below ? a + 180 : a) - 90) * Math.PI / 180;
       return `<circle cx="${f(x + Math.cos(rad) * 0.42)}" cy="${f(y + Math.sin(rad) * 0.42)}" r="${f(0.09)}" fill="${COL.muted}" fill-opacity="0.75"/>`;
     }).join(''));
-  d.text(x, below ? y + 0.95 : y - 0.7, label, { size: 0.44 });
+  d.text(x + lx, below ? y + 1.25 : y - 0.7, label, { size: 0.44 }); // below: clear of the finger dots
 }
 
 // ---------------------------------------------------------------- Outside edge (a): small step-overs
@@ -61,12 +61,13 @@ const stepOvers = (() => {
   });
   // The foot being lifted to step over, on the first two.
   d.step(1.1, cy - 2.1, 1);
-  d.step(segs[1].P[0][0] + 0.4, cy + 3.0, 2);
-  d.step(segs[2].P[0][0] + 0.4, cy - 2.6, 3);
-  d.text(segs[1].P[0][0] + 0.4, cy + 4.1, 'left steps over', { size: 0.42, color: COL.L, weight: 600 });
-  d.text(segs[2].P[0][0] + 0.4, cy - 3.55, 'right steps over', { size: 0.42, color: COL.R, weight: 600 });
-  d.text(16.5, 9.0, 'small steps, roughly straight line', { size: 0.42 });
-  d.travel(4, 10, 11, 10);
+  // Each badge's label sits on the badge's own line, clear of the OUT tags (1 Dec 2026, 0.84 ft text).
+  d.step(segs[1].P[0][0] + 0.4, cy + 3.4, 2);
+  d.step(segs[2].P[0][0] + 0.4, cy - 3.4, 3);
+  d.text(segs[1].P[0][0] + 1.15, cy + 3.7, 'left steps over', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
+  d.text(segs[2].P[0][0] + 1.15, cy - 3.1, 'right steps over', { size: 0.42, color: COL.R, weight: 600, anchor: 'start' });
+  d.text(21.3, 10.3, 'small steps, roughly straight line', { size: 0.42, anchor: 'end' });
+  d.travel(1.2, 10.1, 7.2, 10.1);
   return d.svg();
 })();
 
@@ -93,10 +94,10 @@ const leanGlide = (() => {
     const q = off(k, k.ang + (foot === 'R' ? -90 : 90), 0.9);
     d.skate(q.x - 0.5, q.y, k.ang, other, { lifted: true });
     d.tag(k.x, k.y - s * 1.3, 'OUT', foot);
-    d.step(k.x + 1.8, k.y + s * 0.1, i + 1);
+    d.step(k.x + 2.3, k.y + s * 0.1, i + 1); // past the toe arrowhead, off the arc
   });
-  d.text(arcs[0].P[3][0] - 0.4, cy + 1.6, 'new foot down beside,', { size: 0.42, anchor: 'end' });
-  d.text(arcs[0].P[3][0] - 0.4, cy + 2.2, 'no crossing', { size: 0.42, anchor: 'end' });
+  ['new foot', 'down beside,', 'no crossing'].forEach((line, j) =>
+    d.text(arcs[0].P[3][0] - 0.4, cy + 1.6 + j * 0.95, line, { size: 0.42, anchor: 'end' }));
   d.travel(4, 10, 11, 10);
   return d.svg();
 })();
@@ -130,7 +131,7 @@ function sharpCs({ title, desc, backward = false }) {
     // The lifted foot beside the skating foot, outside the curve.
     d.skate(k.x - 0.5, k.y + s * 0.9, skateAng(k.ang), other, { lifted: true });
     d.tag(k.x, k.y - s * 1.3, 'OUT', foot);
-    d.step(k.x + 1.8, k.y + s * 0.1, i + 1);
+    d.step(k.x + 2.3, k.y + s * 0.1, i + 1); // past the toe arrowhead, off the arc
     // The crossover: the other foot, lifted, goes over in front of this foot and lands across it.
     if (i < 2) {
       const E = P[3], nx = arcs[i + 1].P[0][0];
@@ -140,11 +141,14 @@ function sharpCs({ title, desc, backward = false }) {
     }
   });
   const E0 = arcs[0].P[3], sy = -sR; // label on the side away from the first arc's bulge
-  d.text(E0[0] - 1.0, cy + sy * (backward ? 3.5 : 2.9), 'left foot steps', { size: 0.42, color: COL.L, weight: 600, anchor: 'end' });
-  d.text(E0[0] - 1.0, cy + sy * (backward ? 2.9 : 3.5), 'right over in front', { size: 0.42, color: COL.L, weight: 600, anchor: 'end' });
+  // Three short lines: at 0.84 ft text the two-line form ran off the left edge (1 Dec 2026).
+  const top = backward ? cy - 4.2 : cy + 2.3;
+  ['left foot', 'steps right', 'over in front'].forEach((line, j) =>
+    d.text(E0[0] - 1.6, top + j * 0.95, line, { size: 0.42, color: COL.L, weight: 600, anchor: 'end' }));
   d.text(21.3, backward ? 1.0 : 9.0, 'every new foot steps over', { size: 0.42, anchor: 'end' });
-  if (backward) d.text(21.3, 10.0, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
-  d.travel(4, 10, 11, 10);
+  if (backward) d.text(21.3, 10.3, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
+  if (backward) d.travel(1.2, 10.1, 7.2, 10.1);
+  else d.travel(12, 10.1, 19, 10.1);
   return d.svg();
 }
 
@@ -160,6 +164,7 @@ const sharpC = sharpCs({
 // skater's right (up). Crossing the line is what forces the blade onto its outside edge.
 const blueLineSteps = (() => {
   const d = diagram({
+    h: 12,
     title: 'Outside edge, stepping backwards along a blue line',
     desc: 'Facing left, stepping backwards to the right straight down a blue line, one step at a time with no gliding. Each step lifts a foot and places it behind you and across the line: the right foot lands on your left of the line and the left foot on your right, each set down on its outside edge.',
   });
@@ -176,7 +181,7 @@ const blueLineSteps = (() => {
     // each time placing one foot behind me on the outside edge"). The skate print alone marks the placement.
     const side = foot === 'R' ? 1 : -1; // R below the line, L above
     d.skate(x, y, 180, foot, { len: 1.3 });
-    if (i < 4) d.tag(x, y + side * 0.8, 'OUT', foot);
+    if (i < 4) d.tag(x + 0.4, y + side * 1.15, 'OUT', foot); // off the skate and the landing arrowhead
     // The step: lifted from its last spot, carried behind the other foot, placed across the line.
     if (i >= 2) {
       const prev = steps[i - 2];
@@ -184,15 +189,17 @@ const blueLineSteps = (() => {
     }
   });
   // Numbered as the page numbers them: its step 1 is the set-up, so the first placement is 2.
-  d.step(steps[0].x - 0.2, cy + gap + 1.9, 2);
-  d.step(steps[1].x - 0.2, cy - gap - 1.9, 3);
-  d.step(steps[2].x - 0.2, cy + gap + 1.9, 4);
-  // The right-foot label stays right-anchored: beside badge 2 it would run into badge 4. The left-foot
-  // label sits beside badge 3, which is the page's left-foot step.
-  d.text(21.3, cy + gap + 1.9 + 0.22, 'right foot lands on your left of the line', { size: 0.42, color: COL.R, weight: 600, anchor: 'end' });
-  d.text(steps[1].x + 0.6, cy - gap - 1.9 + 0.22, 'left foot lands on your right of the line', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
-  d.text(21.3, 10.0, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
-  d.travel(4, 10, 11, 10);
+  const bY = gap + 2.6; // badge offset from the line, clear of the OUT tags at 0.84 ft text
+  d.step(steps[0].x - 0.2, cy + bY, 2);
+  d.step(steps[1].x - 0.2, cy - bY, 3);
+  d.step(steps[2].x - 0.2, cy + bY, 4);
+  // The right-foot label sits on its own line under badges 2 and 4 (both right-foot steps): at 0.84 ft
+  // text it no longer fits beside either badge without running into the other. The left-foot label sits
+  // beside badge 3, which is the page's left-foot step.
+  d.text(21.3, cy + bY + 1.4, 'right foot lands on your left of the line', { size: 0.42, color: COL.R, weight: 600, anchor: 'end' });
+  d.text(steps[1].x + 0.6, cy - bY + 0.3, 'left foot lands on your right of the line', { size: 0.42, color: COL.L, weight: 600, anchor: 'start' });
+  d.text(21.3, 11.3, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
+  d.travel(1.2, 11.1, 7.2, 11.1);
   return d.svg();
 })();
 
@@ -224,14 +231,17 @@ function insideArcs({ title, desc, backward }) {
     d.skate(k.x - 0.5, k.y - s * 0.9, skateAng(k.ang), other, { lifted: true });
     d.tag(k.x, k.y + s * 0.95, 'IN', foot);
     d.step(k.x + 1.95, k.y + s * 0.25, i + 1);
-    if (i === 1) hand(d, k.x + 0.7, k.y - s * 2.0, 'hand touches ice', s < 0);
+    // Below the hand the label is nudged left, off the end of the arc it sits under.
+    if (i === 1) hand(d, k.x + 0.7, k.y - s * 2.0, 'hand touches ice', s < 0, s < 0 ? -1.0 : -0.7);
   });
   const sideY = (n) => cy - sR * n; // the side away from the first arc's bulge
-  d.text(arcs[0].P[3][0] - 0.4, sideY(sR > 0 ? 2.6 : 2.0), 'new foot down beside,', { size: 0.42, anchor: 'end' });
-  d.text(arcs[0].P[3][0] - 0.4, sideY(sR > 0 ? 2.0 : 2.6), 'no crossing', { size: 0.42, anchor: 'end' });
+  const top = sR > 0 ? sideY(3.9) : sideY(1.9);
+  ['new foot', 'down beside,', 'no crossing'].forEach((line, j) =>
+    d.text(arcs[0].P[3][0] - 0.4, top + j * 0.95, line, { size: 0.42, anchor: 'end' }));
   d.text(21.3, 1.0, 'push hard into every arc', { size: 0.42, anchor: 'end' });
-  if (backward) d.text(21.3, 10.0, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
-  d.travel(4, 10, 11, 10);
+  if (backward) d.text(21.3, 10.3, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
+  if (backward) d.travel(13.5, 9.0, 20.5, 9.0);
+  else d.travel(4, 10, 11, 10);
   return d.svg();
 }
 
@@ -283,11 +293,12 @@ function slalom(foot, backward) {
     const m = bez(P, 0.5);
     d.tag(m.x, m.y + s * 1.05, edge, foot);
     d.skate(m.x, m.y, backward ? m.ang + 180 : m.ang, foot, { len: 1.4 });
-    if (i < 2) d.step(m.x, m.y + s * 2.15, i + 2);
+    // The badge sits to the LEFT of its tag rather than stacked beyond it (1 Dec 2026, 0.84 ft text).
+    if (i < 2) d.step(m.x - 2.0, m.y + s * 1.05, i + 2);
   });
-  d.text(21.3, 9.0, `only the ${footWord} foot touches the ice`, { size: 0.42, anchor: 'end' });
-  if (backward) d.text(21.3, 10.0, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
-  d.travel(4, 10, 11, 10);
+  d.text(21.3, 9.45, `only the ${footWord} foot touches the ice`, { size: 0.42, anchor: 'end' });
+  if (backward) d.text(21.3, 10.45, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
+  d.travel(1.2, 10.25, 7.2, 10.25);
   return d.svg();
 }
 

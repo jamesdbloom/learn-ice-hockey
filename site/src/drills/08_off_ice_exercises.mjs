@@ -22,7 +22,7 @@ const W = 22;
 const lateralBound = (() => {
   const d = diagram({
     title: 'Lateral bounds',
-    w: W, h: 12.4,
+    w: W, h: 13.4,
     desc: 'Seen from behind, three pictures left to right. One: standing on the left leg, right foot off the floor. Two: pushing off sideways and in the air, travelling to the right. Three: landed on the right leg only, left foot off the floor, holding still before the next bound. Then bound back the other way.',
   });
   const G = 9.4;
@@ -55,9 +55,9 @@ const lateralBound = (() => {
   };
   figure(d, X[2], standOn(G, p3, 'R'), p3, { down: { L: false, R: true } });
   d.track(`M ${X[0] + 1.6} 3.0 Q ${X[1]} 0.6 ${X[2] - 1.6} 3.0`, 'ink', { air: true, width: 3 });
-  caption(d, X[0] - 2.7, G + 1.0, 1, 'stand on one leg');
-  caption(d, X[1] - 2.7, G + 1.0, 2, 'push off sideways');
-  caption(d, X[2] - 3.1, G + 1.0, 3, 'land on the other leg', 'and hold still');
+  caption(d, X[0] - 2.7, G + 1.0, 1, ['stand on', 'one leg']);
+  caption(d, X[1] - 2.7, G + 1.0, 2, ['push off', 'sideways']);
+  caption(d, X[2] - 3.1, G + 1.0, 3, ['land on the', 'other leg'], 'and hold still');
   caption(d, 0.9, 1.0, 4, 'then bound back the other way');
   d.text(21.3, 1.2, 'seen from behind', { size: 0.4, anchor: 'end' });
   return finish(d, [key.limb('L'), key.limb('R'), key.down(), key.up(), key.air()]);
@@ -67,7 +67,7 @@ const lateralBound = (() => {
 const balance = (() => {
   const d = diagram({
     title: 'Single-leg balance',
-    w: W, h: 11.4,
+    w: W, h: 13.6,
     desc: 'Seen from behind, three pictures left to right. One: standing still on the left leg, right foot off the floor. Two: the same on the right leg. Then the progression: standing on one leg while stickhandling a ball.',
   });
   const G = 8.6;
@@ -86,9 +86,9 @@ const balance = (() => {
     `<line x1="${heel[0] * 30}" y1="${heel[1] * 30}" x2="${(heel[0] + 0.9) * 30}" y2="${heel[1] * 30}" stroke="${COL.ink}" stroke-width="8" stroke-linecap="round"/>`);
   ball(d, heel[0] + 1.55, G - 0.4, { r: 0.35 });
   figure(d, X[2], py, p3, { down: { L: true, R: false } });
-  caption(d, X[0] - 2.7, G + 1.0, 1, 'stand on one leg', 'and hold your balance');
-  caption(d, X[1] - 2.3, G + 1.0, 2, 'then the other leg');
-  caption(d, X[2] - 2.75, G + 1.0, 0, 'progression: stickhandle', 'while you balance');
+  caption(d, X[0] - 2.7, G + 1.0, 1, ['stand on', 'one leg'], ['and hold', 'your balance']);
+  caption(d, X[1] - 2.3, G + 1.0, 2, ['then the', 'other leg']);
+  caption(d, X[2] - 2.75, G + 1.0, 0, ['progression:', 'stickhandle'], 'while you balance');
   d.text(21.3, 1.0, 'seen from behind', { size: 0.4, anchor: 'end' });
   return finish(d, [key.limb('L'), key.limb('R'), key.down(), key.up(), key.ball()]);
 })();
@@ -97,7 +97,7 @@ const balance = (() => {
 const slideBoard = (() => {
   const d = diagram({
     title: 'Slide board',
-    w: W, h: 11.4,
+    w: W, h: 13.3,
     desc: 'Seen from behind, a slide board on the floor with a stop at each end, used in the booties or socks the board needs. One: the left foot pushes off the stop at the left end and you slide across to the right. Two: arriving at the stop at the right end, the pushing leg, the left, is brought back under the body. Three: push back the other way.',
   });
   const G = 8.0;
@@ -134,8 +134,8 @@ const slideBoard = (() => {
   d.raw(`<path d="M ${(x3 - 1.6) * 30} ${(G - 2.4) * 30} Q ${(x3 - 1.5) * 30} ${(G - 0.7) * 30} ${(x3 - 0.6) * 30} ${(G - 0.6) * 30}" fill="none" stroke="${COL.L}" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#ah-L)"/>`);
   d.travel(5.9, G - 4.4, 9.2, G - 4.4);
   d.travel(12.6, G - 4.4, 15.9, G - 4.4);
-  caption(d, 0.9, G + 1.25, 1, 'push off the stop at one end', 'and slide across');
-  caption(d, 13.2, G + 1.25, 2, 'bring the pushing leg', 'back under you at the stop');
+  caption(d, 0.9, G + 1.25, 1, ['push off the stop', 'at one end'], 'and slide across');
+  caption(d, 14.3, G + 1.25, 2, ['bring the', 'pushing leg'], ['back under you', 'at the stop']);
   caption(d, 0.9, 1.0, 3, 'then push back the other way');
   d.text(21.3, 1.2, 'seen from behind', { size: 0.4, anchor: 'end' });
   return finish(d, [key.limb('L'), key.limb('R'), key.down(), key.travel()]);
@@ -180,7 +180,7 @@ const singleLeg = (() => {
   d.text(21.3, 1.2, 'seen from the side', { size: 0.4, anchor: 'end' });
   caption(d, 0.9, G + 2.1, 2, 'work each leg in turn');
   caption(d, 11.2, G + 2.1, 3, 'add calf work');
-  caption(d, 0.9, G + 3.3, 4, 'get coached on the lift before you add weight');
+  caption(d, 0.9, G + 3.5, 4, 'get coached on the lift before you add weight');
   return finish(d, [key.limb('L'), key.limb('R'), key.down(), key.up()]);
 })();
 
@@ -209,12 +209,12 @@ const copenhagen = (() => {
     kneeL: [1.3, 0.3], footL: [2.6, 0.35],
   };
   figure(d, px, py, pose, { far: 'L' });
-  caption(d, 0.9, 1.0, 1, 'get shown it by a coach or physio first');
+  caption(d, 0.9, 1.0, 1, ['get shown it by a coach', 'or physio first']);
   d.text(21.3, 1.2, 'seen from behind', { size: 0.4, anchor: 'end' });
   arrow(d, bx + 1.9, G - bh - 1.55, bx + 0.75, G - bh - 0.5);
-  caption(d, bx + 1.4, G - bh - 2.6, 2, 'short-lever:', 'the knee on the bench');
+  caption(d, bx + 1.4, 2.6, 2, 'short-lever:', ['the knee on', 'the bench']);
   caption(d, 0.9, G + 1.2, 3, 'start very gently');
-  caption(d, 0.9, G + 2.4, 4, 'separately, not during the hold: squeeze', 'a ball or cushion between your knees');
+  caption(d, 0.9, G + 2.6, 4, 'separately, not during the hold: squeeze', 'a ball or cushion between your knees');
   return finish(d, [key.limb('L'), key.limb('R')]);
 })();
 
@@ -228,7 +228,7 @@ const flipLR = (p) => {
 const hips = (() => {
   const d = diagram({
     title: 'Hip mobility',
-    w: W, h: 12.8,
+    w: W, h: 14.2,
     desc: 'Left: 90/90 hip rotations, seen from above. Sitting on the floor with one leg bent in front and the other bent out to the side, both knees at right angles, then rotating both knees over to the other side, and back. Right: holding a deep squat, seen from behind. Also work the hip flexors and groin through their range, and make it strength at the end of your range, not just stretching into it.',
   });
   const G = 7.6;
@@ -242,7 +242,7 @@ const hips = (() => {
   figure(d, 8.9, 4.9, flipLR(a), { footAngle: { L: 90, R: 22 } });
   d.raw(`<path d="M ${4.7 * 30} ${2.7 * 30} Q ${6.0 * 30} ${1.7 * 30} ${7.3 * 30} ${2.7 * 30}" fill="none" stroke="${COL.ink}" stroke-width="3" marker-start="url(#ah-ink)" marker-end="url(#ah-ink)"/>`);
   d.text(6.0, 1.4, 'switch sides', { size: 0.4, weight: 600, color: COL.ink });
-  d.text(6.0, G + 2.05, 'seen from above', { size: 0.4 });
+  d.text(6.0, G + 2.3, 'seen from above', { size: 0.4 });
   d.raw(`<line x1="${12.3 * 30}" y1="${1.0 * 30}" x2="${12.3 * 30}" y2="${(G + 2.4) * 30}" stroke="${COL.rim}" stroke-width="2"/>`);
   // Deep squat, seen from behind.
   floor(d, 13.0, 21.4, G);
@@ -252,11 +252,11 @@ const hips = (() => {
     elbowL: [-1.0, -1.05], handL: [-0.15, -1.05], elbowR: [1.0, -1.05], handR: [0.15, -1.05],
   };
   figure(d, 17.2, standOn(G, sq), sq);
-  d.text(17.2, G + 2.05, 'seen from behind', { size: 0.4 });
+  d.text(17.2, G + 2.3, 'seen from behind', { size: 0.4 });
   caption(d, 0.9, G + 1.0, 1, '90/90 hip rotations');
   caption(d, 13.4, G + 1.0, 2, 'hold a deep squat');
-  caption(d, 0.9, G + 3.0, 3, 'work the hip flexors and groin through their range');
-  caption(d, 0.9, G + 4.0, 4, 'make it strength at the end of the range, not just stretching');
+  caption(d, 0.9, G + 3.3, 3, 'work the hip flexors and groin through their range');
+  caption(d, 0.9, G + 4.7, 4, ['make it strength at the end of the range,', 'not just stretching']);
   return finish(d, [key.limb('L'), key.limb('R'), key.down()]);
 })();
 
@@ -264,7 +264,7 @@ const hips = (() => {
 const core = (() => {
   const d = diagram({
     title: 'Anti-rotation core',
-    w: W, h: 11.6,
+    w: W, h: 12.0,
     desc: 'Pick one of three. A plank, seen from the side: on the forearms and toes, trunk not sagging. A dead bug, seen from the side: lying on the back, one arm reaching up and the other overhead, one leg bent up and the other straight out. A Pallof press, seen from above: standing side-on to a band fixed to a post, hands pressed out in front, not letting the band twist you. Keep the trunk from twisting or sagging throughout. Then add loaded carries, walking with something heavy.',
   });
   const G = 6.6;
@@ -296,11 +296,11 @@ const core = (() => {
   figure(d, cx, cy, pp, { noLegs: true, footAngle: { L: -90, R: -90 } });
   d.text(17.7, cy - 2.1, 'band', { size: 0.38, color: '#7a4fb3', weight: 600 });
   d.text(15.9, cy - 0.65, 'post', { size: 0.38 });
-  const lab = (x, s, v) => { d.text(x, G + 0.95, s, { size: 0.44, weight: 600, color: COL.ink }); d.text(x, G + 1.6, v, { size: 0.38 }); };
+  const lab = (x, s, v) => { d.text(x, G + 1.0, s, { size: 0.44, weight: 600, color: COL.ink }); d.text(x, G + 2.0, v, { size: 0.38 }); };
   lab(3.9, 'plank', 'seen from the side'); lab(11.1, 'dead bug', 'seen from the side'); lab(18.3, 'Pallof press', 'seen from above');
   caption(d, 0.9, 1.0, 1, 'pick one');
-  caption(d, 0.9, G + 2.6, 2, 'keep your trunk from twisting or sagging throughout');
-  caption(d, 0.9, G + 3.7, 3, 'add loaded carries: walk with something heavy');
+  caption(d, 0.9, G + 3.0, 2, 'keep your trunk from twisting or sagging throughout');
+  caption(d, 0.9, G + 4.4, 3, 'add loaded carries: walk with something heavy');
   return finish(d, [key.limb('L'), key.limb('R'), key.down(), key.up()]);
 })();
 
@@ -309,7 +309,7 @@ const core = (() => {
 const medBall = (() => {
   const d = diagram({
     title: 'Medicine-ball throws',
-    w: W, h: 11.2,
+    w: W, h: 13.2,
     desc: 'Seen from above, with a solid wall along the top. One: standing side-on to the wall, left shoulder towards it, holding the medicine ball on the far side. Two: throwing it at the wall by turning the hips and trunk to face the wall; the feet are not shown in this picture. Three: then from the other side, right shoulder towards the wall.',
   });
   d.raw(`<rect x="${1.0 * 30}" y="${1.3 * 30}" width="${20 * 30}" height="${0.45 * 30}" fill="${COL.muted}" fill-opacity="0.55"/>`);
@@ -337,9 +337,9 @@ const medBall = (() => {
   const s3 = flipLR(s1);
   figure(d, 18.0, y, s3, { noLegs: true, footAngle: { L: 180, R: 180 } });
   ball(d, 18.0 - 0.5, y + 1.75, { r: 0.42 });
-  caption(d, 1.3, y + 2.9, 1, 'stand side-on', 'to the wall');
-  caption(d, 8.3, y + 2.9, 2, 'throw by turning', 'your hips and trunk');
-  caption(d, 15.3, y + 2.9, 3, 'then throw from', 'the other side');
+  caption(d, 0.9, y + 2.9, 1, 'stand side-on', 'to the wall');
+  caption(d, 8.3, y + 2.9, 2, ['throw by', 'turning'], ['your hips', 'and trunk']);
+  caption(d, 14.2, y + 2.9, 3, 'then throw from', 'the other side');
   d.text(21.3, 2.5, 'seen from above', { size: 0.4, anchor: 'end' });
   return finish(d, [key.foot('L'), key.foot('R'), key.ball('medicine ball'), key.air()]);
 })();

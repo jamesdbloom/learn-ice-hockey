@@ -11,7 +11,7 @@
 //
 // Units are feet, y DOWN the page, as in draw.mjs. A pose is a set of joint positions in feet
 // relative to the pelvis centre. Missing joints fall back to a standing figure seen from behind.
-import { COL, PX, fs } from './draw.mjs';
+import { COL, PX, fs, relegend } from './draw.mjs';
 
 export { COL, PX, fs };
 export const BALL = '#f2b705'; // the kit's cone yellow
@@ -115,12 +115,20 @@ export function arrow(d, x1, y1, x2, y2, { both = false, width = 3, dashed = fal
   d.raw(`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${COL.ink}" stroke-width="${width}"${dashed ? ' stroke-dasharray="2 7" stroke-linecap="round"' : ''} marker-end="url(#ah-ink)"${both ? ' marker-start="url(#ah-ink)"' : ''}/>`);
 }
 
-/** A numbered badge with a bold line and an optional plain second line, left-aligned after it. */
+/**
+ * A numbered badge with bold line(s) and optional plain line(s), left-aligned after it.
+ * `bold` and `plain` take a string or an array of lines; lines are LINE ft apart, which
+ * clears the 0.84 ft text floor (draw.mjs TEXT_MIN). Returns the y of the last baseline.
+ */
+export const LINE = 1.0;
 export function caption(d, x, y, n, bold, plain = '') {
   if (n) d.step(x, y, n);
-  const tx = n ? x + 0.65 : x;
-  d.text(tx, y + 0.2, bold, { size: 0.42, anchor: 'start', weight: 600, color: COL.ink });
-  if (plain) d.text(tx, y + 0.85, plain, { size: 0.4, anchor: 'start' });
+  const tx = n ? x + 0.85 : x;
+  const lines = [...[].concat(bold).map((s) => [s, true]), ...[].concat(plain || []).map((s) => [s, false])];
+  lines.forEach(([s, b], i) => d.text(tx, y + 0.3 + i * LINE, s, b
+    ? { size: 0.42, anchor: 'start', weight: 600, color: COL.ink }
+    : { size: 0.4, anchor: 'start' }));
+  return y + 0.3 + (lines.length - 1) * LINE;
 }
 
 /**
@@ -128,23 +136,14 @@ export function caption(d, x, y, n, bold, plain = '') {
  * The diagram must be built with the kit's legend on (the default), so its height is reserved.
  */
 export function finish(d, keys) {
-  let svg = d.svg();
-  const i = svg.lastIndexOf('<g>');
-  const y = d.h + 0.75, size = fs(0.42);
-  const t = (x, s) => `<text x="${f(x)}" y="${f(y + size * 0.34)}" font-size="${f(size)}" fill="${COL.muted}">${esc(s)}</text>`;
-  const gap = 0.22, tw = (s) => s.length * size * 0.5;
-  const used = keys.reduce((acc, [gw, , s]) => acc + gw + gap + tw(s), 0);
-  const pad = 0.6, between = keys.length > 1 ? Math.max(0.5, (d.w - 2 * pad - used) / (keys.length - 1)) : 0;
-  let x = pad, g = '';
-  for (const [gw, glyph, s] of keys) { g += glyph(x, y) + t(x + gw + gap, s); x += gw + gap + tw(s) + between; }
-  return svg.slice(0, i) + `<g>${g}</g></svg>`;
+  return relegend(d.svg(), keys, d.w, d.h);
 }
 
 // Legend glyphs (x = left edge, y = centre line), in feet.
 export const key = {
   limb: (foot) => [0.8, (x, y) => `<line x1="${f(x)}" y1="${f(y)}" x2="${f(x + 0.8)}" y2="${f(y)}" stroke="${COL[foot]}" stroke-width="7" stroke-linecap="round"/>`, foot === 'L' ? 'left leg' : 'right leg'],
   down: () => [0.8, (x, y) => `<rect x="${f(x)}" y="${f(y - 0.15)}" width="${f(0.8)}" height="${f(0.3)}" rx="4" fill="${COL.L}" stroke="${COL.L}" stroke-width="2"/>`, 'foot down'],
-  up: () => [0.8, (x, y) => `<rect x="${f(x)}" y="${f(y - 0.15)}" width="${f(0.8)}" height="${f(0.3)}" rx="4" fill="#fff" stroke="${COL.L}" stroke-width="2" stroke-dasharray="3 2"/>`, 'foot up'],
+  up: () => [0.8, (x, y) => `<rect x="${f(x)}" y="${f(y - 0.15)}" width="${f(0.8)}" height="${f(0.3)}" rx="4" fill="none" stroke="${COL.L}" stroke-width="2" stroke-dasharray="3 2"/>`, 'foot up'],
   air: () => [1.1, (x, y) => `<line x1="${f(x)}" y1="${f(y)}" x2="${f(x + 1.1)}" y2="${f(y)}" stroke="${COL.ink}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`, 'in the air'],
   travel: () => [1.1, (x, y) => `<line x1="${f(x)}" y1="${f(y)}" x2="${f(x + 1.1)}" y2="${f(y)}" stroke="${COL.travel}" stroke-width="8" stroke-opacity="0.45"/>`, 'travel'],
   foot: (side) => [0.8, (x, y) => `<rect x="${f(x)}" y="${f(y - 0.15)}" width="${f(0.8)}" height="${f(0.3)}" rx="4" fill="${COL[side]}" stroke="${COL[side]}" stroke-width="2"/>`, side === 'L' ? 'left foot' : 'right foot'],

@@ -21,6 +21,13 @@
 // 0.40-0.50 ft, which is 6.5-7.5 CSS px there, too small to read. Every label size a
 // module asks for is now multiplied by TEXT_SCALE and floored at TEXT_MIN, which lands
 // all text at about 10-11.5 px on that phone. Modules keep their original relative sizes.
+//
+// FLOOR RAISED (1 Dec 2026). On a 320 px phone the text column is 291.2 px, so the 22 ft
+// (660 unit) canvas renders at a factor of 0.441 and the old 0.62 ft floor was 8.2 px; 762
+// of 1,064 text runs sat on it. 11 px there needs 11 / 0.441 / 30 = 0.83 ft; TEXT_MIN is
+// 0.84 ft (11.1 px at 320, about 13.7 px at 388). Almost every label now renders at the
+// floor, so the drills were re-laid-out around it, and the legend wraps to a second row
+// rather than running off the right edge.
 // Right-foot TEXT uses COL.Rtext, a darker orange that reaches 4.5:1 on the ice colour;
 // strokes, skates and tracks keep COL.R.
 //
@@ -41,7 +48,7 @@ export const COL = {
 };
 
 export const TEXT_SCALE = 1.4;
-export const TEXT_MIN = 0.62;
+export const TEXT_MIN = 0.84;
 /** Rendered font size in feet for a requested label size. */
 export const fs = (size) => Math.max(size * TEXT_SCALE, TEXT_MIN);
 /** Text colour for a stroke colour: the right-foot orange is darkened for contrast. */
@@ -49,6 +56,47 @@ const tc = (c) => (c === COL.R ? COL.Rtext : c);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const r = (n) => Math.round(n * PX * 10) / 10;
+
+/**
+ * Lay out legend keys ([glyphWidth, glyph(x, y), label], feet) left to right under a
+ * drawing w feet wide whose ice panel is h feet high, wrapping onto further rows when they
+ * do not fit one. Returns the legend group and the total canvas height in feet. Shared by
+ * the skate legend below and the replacement legends in figure.mjs and office_stick.mjs.
+ * Text width is estimated at 0.52 em a character, generous for system-ui lower case.
+ */
+export const LEGEND_ROW = 1.15;
+export function legend(keys, w, h) {
+  const size = fs(0.42), gap = 0.22, tw = (s) => s.length * size * 0.52, minBetween = 0.6, pad = 0.6;
+  const width = ([gw, , s]) => gw + gap + tw(s);
+  const rows = [[]];
+  let used = 0;
+  for (const k of keys) {
+    const need = width(k) + (rows.at(-1).length ? minBetween : 0);
+    if (rows.at(-1).length && used + need > w - 2 * pad) { rows.push([]); used = 0; }
+    used += width(k) + (rows.at(-1).length ? minBetween : 0);
+    rows.at(-1).push(k);
+  }
+  // Every row uses the first row's spacing, so the keys line up loosely in columns.
+  const tot0 = rows[0].reduce((a, k) => a + width(k), 0);
+  const between = rows[0].length > 1 ? Math.max(minBetween, (w - 2 * pad - tot0) / (rows[0].length - 1)) : 0;
+  let g = '';
+  rows.forEach((row, ri) => {
+    const y = h + 0.75 + ri * LEGEND_ROW;
+    let x = pad;
+    for (const [gw, glyph, s] of row) {
+      g += glyph(x, y) + `<text x="${r(x + gw + gap)}" y="${r(y + size * 0.34)}" font-size="${r(size)}" fill="${COL.muted}">${esc(s)}</text>`;
+      x += gw + gap + tw(s) + between;
+    }
+  });
+  return { g: `<g>${g}</g>`, H: h + 1.4 + (rows.length - 1) * LEGEND_ROW };
+}
+/** Replace a finished drawing's legend (its last <g>) with these keys, resizing the canvas. */
+export function relegend(svg, keys, w, h) {
+  const i = svg.lastIndexOf('<g>');
+  const { g, H } = legend(keys, w, h);
+  return (svg.slice(0, i) + g + '</svg>').replace(/viewBox="0 0 ([\d.]+) [\d.]+" width="([\d.]+)" height="[\d.]+"/,
+    `viewBox="0 0 $1 ${r(H)}" width="$2" height="${r(H)}"`);
+}
 
 /**
  * Hide every drawn <text> from assistive technology, leaving <title> and <desc> as the
@@ -70,6 +118,7 @@ export function hideLabels(svg) {
 }
 
 /** Start a diagram. Returns a builder; call .svg() at the end. */
+const legendFn = legend;
 export function diagram({ title, w = 22, h = 11, legend = true, desc = '' } = {}) {
   const parts = [];
   const legendH = legend ? 1.4 : 0;
@@ -153,33 +202,24 @@ export function diagram({ title, w = 22, h = 11, legend = true, desc = '' } = {}
         const c = k === 'travel' ? COL.travel : COL[k] || COL.ink;
         return `<marker id="ah-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="${k === 'travel' ? 3 : 5}" markerHeight="${k === 'travel' ? 3 : 5}" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${c}"/></marker>`;
       }).join('');
-      let leg = '';
+      let leg = '', Hc = H;
       if (legend) {
-        const y = h + 0.75;
-        const mini = (x, foot, lifted) => {
+        const mini = (x, y, foot, lifted) => {
           const c = COL[foot];
           return `<rect x="${r(x)}" y="${r(y - 0.14)}" width="${r(0.8)}" height="${r(0.28)}" rx="4" fill="${lifted ? 'none' : c}" stroke="${c}" stroke-width="2"${lifted ? ' stroke-dasharray="3 2"' : ''}/>`;
         };
-        const size = fs(0.42);
-        const t = (x, s) => `<text x="${r(x)}" y="${r(y + size * 0.34)}" font-size="${r(size)}" fill="${COL.muted}">${esc(s)}</text>`;
-        const line = (x, stroke) => `<line x1="${r(x)}" y1="${r(y)}" x2="${r(x + 1.1)}" y2="${r(y)}" ${stroke}/>`;
-        // Lay the five keys out left to right from estimated text widths, spreading the
-        // spare width evenly between them, so a larger type size cannot run off the edge.
+        const line = (x, y, stroke) => `<line x1="${r(x)}" y1="${r(y)}" x2="${r(x + 1.1)}" y2="${r(y)}" ${stroke}/>`;
         const keys = [
-          [0.8, (x) => mini(x, 'L'), 'left foot'],
-          [0.8, (x) => mini(x, 'R'), 'right foot'],
-          [0.8, (x) => mini(x, 'L', true), 'lifted'],
-          [1.1, (x) => line(x, `stroke="${COL.ink}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"`), 'in the air'],
-          [1.1, (x) => line(x, `stroke="${COL.travel}" stroke-width="8" stroke-opacity="0.45"`), 'travel'],
+          [0.8, (x, y) => mini(x, y, 'L'), 'left foot'],
+          [0.8, (x, y) => mini(x, y, 'R'), 'right foot'],
+          [0.8, (x, y) => mini(x, y, 'L', true), 'lifted'],
+          [1.1, (x, y) => line(x, y, `stroke="${COL.ink}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"`), 'in the air'],
+          [1.1, (x, y) => line(x, y, `stroke="${COL.travel}" stroke-width="8" stroke-opacity="0.45"`), 'travel'],
         ];
-        const gap = 0.22, tw = (s) => s.length * size * 0.5;
-        const used = keys.reduce((a, [gw, , s]) => a + gw + gap + tw(s), 0);
-        const pad = 0.6, between = Math.max(0.5, (w - 2 * pad - used) / (keys.length - 1));
-        let x = pad, g = '';
-        for (const [gw, glyph, s] of keys) { g += glyph(x) + t(x + gw + gap, s); x += gw + gap + tw(s) + between; }
-        leg = `<g>${g}</g>`;
+        const L = legendFn(keys, w, h);
+        leg = L.g; Hc = L.H;
       }
-      return hideLabels(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W * PX} ${H * PX}" width="${W * PX}" height="${H * PX}" role="img" aria-labelledby="t" aria-describedby="d" font-family="system-ui, -apple-system, Segoe UI, sans-serif">` +
+      return hideLabels(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W * PX} ${r(Hc)}" width="${W * PX}" height="${r(Hc)}" role="img" aria-labelledby="t" aria-describedby="d" font-family="system-ui, -apple-system, Segoe UI, sans-serif">` +
         `<title id="t">${esc(title || '')}</title><desc id="d">${esc(desc)}</desc>` +
         `<defs>${arrows}</defs>` +
         `<rect x="2" y="2" width="${w * PX - 4}" height="${h * PX - 4}" rx="18" fill="${COL.ice}" stroke="${COL.rim}" stroke-width="3"/>` +

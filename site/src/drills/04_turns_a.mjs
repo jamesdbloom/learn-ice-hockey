@@ -35,46 +35,47 @@ function spinIcon(d, x, y, cw, R = 0.55) {
 // 1. Turning stepping forwards to backwards, both directions.
 const stepFwdBack = (() => {
   const d = diagram({
-    w: 22, h: 12,
+    w: 22, h: 13,
     title: 'Turning stepping forwards to backwards, both directions',
     desc: 'Two lanes, both travelling right. Top lane turns to the right: weight on the left foot, the right foot turns out and steps down backwards, then the left follows. Bottom lane turns to the left: weight on the right foot, the left foot turns out and steps down backwards, then the right follows. Both lanes finish skating backwards with the feet having swapped sides.',
   });
-  // Lane A: turn to your right (clockwise). Lane centre y = 3.4.
+  // Lane A: turn to your right (clockwise). Lane centre y = 3.8. (1 Dec 2026: both lanes moved down and
+  // the canvas made 1 ft taller so the step badges clear the lane headings at the 0.84 ft text floor.)
   d.text(0.6, 1.1, 'Turn to your right', { anchor: 'start', color: COL.ink, weight: 600 });
-  d.skate(3, 2.8, 0, 'L').skate(3, 4.0, 0, 'R');
-  d.track('M 3.9 2.8 L 7.1 2.85', 'L', { arrow: false, width: 2 });
-  d.track('M 3.9 4.0 L 6.3 4.0', 'R', { arrow: false, width: 2 });
-  d.skate(8, 2.85, 0, 'L');
-  d.skate(7.7, 4.1, 115, 'R', { lifted: true });
-  spinIcon(d, 10.2, 3.4, true);
-  d.skate(12.4, 3.0, 180, 'R');
-  d.skate(12.9, 4.15, 150, 'L', { lifted: true });
-  d.track('M 13.3 3.0 L 16.2 2.85', 'R', { arrow: false, width: 2 });
-  d.skate(17.2, 2.8, 180, 'R').skate(17.2, 4.0, 180, 'L');
-  d.track('M 18.1 2.8 L 21 2.8', 'R', { width: 2 });
-  d.track('M 18.1 4.0 L 21 4.0', 'L', { width: 2 });
-  d.step(3, 1.9, 1).step(8, 1.9, 2).step(12.4, 1.9, 3).step(17.2, 1.9, 4);
-  d.text(3, 5.0, 'forwards').text(17.2, 5.0, 'backwards');
+  d.skate(3, 3.2, 0, 'L').skate(3, 4.4, 0, 'R');
+  d.track('M 3.9 3.2 L 7.1 3.25', 'L', { arrow: false, width: 2 });
+  d.track('M 3.9 4.4 L 6.3 4.4', 'R', { arrow: false, width: 2 });
+  d.skate(8, 3.25, 0, 'L');
+  d.skate(7.7, 4.5, 115, 'R', { lifted: true });
+  spinIcon(d, 10.2, 3.8, true);
+  d.skate(12.4, 3.4, 180, 'R');
+  d.skate(12.9, 4.55, 150, 'L', { lifted: true });
+  d.track('M 13.3 3.4 L 16.2 3.25', 'R', { arrow: false, width: 2 });
+  d.skate(17.2, 3.2, 180, 'R').skate(17.2, 4.4, 180, 'L');
+  d.track('M 18.1 3.2 L 21 3.2', 'R', { width: 2 });
+  d.track('M 18.1 4.4 L 21 4.4', 'L', { width: 2 });
+  d.step(3, 2.1, 1).step(8, 2.1, 2).step(12.4, 2.1, 3).step(17.2, 2.1, 4);
+  d.text(3, 5.4, 'forwards').text(17.2, 5.4, 'backwards');
 
-  // Lane B: turn to your left (anticlockwise). Lane centre y = 8.6.
-  d.iceLine(0.4, 5.95, 21.6, 5.95, COL.rim);
-  d.text(0.6, 6.62, 'Turn to your left', { anchor: 'start', color: COL.ink, weight: 600 });
-  d.skate(3, 8.0, 0, 'L').skate(3, 9.2, 0, 'R');
-  d.track('M 3.9 8.0 L 6.3 8.0', 'L', { arrow: false, width: 2 });
-  d.track('M 3.9 9.2 L 7.1 9.15', 'R', { arrow: false, width: 2 });
-  d.skate(8, 9.15, 0, 'R');
-  d.skate(7.7, 7.9, -115, 'L', { lifted: true });
-  spinIcon(d, 10.2, 8.6, false);
-  d.skate(12.4, 9.0, 180, 'L');
-  d.skate(12.9, 7.85, -150, 'R', { lifted: true });
-  d.track('M 13.3 9.0 L 16.2 9.15', 'L', { arrow: false, width: 2 });
-  d.skate(17.2, 8.0, 180, 'R').skate(17.2, 9.2, 180, 'L');
-  d.track('M 18.1 8.0 L 21 8.0', 'R', { width: 2 });
-  d.track('M 18.1 9.2 L 21 9.2', 'L', { width: 2 });
-  d.step(3, 7.3, 1).step(8.6, 7.3, 2).step(13.4, 7.3, 3).step(17.2, 7.3, 4);
-  d.text(3, 10.2, 'forwards').text(17.2, 10.2, 'backwards');
+  // Lane B: turn to your left (anticlockwise). Lane centre y = 9.5.
+  d.iceLine(0.4, 6.15, 21.6, 6.15, COL.rim);
+  d.text(0.6, 7.0, 'Turn to your left', { anchor: 'start', color: COL.ink, weight: 600 });
+  d.skate(3, 8.9, 0, 'L').skate(3, 10.1, 0, 'R');
+  d.track('M 3.9 8.9 L 6.3 8.9', 'L', { arrow: false, width: 2 });
+  d.track('M 3.9 10.1 L 7.1 10.05', 'R', { arrow: false, width: 2 });
+  d.skate(8, 10.05, 0, 'R');
+  d.skate(7.7, 8.8, -115, 'L', { lifted: true });
+  spinIcon(d, 10.2, 9.5, false);
+  d.skate(12.4, 9.9, 180, 'L');
+  d.skate(12.9, 8.75, -150, 'R', { lifted: true });
+  d.track('M 13.3 9.9 L 16.2 10.05', 'L', { arrow: false, width: 2 });
+  d.skate(17.2, 8.9, 180, 'R').skate(17.2, 10.1, 180, 'L');
+  d.track('M 18.1 8.9 L 21 8.9', 'R', { width: 2 });
+  d.track('M 18.1 10.1 L 21 10.1', 'L', { width: 2 });
+  d.step(3, 8.0, 1).step(8.6, 8.0, 2).step(13.4, 7.8, 3).step(17.2, 8.0, 4);
+  d.text(3, 11.1, 'forwards').text(17.2, 11.1, 'backwards');
 
-  d.travel(5, 11.2, 15, 11.2);
+  d.travel(5, 12.1, 15, 12.1);
   return d.svg();
 })();
 
@@ -88,11 +89,12 @@ const stepFwdBack = (() => {
 // Facing +x the skater's left is up the page; facing -x (backwards) their left is down.
 const step360 = (() => {
   const d = diagram({
-    w: 22, h: 12.6,
+    w: 22, h: 15.0,
     title: 'Turning stepping 360, alternate directions',
     desc: 'Two lanes, both travelling right. Top lane, a full circle turning right: from forwards, the right foot steps out sideways on its own; the left foot goes down on its own pointing backwards; then the right comes down beside it, backwards. Then the same again to come forwards: right foot sideways, left foot down on its own pointing forwards, right foot beside it. Bottom lane, the next circle turning left, leading with the left foot.',
   });
-  const xs = [1.8, 4.9, 8.0, 11.1, 14.2, 17.3, 20.3];
+  // 1 Dec 2026: pulled in from the rim so the end labels fit at the 0.84 ft text floor.
+  const xs = [2.2, 5.15, 8.1, 11.05, 14.0, 16.95, 19.9];
   // Placements for the right turn, relative to the lane centre: [foot, dx, dy, angle, lifted]
   const seq = [
     [['L', 0, -0.6, 0], ['R', 0, 0.6, 0]],                          // 1 forwards, both feet
@@ -110,20 +112,26 @@ const step360 = (() => {
       group.forEach(([foot, dx, dy, ang, lifted]) => {
         d.skate(xs[i] + dx, yc + (right ? dy : -dy), right ? ang : -ang, sw(foot), { lifted: !!lifted, len: 1.2 });
       });
-      // A sideways skate pointing up the page needs the step number higher to clear it.
+      // A sideways skate pointing up the page: the step number goes BESIDE it, not above it, so it does
+      // not cover the toe arrowhead (the toe direction is what the step teaches).
       const upSkate = group.some(([, , dy, ang]) => Math.abs(ang) === 90 && (right ? dy : -dy) < 0);
-      d.step(xs[i], yc - (upSkate ? 1.85 : 1.55), i + 1);
-      d.text(xs[i], yc + 1.85, labels[i], { size: 0.42 });
+      // Step 3 turning right shifts left off the heel of the lifted right skate.
+      if (upSkate) d.step(xs[i] - 1.1, yc - 1.2, i + 1);
+      // Step 6 turning left rises off the heel of the lifted skate below it.
+      else d.step(xs[i] - (right && i === 2 ? 0.35 : 0), yc - (!right && i === 5 ? 1.9 : 1.55), i + 1);
+      // Seven labels do not fit side by side at the text floor, so alternate ones drop a row. The upper
+      // row sits low enough to clear the toe of a sideways skate pointing down the page.
+      d.text(xs[i], yc + (i % 2 ? 3.0 : 1.95), labels[i], { size: 0.42 });
     });
   };
-  d.text(0.6, 0.9, 'Full circle turning right', { anchor: 'start', color: COL.ink, weight: 600 });
-  spinIcon(d, 8.6, 0.85, true, 0.4);
-  lane(3.5, true);
-  d.iceLine(0.4, 5.95, 21.6, 5.95, COL.rim);
-  d.text(0.6, 6.62, 'Full circle turning left', { anchor: 'start', color: COL.ink, weight: 600 });
-  spinIcon(d, 8.5, 6.7, false, 0.4);
-  lane(9.3, false);
-  d.travel(4, 12.0, 14, 12.0); // below the bottom-row labels, ending before them and inside the rim
+  d.text(0.6, 0.85, 'Full circle turning right', { anchor: 'start', color: COL.ink, weight: 600 });
+  spinIcon(d, 10.0, 0.75, true, 0.4);
+  lane(3.4, true);
+  d.iceLine(0.4, 6.85, 21.6, 6.85, COL.rim);
+  d.text(0.6, 7.75, 'Full circle turning left', { anchor: 'start', color: COL.ink, weight: 600 });
+  spinIcon(d, 9.8, 7.65, false, 0.4);
+  lane(10.6, false);
+  d.travel(4, 14.45, 14, 14.45); // below the bottom-row labels and inside the rim
   return d.svg();
 })();
 
@@ -138,7 +146,7 @@ const threeTurn = (() => {
   // Forward outside edge: clockwise from 195 to 262 degrees.
   const [ax, ay] = pt(cx, cy, R, 262);
   const [bx, by] = pt(cx, cy, R, 278);
-  d.track(arc(cx, cy, R, 195, 262) + ` Q ${f2(cx - 0.25)} ${f2(cy - R + 0.2)} ${f2(cx)} ${f2(cy - R + 0.75)}`, 'R', { arrow: false, edge: 'OUT', edgeAt: [6.1, 4.9] });
+  d.track(arc(cx, cy, R, 195, 262) + ` Q ${f2(cx - 0.25)} ${f2(cy - R + 0.2)} ${f2(cx)} ${f2(cy - R + 0.75)}`, 'R', { arrow: false, edge: 'OUT', edgeAt: [5.6, 4.6] });
   d.track(`M ${f2(cx)} ${f2(cy - R + 0.75)} Q ${f2(cx + 0.25)} ${f2(cy - R + 0.2)} ${f2(bx)} ${f2(by)}` + arc(cx, cy, R, 278, 345, false), 'R', { edge: 'IN', edgeAt: [16.0, 4.9] });
   void ax; void ay;
   // Key moments.
@@ -148,14 +156,14 @@ const threeTurn = (() => {
   d.step(s1x - 1.9, s1y + 0.6, 1);
   d.skate(cx, cy - R + 1.35, 90, 'R');
   d.step(cx, cy - R - 0.95, 2);
-  d.text(cx, cy - R + 3.1, 'spin on the', { size: 0.42 });
-  d.text(cx, cy - R + 3.8, 'front of the blade', { size: 0.42 });
+  d.text(cx, cy - R + 3.0, 'spin on the', { size: 0.42 });
+  d.text(cx, cy - R + 3.95, 'front of the blade', { size: 0.42 });
   const [s3x, s3y] = pt(cx, cy, R, 318);
   d.skate(s3x, s3y, 318 + 90 + 180, 'R');
   d.skate(s3x - 0.65, s3y + 0.65, 318 + 90 + 180, 'L', { lifted: true });
   d.step(s3x + 1.9, s3y + 0.6, 3);
-  d.text(5.9, 9.6, 'forwards').text(17.0, 9.6, 'backwards');
-  d.travel(3.2, 10.3, 5.2, 7.9);
+  d.text(5.9, 9.7, 'forwards').text(17.0, 9.6, 'backwards');
+  d.travel(1.6, 10.6, 3.4, 8.44); // same direction, shortened and moved left (1 Dec 2026) to clear step 1 and "forwards"
   return d.svg();
 })();
 
@@ -182,7 +190,7 @@ function dragTurn({ title, desc, contact, backward = false }) {
   const scrape = (`M ${ux - 1.4} ${CY + rr} L ${ux} ${CY + rr}` + arc(ux, CY, rr, 90, -90, false) + ` L ${ux - 1.4} ${CY - rr}`)
     .replace(/-?\d*\.?\d+/g, (n) => String(Math.round(Number(n) * PX * 10) / 10));
   d.raw(`<path d="${scrape}" fill="none" stroke="${COL.spray}" stroke-width="11" stroke-opacity="0.45" stroke-linecap="round"/>`);
-  d.track(`M 2 ${CY + Ro} L ${CX} ${CY + Ro}` + arc(CX, CY, Ro, 90, -90, false) + ` L 6.5 ${CY - Ro}`, outside, { edge: 'IN', edgeAt: [CX + Ro + 0.8, CY + 1.4] });
+  d.track(`M 2 ${CY + Ro} L ${CX} ${CY + Ro}` + arc(CX, CY, Ro, 90, -90, false) + ` L 6.5 ${CY - Ro}`, outside, { edge: 'IN', edgeAt: [CX + Ro + 1.1, CY + 1.4] });
   // The inside skate mid-turn (travelling up the page), its dragging end on the tip of the U.
   const tip = [ux + rr, CY];
   const toeAng = -90 + flip, toeDy = Math.sin(rad(toeAng)); // -1 forwards (toe up the page), +1 backwards
@@ -191,15 +199,22 @@ function dragTurn({ title, desc, contact, backward = false }) {
   d.skate(tip[0], cyS, toeAng, inside, { len });
   const lines = heel ? ['heel drags, toe up,', 'ankle rolled in'] : ['toe drags,', 'heel up'];
   const above = cyS > CY; // put the label on the side away from the skate
-  const ly = above ? CY - 1.6 : CY + 1.3;
-  d.text(ux, ly, lines[0], { size: 0.46, color: COL.ink, weight: 700 });
-  d.text(ux, ly + 0.7, lines[1], { size: 0.46, color: COL.ink, weight: 700 });
-  if (heel) d.step(ux - 3.9, CY + 1.4, 2); else d.step(tip[0] + 0.95, CY + (above ? 0.3 : -0.3), 2);
+  // 1 Dec 2026, at the 0.84 ft text floor: the label sits in the gap between the inside U and the
+  // outside foot's track. Backwards that gap is too narrow for two lines, so it is one line there;
+  // the anchor's longer lines are centred left of the U so they clear the outside arc.
+  const T = { size: 0.46, color: COL.ink, weight: 700 };
+  if (backward) d.text(9.3, CY + 1.85, lines.join(' '), T);
+  else {
+    const lx = heel ? 10.15 : ux, ly = above ? CY - 2.0 : CY + 1.3;
+    d.text(lx, ly, lines[0], T);
+    d.text(lx, ly + 0.95, lines[1], T);
+  }
+  d.step(tip[0] + (heel ? 1.1 : 0.95), heel ? CY - 0.75 : CY + (above ? 0.3 : -0.3), 2);
   d.skate(5.5, CY + rr, flip, inside).skate(5.5, CY + Ro, flip, outside);
   d.step(4, CY + (backward ? 1.4 : 1.9), 1);
   const [rx, ry] = pt(CX, CY, Ro, 22);
   d.skate(rx, ry, -68 + flip, outside);
-  d.step(CX + Ro + 1.3, CY + 2.6, 3);
+  d.step(CX + Ro + 1.3, CY + 2.75, 3);
   d.skate(8.5, CY - Ro, 180 + flip, outside);
   d.step(8.5, CY - (backward ? 1.2 : 1.4), 4);
   if (backward) d.text(21.3, 10.0, 'skating backwards', { size: 0.44, anchor: 'end' });
@@ -262,14 +277,16 @@ function contX(backward) {
   const y4 = yAt(4), y10 = yAt(10), y7 = yAt(7);
   // Step numbers carry their words just to their right, baseline on the circle's centre line.
   const stepText = (x, y, n, s) => { d.step(x, y, n); d.text(x + 0.75, y + 0.22, s, { size: 0.4, anchor: 'start' }); };
-  const s1 = [4 + fwd * 1.5 - 1.9, y4 - 2.1];
-  if (backward) stepText(s1[0], s1[1], 1, 'cross over');
+  // 1 Dec 2026, re-placed for the 0.84 ft text floor: step 3 drops below the IN tag it shared a
+  // line with, and backwards the facing/travelling note moves to the clear top right, with the
+  // travel arrow moved right so step 2 does not sit on it.
+  if (backward) stepText(1.2, 4.6, 1, 'cross over');
   else stepText(2.6, 4.5, 1, 'cross over');
-  stepText(4 - fwd * 2.0, y4 + 2.15, 2, 'push under');
-  stepText(7 + 1.2 - 1.9, y7 + 1.45, 3, 'inside edge');
-  if (backward) stepText(5.3, y10 - 1.15, 4, 'cross over back'); else stepText(10.6, y10 - 1.1, 4, 'cross over back');
-  if (backward) d.text(21.3, 10.0, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
-  d.travel(4, 10.2, 11, 10.2);
+  stepText(4 - fwd * 2.0, y4 + 2.3, 2, 'push under');
+  stepText(8.4, y7 + 1.9, 3, 'inside edge');
+  if (backward) stepText(4.6, y10 - 1.15, 4, 'cross over back'); else stepText(10.6, y10 - 1.1, 4, 'cross over back');
+  if (backward) d.text(21.3, 1.3, 'facing this way ←  travelling →', { size: 0.42, anchor: 'end' });
+  if (backward) d.travel(12, 10.2, 19, 10.2); else d.travel(4, 10.2, 11, 10.2);
   return d.svg();
 }
 

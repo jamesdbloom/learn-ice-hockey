@@ -58,10 +58,10 @@ const jumpToOther = (() => {
   d.skate(5.6, yR, 0, 'R');
   hand(d, 5.6, yR - 0.45);
   d.text(5.6, yR + 1.4, 'touch the skate, head up', { size: 0.42 });
-  d.step(5.6, yR + 2.3, 2);
+  d.step(5.6, yR + 2.5, 2);
   d.track(`M 7.0 ${yR - 0.2} Q 8.6 ${yR - 2.4} 9.8 ${yL + 0.05}`, 'ink', { air: true });
-  d.text(8.2, 2.9, 'stand up and jump', { size: 0.42 });
-  d.step(8.3, 1.9, 3);
+  d.text(7.6, 3.0, 'stand up and jump', { size: 0.42 });
+  d.step(7.8, 1.6, 3);
   // Left foot landing, glide, touch, take-off.
   d.skate(10.8, yL, 0, 'L');
   d.skate(10.8, yR - 0.6, 0, 'R', { lifted: true });
@@ -75,7 +75,7 @@ const jumpToOther = (() => {
   d.skate(19.3, yR, 0, 'R');
   d.track(`M 20.2 ${yR} L 21.3 ${yR}`, 'R');
   d.text(19.3, yR + 1.2, 'and again', { size: 0.42 });
-  d.travel(4, 9.9, 11, 9.9);
+  d.travel(11.5, 9.9, 18.5, 9.9);
   return d.svg();
 })();
 
@@ -98,7 +98,7 @@ const jumpToSame = (() => {
   d.step(14.2, 3.6, 3);
   d.track('M 15.1 6.2 L 20.5 6.2', 'R');
   d.text(17.8, 7.4, 'knee bent', { size: 0.44 });
-  d.text(11.3, 4.3, 'left foot stays up', { size: 0.44, color: COL.L });
+  d.text(9.6, 4.3, 'left foot stays up', { size: 0.44, color: COL.L });
   d.travel(4, 9.8, 12, 9.8);
   d.text(21.3, 0.95, 'repeat on the other foot', { size: 0.44, anchor: 'end', weight: 600, color: COL.ink });
   return d.svg();
@@ -134,7 +134,8 @@ const crossOverJump = (() => {
   // Back the other way: left foot jumps over the right.
   d.raw(`<line x1="${14.6 * PX}" y1="${yB * PX}" x2="${19.4 * PX}" y2="${yB * PX}" stroke="${COL.R}" stroke-width="1.5" stroke-dasharray="6 6" stroke-opacity="0.55"/>`);
   d.track(`M 14.2 ${yB - 0.9} Q 16.2 ${yB - 0.4} 17.4 ${yC - 0.1}`, 'ink', { air: true });
-  d.text(14.3, yB - 1.35, 'left back over the right', { size: 0.42, color: COL.L, anchor: 'start' });
+  d.text(14.3, yB - 2.55, 'left back', { size: 0.42, color: COL.L, anchor: 'start' });
+  d.text(14.3, yB - 1.6, 'over the right', { size: 0.42, color: COL.L, anchor: 'start' });
   d.step(13.1, yB - 2.15, 4);
   d.skate(18.4, yC, 0, 'L');
   d.track(`M 19.3 ${yC} L 21.2 ${yC}`, 'L');
@@ -187,7 +188,7 @@ const twoFoot180 = (() => {
   d.step(7.8, 3.6, 2);
   d.track('M 9.0 5.7 L 13.6 5.7', 'ink', { air: true });
   spinArrow(d, 11.3, 4.1, 0.75);
-  d.text(11.3, 2.8, 'turn 180° in the air', { size: 0.44 });
+  d.text(11.3, 2.3, 'turn 180° in the air', { size: 0.44 });
   // Backward landing: toes point -x (180°). Left foot now on the lower side.
   d.skate(15.0, 5.0, 180, 'R');
   d.skate(15.0, 6.4, 180, 'L');
@@ -226,8 +227,8 @@ const fig8Inside = (() => {
   d.step(9.7, 9.7, 3);
   d.step(1.8, 5.5, 4);
   d.text(11, 0.9, 'change feet in the middle', { size: 0.44 });
-  d.text(CR[0], CR[1] + 1.15, 'right foot', { size: 0.4, color: COL.R });
-  d.text(CL[0], CL[1] + 1.15, 'left foot', { size: 0.4, color: COL.L });
+  d.text(CR[0], CR[1] + 1.5, 'right foot', { size: 0.4, color: COL.R });
+  d.text(CL[0], CL[1] + 1.5, 'left foot', { size: 0.4, color: COL.L });
   return d.svg();
 })();
 
@@ -250,8 +251,8 @@ const fig8Outside = (() => {
   d.step(9.7, 1.3, 3);
   d.step(1.8, 5.5, 4);
   d.text(11, 10.5, 'change feet in the middle', { size: 0.44 });
-  d.text(CR[0], CR[1] + 1.15, 'right foot', { size: 0.4, color: COL.R });
-  d.text(CL[0], CL[1] + 1.15, 'left foot', { size: 0.4, color: COL.L });
+  d.text(CR[0], CR[1] + 1.5, 'right foot', { size: 0.4, color: COL.R });
+  d.text(CL[0], CL[1] + 1.5, 'left foot', { size: 0.4, color: COL.L });
   return d.svg();
 })();
 

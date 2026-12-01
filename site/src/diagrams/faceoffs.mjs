@@ -242,7 +242,11 @@ const dzoneAlignmentOtherCircle = {
     // laid the words along the bottom arc of the faceoff circle.
     { id: 'W', pos: 'F', at: { at: LDOT, dx: GATE, dy: -HASH }, label: 'boards-side winger', labelHint: [-20, -0.28] },
     { id: 'W', pos: 'F', at: { at: LDOT, dx: GATE, dy: HASH },  label: 'inside winger' },
-    { id: 'D', pos: 'D', at: { at: LDOT, dx: 11, dy: -15 },     label: 'boards-side D' },
+    // labelHint (W638, 1 Dec 2026): just above the D, ending over his triangle. The placer's
+    // slot (78.19, -29.25) sat 5.23 ft from the C's anchor and 7.16 from the D's, measured to
+    // the words' box, so it read as the centre's. Here it is 5.16 from the D, 7.13 from the
+    // boards-side winger and 7.23 from the C. Still on the circle line, as before.
+    { id: 'D', pos: 'D', at: { at: LDOT, dx: 11, dy: -15 },     label: 'boards-side D', labelHint: [-4.5, 5.75] },
     // Unmirrored on purpose — the slot and the crease are on the centre line, so these
     // two stand in the same place whichever circle the draw is at. That is the point.
     { id: 'D', pos: 'D', at: D_SLOT_D, label: 'slot D' },
@@ -398,8 +402,14 @@ const dzoneAlignment = {
     { id: 'C', pos: 'F', at: D_CENTRE },
     // labelHint: a slot whose leader neither runs along a painted line or circle nor passes near a dot or the puck (crossing a line is allowed); without it the leader-hazard rule was relaxed for this label (build warning, 27 Oct 2026).
     { id: 'W', pos: 'F', at: D_BOARDS_W, label: 'boards-side winger', labelHint: [-18, 0] },
-    { id: 'W', pos: 'F', at: D_INSIDE_W, label: 'inside winger' },
-    { id: 'D', pos: 'D', at: D_WALL_D,   label: 'boards-side D' },
+    // labelHints (W638 follow-up, 1 Dec 2026): the placer's slots read as the C's. Measured to the
+    // words' box, "inside winger" at (74.69, 13.03) was 6.95 ft from the C and 7.41 from its W, and
+    // "boards-side D" at (80.19, 28.75) was 6.16 from the C and 6.23 from its D. Now 5.41 (W) against
+    // 8.95 (C), and 5.48 (D) against 6.91 (C). The exact mirror of the other circle's D hint,
+    // [-4.5, -5.75], is refused by the placer here and falls back to the old slot, so this is the
+    // nearest accepted slot to it. Both labels still cross the circle line, as they did before.
+    { id: 'W', pos: 'F', at: D_INSIDE_W, label: 'inside winger', labelHint: [0, 6] },
+    { id: 'D', pos: 'D', at: D_WALL_D,   label: 'boards-side D', labelHint: [-5.25, -7.5] },
     { id: 'D', pos: 'D', at: D_SLOT_D,   label: 'slot D' },
     { id: 'G', pos: 'G', at: D_GOALIE },
     // The opposing centre, because a faceoff needs two takers and the section
@@ -559,10 +569,15 @@ const dzoneTieUp = {
   players: [
     { id: 'C', pos: 'F', at: D_CENTRE },
     { id: 'W', pos: 'F', at: D_BOARDS_W },
-    // labelHint (W403): to his left, between him and the circle's arc. The placer's slot
-    // out right laid the words along that arc and across the goal line.
-    { id: 'W', pos: 'F', at: D_INSIDE_W, label: 'nearest body', labelHint: [-13, -2] },
-    { id: 'D', pos: 'D', at: D_WALL_D,   label: 'nearest body' },
+    // NO LABELS ON THE TWO NEAREST BODIES (W638, 1 Dec 2026). The D's "nearest body" was drawn
+    // at (87.41, 20.75), 16 ft from the D at (80, 37) and nearer the C than the D, so it read as
+    // the centre's. A 1 ft hint grid (W404), a route-owner skip (W405, rejected) and a shortened
+    // "nearest" all failed: the only slot that reads as the D's crosses the goal line and the
+    // circle. The W's label alone would say only the winger jumps, so both go. The caption
+    // names both arrows ("the inside winger and the boards-side defenceman, usually the two
+    // closest bodies"), and the describe does too.
+    { id: 'W', pos: 'F', at: D_INSIDE_W },
+    { id: 'D', pos: 'D', at: D_WALL_D },
     { id: 'D', pos: 'D', at: D_SLOT_D },
     { id: 'G', pos: 'G', at: D_GOALIE },
     { id: 'C', pos: 'F', team: 'opp', at: A_CENTRE },

@@ -26,7 +26,8 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## In flight
 
-- None. W637 shipped with record `w637_diagram_focus_crisis_guard_2026-11-23.md`.
+- None. W638 shipped with record `w638_owner_rulings_drill_floor_faceoff_labels_2026-12-01.md`.
+- W637 shipped with record `w637_diagram_focus_crisis_guard_2026-11-23.md`.
 - W636 B shipped as b49e766b, with record `w636b_renderer_rule_numbers_2026-11-23.md`. W636 A shipped as ed2991c8, with record `w636_shared_facts_lines_2026-11-23.md`.
 - W635 shipped as fe7dc96a, with record `w635_crisis_numbers_label_facts_lines_2026-11-23.md`. W633–W634 shipped as 3fe0d04d, with record `w634_one_warning_per_unit_2026-11-23.md`. W632 shipped as abdc0da8, with record `w632_pwhl_2026_27_propagation_2026-11-23.md`. W630–W631 shipped as 144a5487, with record `w631_pwhl_helmet_youth_lines_renderer_2026-11-23.md`. W629 shipped as 660e06ba, with record `w629_readability_restatement_diagrams_2026-11-23.md`. W628 shipped as de67466f, with record `w628_plan_groups_1_3_2026-11-23.md`. The plan triage shipped as 15b6d0cc. W626–W627 shipped as 25cf51b3, with record `w627_usah_match_reword_batch3_2026-11-23.md`. The owner's W521(2) USA Hockey match reword is complete (7df277f1, 161ba351, 25cf51b3).
 
@@ -49,34 +50,20 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## 5. Diagrams
 
-- **Practising on Your Own drill labels.** About 8 px at a 320 px phone width: 762 of 1,064 text runs sit on `TEXT_MIN` (0.62 ft) in `site/src/drills/lib/draw.mjs`. Raising it to about 0.84 ft gives about 11 px, but all 72 hand-placed drills would then need re-rendering and a collision review. Format call; see Owner decisions.
+- **Rink diagram labels on a phone (W638 site review, 1 Dec).** At 320 px the role labels on half-rink diagrams ("slot D", "inside winger", "you, receiving") measure about 7.8 px, and the player tokens 7–8 px. The drills now have an 11 px floor, so these are the corpus's smallest text. This is the same problem the drill wave fixed, in `rink.mjs` / `build-diagrams.mjs` (204 diagrams). Measure first, then propose a floor and the collision-review cost.
+- **Drill near-touches left after W638 (minor).** At 320 px: `turns-circle-pivots`' "always facing this way ↑" sits on the left circle's arc; `lemons-forwards`/`-backwards` "touch" grazes the orange arc (as at HEAD); `explosive-v-start` badge 1 covers the V's apex. Several fixes leave 3–5 CSS px margins judged on macOS system-ui, and Android Roboto is untested.
 - **Cosmetic, carry only if a module is edited anyway:** in `cross-ice-in-your-own-end`, F3's curve hugs the circle line. (W623)
 
 ## 6. Sources and tooling
 
+- **IIHF URLs: the whole host is gone (owner said re-point, else archive, 1 Dec; W431 (1), W638).** Measured 1 Dec: `blob.iihf.com` is NXDOMAIN at the authoritative Cloudflare zone. www.iihf.com is a "We're building a new website" holding page that links no rulebooks, and statichub/4719 redirects 302 to the home page. No live IIHF URL exists for any edition, so re-pointing is not possible today. **123 blob.iihf.com occurrences in content/ are dead, not 49:** the 2025/26 rulebook 49 (35 files, all in Sources trailers, none voiced), 2026/27 rule book 31, 2025/26 Situation Handbook v1.1 24, 2026/27 Situation Handbook 18, 2026 Disciplinary Regulations 1. The 2025/26 rulebook's Wayback capture `20261116100957` is byte-identical to the 28 Aug fetch (MD5 ca5e829a…, 228 pp). **Next:** for each of the five documents, find a Wayback capture and hash it against what is on disk. Then keep each link and its text, and append ` ([archived copy](https://web.archive.org/web/<ts>/<url>))`. Do not mention "copy on disk" in content/. Also update `scripts/fetch_sources.sh:36`, `sources/README.md:72` (404 → NXDOMAIN, plus the Wayback MD5 match) and `project/verification/link_baseline.tsv:35`. Probe the ~23 www.iihf.com/en/... links (news, statichub, coaching, associations). Re-test once the new IIHF site launches, because the documents may come back at new paths.
 - **PWHL 2026-27, remainder.** The Sources trailers that cite the 2025-26 PDF record what was read and when, so they are accurate provenance and stay as they are. Re-point a trailer only when its rule is re-read in the new book. [The "summary layers built on the old rule" sweep is dropped under the 23 Nov bar: it is a speculative sweep with no named defect.]
 - **Hockey Canada PDF.** The PDF itself is still not in sources/; only its two extractions are. The Appendix D scramble note was added to sources/README.md on 23 Nov. Fetch the PDF only if a page needs it. (W385 (8))
 - **The IHUK-distributed compressed IIHF PDF.** It bears on the In-House edition contradiction. It needs an unfiltered network, so the owner must fetch it.
 
-## Owner decisions needed
+## Owner-only actions
 
-**Worth answering:**
-- **W405 (1).** Three diagram labels are drawn near the wrong player ("boards-side D", "nearest body", "retrieving"), at faceoffs.mjs ~:245, ~:402 and ~:564. A label naming the wrong player teaches the wrong role.
-- **Decision F's reach.** Should the per-book price lists also come out of the Overviews of rules_primer, bcb, uk_rules and special_teams? Price lists in an Overview work against tactics-first.
-- **bcb Key focus.** Should it gain "never contact the head"? That is a safety point, and it is something a player does.
-- **Decision D.** Accept the multi-sentence per-book passage as shipped ("Keep your skates off a player who is down…"): yes or no.
-- **Phone legibility of diagram and drill labels.** Full-rink diagram labels are 7–10 px at 400 px, and drill labels about 8 px at 320 px. Raising the drill floor means a 72-drill re-render and review. This is a format call.
-- **IIHF 2025/26 URL.** A dead link is cited 49 times. Choose one: keep and label it, re-point it, or rely on the copy on disk. Never delete it. (W431 (1))
-
-**Likely to drop. Say so and they go:**
-- **W398 (3).** The C-as-carrier exception to the label convention. This is notation bookkeeping.
-- **W391 (3).** USA Hockey's "must" tier in Key focus. It would add rules to Key focus.
-- **W396 (1).** Where the DOPS facts lines live. This is structural.
-- **Decision B.** "Head or neck" against "head, face or neck". W442 already shipped the wider form.
-- **W377 (6).** A lower amber and length ceiling for the getting_started concussion Key Takeaways.
-- **SG181.** The faceoffs awareness split, which was previously reverted, and stating USA Hockey 615(a).
-- **SG165.** Relaxing a leader that runs over paint.
-
-**Owner-only actions:**
 - **Podcasts.** An ear test of a sample of the two-voice episodes.
 - **Screen reader.** A real screen-reader pass of the site. (W472 (2))
+
+[Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]

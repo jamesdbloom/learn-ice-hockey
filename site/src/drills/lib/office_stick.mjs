@@ -9,7 +9,7 @@
 // Every drawing is seen from ABOVE with the player at the bottom facing up the page, so the
 // player's left is the reader's left, and clockwise is clockwise as the reader sees it.
 // Units are feet in the kit's sense (PX per unit); a drawing unit is not a real foot here.
-import { diagram, COL, PX, fs } from './draw.mjs';
+import { diagram, COL, PX, fs, relegend } from './draw.mjs';
 
 export { diagram, COL, PX, fs };
 
@@ -128,33 +128,5 @@ export const key = {
  * wrapping onto a second row (and growing the canvas) when they do not fit one.
  */
 export function finish(d, keys) {
-  let svg = d.svg();
-  const i = svg.lastIndexOf('<g>');
-  const size = fs(0.42), gap = 0.22, tw = (s) => s.length * size * 0.46, minBetween = 0.7, pad = 0.6;
-  const width = ([gw, , s]) => gw + gap + tw(s);
-  const rows = [[]];
-  let used = 0;
-  for (const k of keys) {
-    const need = width(k) + (rows.at(-1).length ? minBetween : 0);
-    if (rows.at(-1).length && used + need > d.w - 2 * pad) { rows.push([]); used = 0; }
-    used += width(k) + (rows.at(-1).length ? minBetween : 0);
-    rows.at(-1).push(k);
-  }
-  const rowH = 0.95;
-  let g = '';
-  rows.forEach((row, ri) => {
-    const y = d.h + 0.75 + ri * rowH;
-    const tot = row.reduce((a, k) => a + width(k), 0);
-    const between = rows.length === 1 && row.length > 1
-      ? Math.max(minBetween, (d.w - 2 * pad - tot) / (row.length - 1)) : minBetween;
-    let x = pad;
-    for (const [gw, glyph, s] of row) {
-      g += glyph(x, y) + `<text x="${f(x + gw + gap)}" y="${f(y + size * 0.34)}" font-size="${f(size)}" fill="${COL.muted}">${esc(s)}</text>`;
-      x += gw + gap + tw(s) + between;
-    }
-  });
-  svg = svg.slice(0, i) + `<g>${g}</g></svg>`;
-  const H = (d.h + 1.4 + (rows.length - 1) * rowH) * PX;
-  svg = svg.replace(/viewBox="0 0 ([\d.]+) [\d.]+" width="([\d.]+)" height="[\d.]+"/, `viewBox="0 0 $1 ${H}" width="$2" height="${H}"`);
-  return svg;
+  return relegend(d.svg(), keys, d.w, d.h);
 }

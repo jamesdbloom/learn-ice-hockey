@@ -44,7 +44,7 @@
 
 **The shapes are coaching choices, not rules.** The five power plays below — 1-3-1, umbrella, overload, spread/box and 2-3 — and the three kills — box, diamond and wedge+1 — are systems a coach picks. So is preferring the pass to the shot, so is how much your team blocks, and so is the idea under all of them, that danger depends on location. **Find out which system your team plays, and your job in it, before you are on the ice.**
 
-**Two rules are the tactic here, and both differ by book — so find out which book your league runs.** **A man short, clear the length of the ice whenever you can**: a shorthanded team may usually do it without icing being called. The NHL and the PWHL withdraw that from a kill whose penalty box is empty when a major expires, and **under USA Hockey it does not exist below Youth 15-Only, Girls 16U, High School and Adult**. **And keep every clear hard, flat and in the rink:** a puck sent directly out of play from your own end is a minor under the NHL, the IIHF and the PWHL. **A puck sent out of play deliberately is a minor from anywhere on the ice in all six books**, so never flip it out to buy a whistle. Both are set out in **"You may ice the puck freely — where your rule set allows it"** and **"The two penalties a kill talks itself into"** below.
+**Where your book lets a kill ice the puck, the long clear is its reset:** the length of the ice buys clock and a change. Keep it hard, flat and under the glass. A puck over the glass, or flipped out to buy a whistle, can be a second penalty, and that turns a 5-on-4 into a 5-on-3.
 
 ---
 
@@ -1340,7 +1340,7 @@ section named with each question, and the Key Takeaways, are where you get it.*
 6. **Win the draw with your stick and keep your wingers off the hash marks.** A creeping winger gets your **centre** thrown off the draw; a second violation can be a minor in every book and is automatic in four, and contact at the dot can be penalised on the first — mandatorily in three. Shorthanded, either is a 5-on-3.
 7. **Block shots from the lane, before the shot, on your feet.** Never block from where you screen your own goalie. Block with your body, head out of the lane, stick flat beside you, and never turn your back or lift a leg. How much to block is your coach's call.
 8. **On the kill, pressure the puck, never the back.** If the carrier's back is between you and the puck, you were never winning it. ⚠️ **In most books checking from behind ends your game, and in every book it can.**
-9. **A man short, fire the long clear; a man up, never.** Release it before the penalty ends. **USA Hockey allows it only at Youth 15-Only and above, Girls 16U and above, High School and Adult**; the NHL and PWHL withdraw it when a major expires with your penalty box empty. **A deliberate shoot-out is a minor anywhere, in every book.**
+9. **A man short, fire the long clear** — except below USA Hockey's Youth 15-Only or Girls 16U, or as an NHL or PWHL major expires with the box empty; a man up or level, never. **Never put it out of the rink deliberately — a minor anywhere, in every book — and keep clears under the glass: from your end, some penalise accidents.**
 10. **Screen outside the crease and off its red line; never touch the goalie or block their road home.** ⚠️ **Charging the goalie can end your game in every book, and in some it must.**
 
 ---

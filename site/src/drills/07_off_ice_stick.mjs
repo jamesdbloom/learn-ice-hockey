@@ -22,12 +22,16 @@ const lab = (d, x, y, s, o = {}) => d.text(x, y, s, { size: 0.42, anchor: 'start
 const note = (d, x, y, s, o = {}) => d.text(x, y, s, { size: 0.4, anchor: 'start', ...o });
 // A step badge with a label to its right (or left, with anchor 'end').
 // progLab: the same layout with no badge, for a card's Progression (not one of its steps).
+// LS is the line spacing for the kit's 0.84 ft floor text (1 Dec 2026: 0.68 when text was 0.62);
+// OFF clears the step badge (radius 0.66 ft) with a small gap; the first baseline sits 0.3 below
+// the badge centre so the cap height is centred on it.
+const LS = 1.0, OFF = 0.95;
 const progLab = (d, x, y, lines, { end = false } = {}) => {
-  lines.forEach((s, i) => lab(d, end ? x - 0.65 : x + 0.65, y + 0.2 + i * 0.68, s, { anchor: end ? 'end' : 'start', weight: i ? 400 : 600, color: i ? COL.muted : COL.ink }));
+  lines.forEach((s, i) => lab(d, end ? x - OFF : x + OFF, y + 0.3 + i * LS, s, { anchor: end ? 'end' : 'start', weight: i ? 400 : 600, color: i ? COL.muted : COL.ink }));
 };
 const stepLab = (d, x, y, n, lines, { end = false } = {}) => {
   d.step(x, y, n);
-  lines.forEach((s, i) => lab(d, end ? x - 0.65 : x + 0.65, y + 0.2 + i * 0.68, s, { anchor: end ? 'end' : 'start', weight: i ? 400 : 600, color: i ? COL.muted : COL.ink }));
+  lines.forEach((s, i) => lab(d, end ? x - OFF : x + OFF, y + 0.3 + i * LS, s, { anchor: end ? 'end' : 'start', weight: i ? 400 : 600, color: i ? COL.muted : COL.ink }));
 };
 const base = [key.shoe('L'), key.shoe('R'), key.puck()];
 // Legend glyph for a front-to-back dangle (the kit's dangle key is side to side).
@@ -45,9 +49,9 @@ const dangles = (() => {
   blade(d, F[0] - 0.62, F[1], -90, 11.6, 8.5);
   player(d, 11, 10.4);
   stepLab(d, 1.2, 10.3, 1, ['knees bent,', 'puck in front']);
-  stepLab(d, 4.6, 1.3, 2, ['side to side in front,', 'shifting your weight']);
-  stepLab(d, 1.2, 7.4, 3, ['blade closed both ways,', 'as quiet as you can']);
-  progLab(d, 13.6, 3.9, ['progression:', 'eyes on the puck,', 'head up,', 'head up, top hand only,', 'eyes closed, both hands']);
+  stepLab(d, 3.0, 1.3, 2, ['side to side in front,', 'shifting your weight']);
+  stepLab(d, 1.2, 6.4, 3, ['blade closed', 'both ways,', 'as quiet as you can']);
+  progLab(d, 11.8, 1.2, ['progression:', 'eyes on the puck,', 'head up,', 'head up, top hand only,', 'eyes closed, both hands']);
   return finish(d, [...base, key.dangle()]);
 })();
 
@@ -67,7 +71,7 @@ const sideDangle = (s) => {
   player(d, 11, 8.4);
   const x = s < 0 ? 0.9 : 21.1, end = s > 0;
   stepLab(d, x, 1.3, 1, [`level with your ${side} foot,`, 'knees bent'], { end });
-  stepLab(d, x, 3.2, 2, ['forwards and backwards,', 'shifting your weight'], { end });
+  stepLab(d, x, 3.6, 2, ['forwards and backwards,', 'shifting your weight'], { end });
   // The progression goes in the empty top corner on the far side from the puck.
   progLab(d, s < 0 ? 21.1 : 0.9, 1.3, ['progression:', 'eyes on the puck,', 'head up,', 'head up, top hand only,', 'eyes closed, both hands'], { end: s < 0 });
   return finish(d, [...base, dangleFB()]);
@@ -91,9 +95,12 @@ const widePull = (() => {
   puck(d, ...Rp, { ghost: true });
   blade(d, Lp[0] - 0.75, Lp[1], -90, 9.6, 8.4);
   player(d, 11, 10.4);
-  stepLab(d, 1.2, 3.9, 1, ['wide on your left']);
-  stepLab(d, 20.8, 3.9, 2, ['as wide as you can', 'on your right'], { end: true });
-  stepLab(d, 1.2, 10.3, 3, ['bottom hand loose:', 'let the shaft slide']);
+  stepLab(d, 1.2, 2.6, 1, ['wide on your left']);
+  stepLab(d, 20.8, 2.6, 2, ['as wide as you can', 'on your right'], { end: true });
+  // Badge above its lines here: beside them, the bold line runs into the left shoe.
+  d.step(1.25, 9.6, 3);
+  lab(d, 0.6, 11.0, 'bottom hand loose:');
+  note(d, 0.6, 12.0, 'let the shaft slide');
   stepLab(d, 8.6, 4.9, 4, ['back to the left']);
   return finish(d, [...base, key.ghost(), key.path()]);
 })();
@@ -112,8 +119,8 @@ const danglePull = (() => {
   dangle(d, ...Lp); puck(d, ...Lp);
   dangle(d, ...Rp); puck(d, ...Rp, { ghost: true });
   player(d, 11, 10.4);
-  stepLab(d, 1.2, 3.9, 1, ['dangle out wide on your left']);
-  stepLab(d, 20.8, 3.9, 2, ['pull across,', 'dangle out wide'], { end: true });
+  stepLab(d, 1.2, 2.6, 1, ['dangle out wide on your left']);
+  stepLab(d, 20.8, 2.6, 2, ['pull across,', 'dangle out wide'], { end: true });
   stepLab(d, 8.0, 4.9, 3, ['pull it back across']);
   return finish(d, [...base, key.ghost(), key.path(), key.dangle()]);
 })();
@@ -133,13 +140,13 @@ const snapBack = (() => {
     path(d, `M ${start[0] + s * 1.5} ${start[1] + 0.25} L ${turn} ${start[1] + 0.25}`);
     path(d, `M ${turn} ${start[1] - 0.25} L ${start[0] + s * 1.5} ${start[1] - 0.25}`);
     dangle(d, ...start, { w: 2.2 }); puck(d, ...start);
-    d.text(turn - s * 0.2, 4.6, 'snap back', { size: 0.4, anchor: s > 0 ? 'end' : 'start', weight: 600, color: COL.ink });
+    d.text(turn - s * 0.2, 5.0, 'snap back', { size: 0.4, anchor: s > 0 ? 'end' : 'start', weight: 600, color: COL.ink });
     player(d, cx, 10.6, { gap: 1.2, len: 2.2, wid: 0.85 });
   };
   panel(0, 1);
   panel(11, -1);
-  stepLab(d, 0.9, 1.1, 1, ['dangle out wide on your left']);
-  stepLab(d, 0.9, 2.5, 2, ['pull right, snap back']);
+  stepLab(d, 0.9, 1.1, 1, ['dangle out wide', 'on your left']);
+  stepLab(d, 0.9, 3.4, 2, ['pull right, snap back']);
   stepLab(d, 11.8, 1.1, 3, ['then start out wide', 'on your right']);
   return finish(d, [...base, key.path(), key.dangle()]);
 })();
@@ -167,9 +174,9 @@ const diagonal = (() => {
   dangle(d, ...F, { w: 2.2 }); puck(d, ...F, { ghost: true });
   dangle(d, ...Rp, { angle: 90 }); puck(d, ...Rp, { ghost: true });
   player(d, 11, Py);
-  stepLab(d, 1.2, 9.3, 1, ['left to front,', 'and back']);
-  stepLab(d, 20.8, 9.3, 2, ['right to front,', 'and back'], { end: true });
-  progLab(d, 4.4, 1.1, ['progression: link them — left, front, right, front, left']);
+  stepLab(d, 1.2, 10.6, 1, ['left to front,', 'and back']);
+  stepLab(d, 20.8, 10.6, 2, ['right to front,', 'and back'], { end: true });
+  progLab(d, 0.25, 1.1, ['progression: link them — left, front, right, front, left']);
   return finish(d, [...base, key.ghost(), key.path(), dangleFB('dangle, front to back'), [...key.dangle().slice(0, 2), 'dangle, side to side']]);
 })();
 
@@ -177,7 +184,9 @@ const diagonal = (() => {
 const vShape = (() => {
   const d = diagram({
     title: 'V-shape',
-    w: 22, h: H,
+    // Taller than the others (1 Dec 2026): at the 0.84 ft text floor the forehand-only note is
+    // wider than the space beside the shoes, so it gets a band of its own below them.
+    w: 22, h: H + 3.0,
     desc: `${SEEN} The puck traces a V with its point at your feet, drawn starting to the left; either side will do. Forehand only, never the backhand. One: push the puck as far out to one side and forwards as you can reach. Two: pull it right in to your feet, the bottom of the V. Three: push it as far out to the other side and forwards; on your backhand side, roll your wrists a little and lift the toe of the blade over the puck, as in a toe drag, so the forehand stays on it; that wrist roll is the key part of the drill. Four: keep going, and focus on sliding your bottom hand to reach.`,
   });
   const A = [11, 7.7], Lf = [3.6, 2.7], Rt = [18.4, 2.7];
@@ -197,10 +206,10 @@ const vShape = (() => {
   stepLab(d, 1.2, 1.1, 1, ['far out and forwards']);
   stepLab(d, 4.2, 7.3, 2, ['right in to', 'your feet']);
   stepLab(d, 20.8, 1.1, 3, ['far out, the other side'], { end: true });
-  stepLab(d, 14.6, 9.6, 4, ['keep going, sliding', 'your bottom hand']);
-  lab(d, 0.8, 9.9, 'forehand only:');
-  note(d, 0.8, 10.58, 'on your backhand side, roll');
-  note(d, 0.8, 11.26, 'your wrists and lift the toe');
+  stepLab(d, 13.3, 8.0, 4, ['keep going, sliding', 'your bottom hand']);
+  lab(d, 0.8, 13.2, 'forehand only:');
+  note(d, 0.8, 14.2, 'on your backhand side, roll');
+  note(d, 0.8, 15.2, 'your wrists and lift the toe');
   return finish(d, [...base, key.ghost(), key.path()]);
 })();
 
@@ -219,8 +228,8 @@ const heelToe = (() => {
   stepLab(d, 10.0, 3.6, 2, ['push forwards', 'with the heel'], { end: true });
   stepLab(d, 12.0, 3.6, 3, ['pull it back', 'with the toe,', 'same line']);
   lab(d, 0.8, 10.4, 'forehand only,');
-  note(d, 0.8, 11.08, 'never the backhand');
-  stepLab(d, 14.6, 9.6, 4, ['keep going, sliding', 'your bottom hand']);
+  note(d, 0.8, 11.4, 'never the backhand');
+  stepLab(d, 13.2, 7.6, 4, ['keep going, sliding', 'your bottom hand']);
   return finish(d, [...base, key.ghost(), key.path()]);
 })();
 
@@ -230,10 +239,11 @@ const heelToe = (() => {
 const lShape = (() => {
   const d = diagram({
     title: 'L-shape and R-shape',
-    w: 22, h: H,
+    // A foot taller (1 Dec 2026) so step 2's two lines clear the bottom rim at the 0.84 ft floor.
+    w: 22, h: H + 1.0,
     desc: `${SEEN} Two pictures. Left picture, the L: one, the puck starts in front of your right foot; pull it across in front of your feet to the left, and stop it dead at the corner, the blade square to the pull, as at every stop. Two, lay the blade across the far side of the puck and pull it straight back along your left side, past your left foot, to just behind your heels, and stop. Three, pull it forwards to the corner, and stop. Four, pull it back across to where you started, and stop. Right picture: five, the R-shape, the mirror image: across to the right, back along your right side past your right foot, forwards to the corner, and back across.`,
   });
-  divider(d, 11, 0.4, 11, H - 0.4);
+  divider(d, 11, 0.4, 11, d.h - 0.4);
   // s = +1: the L (corner front-left); -1: the R-shape, mirrored, corner front-right.
   const Py = 7.6, len = 2.0, Fy = 5.0, heel = Py + len / 2, End = heel + 0.7;
   const panel = (ox, s) => {
@@ -257,10 +267,10 @@ const lShape = (() => {
   panel(0, 1);
   panel(11, -1);
   lab(d, 0.8, 1.4, 'L-shape');
-  stepLab(d, 1.3, 3.2, 1, ['across, stop']);
-  stepLab(d, 6.4, 3.2, 4, ['back across']);
-  stepLab(d, 0.8, 6.9, 3, ['forwards', 'and stop']);
-  stepLab(d, 0.7, 11.0, 2, ['back past your', 'heel, stop']);
+  stepLab(d, 1.3, 2.3, 1, ['across, stop']);
+  stepLab(d, 10.2, 3.55, 4, ['back across'], { end: true });
+  stepLab(d, 5.75, 9.4, 3, ['forwards', 'and stop']);
+  stepLab(d, 0.9, 11.4, 2, ['back past your', 'heel, stop']);
   stepLab(d, 11.7, 1.2, 5, ['the R-shape, the mirror', 'on your right']);
   return finish(d, [...base, key.ghost(), key.path(), key.stop()]);
 })();
@@ -288,7 +298,9 @@ const fig8 = (d, cx, cy, A, B, { vertical = false, reverse = false } = {}) => {
 const figure8s = (() => {
   // Three rows (side by side, one in front, four in a square); left column clockwise round the
   // right-hand marker (far marker, right-hand pair), right column the whole 8 the other way.
-  const R1 = 0, R2 = 10.6, R3 = 22.0, h = 35.0;
+  // E: the extra height of rows 2 and 3, whose names wrap onto two lines at the 0.84 ft floor
+  // (one line crossed the centre divider). Their pictures move down by E inside the row.
+  const E = 0.95, R1 = 0, R2 = 10.6, R3 = 22.0 + E, h = 35.0 + 2 * E;
   const d = diagram({
     title: 'Figure of 8 round markers',
     w: 22, h,
@@ -299,9 +311,15 @@ const figure8s = (() => {
   divider(d, 0.4, R3, 21.6, R3);
   const shoes = { gap: 1.0, len: 1.8, wid: 0.72 };
   const labels = (oy, tag, what) => {
-    progLab(d, 0.25, oy + 1.0, [tag, `clockwise round ${what}`]);
-    lab(d, 11.9 + 0.65, oy + 1.2, 'anti-clockwise round');
-    lab(d, 11.9 + 0.65, oy + 1.88, what, { weight: 400, color: COL.muted });
+    // On the left the row's name (one or two lines), then the direction in two lines; on the right
+    // the direction alone, level with the left column's last two lines.
+    const names = [].concat(tag);
+    names.forEach((t, i) => lab(d, 1.2, oy + 0.85 + i * 0.95, t));
+    const y = oy + 0.85 + names.length * 0.95;
+    note(d, 1.2, y, 'clockwise round');
+    note(d, 1.2, y + 0.95, what);
+    lab(d, 12.2, y, 'anti-clockwise round');
+    note(d, 12.2, y + 0.95, what);
   };
   for (const [cx, reverse] of [[5.5, false], [16.5, true]]) {
     // Side by side.
@@ -310,20 +328,20 @@ const figure8s = (() => {
     puck(d, ...p1(2.3));
     player(d, cx, R1 + 9.0, shoes);
     // One in front of the other.
-    marker(d, cx, R2 + 4.7); marker(d, cx, R2 + 7.3);
-    const p2 = fig8(d, cx, R2 + 6.0, 2.6, 2.6, { vertical: true, reverse });
+    marker(d, cx, R2 + E + 4.7); marker(d, cx, R2 + E + 7.3);
+    const p2 = fig8(d, cx, R2 + E + 6.0, 2.6, 2.6, { vertical: true, reverse });
     puck(d, ...p2(2.3));
-    player(d, cx, R2 + 10.1, shoes);
+    player(d, cx, R2 + E + 10.1, shoes);
     // Four in a square.
-    const cy = R3 + 6.6;
+    const cy = R3 + E + 6.6;
     for (const x of [cx - 2.9, cx + 2.9]) for (const y of [cy - 2.3, cy + 2.3]) marker(d, x, y);
     const p3 = fig8(d, cx, cy, 4.3, 7.0, { reverse });
     puck(d, ...p3(2.3));
-    player(d, cx, R3 + 11.8, shoes);
+    player(d, cx, R3 + E + 11.8, shoes);
   }
   labels(R1, 'start: side by side', 'the right marker');
-  labels(R2, 'progression 1: front to back', 'the far marker');
-  labels(R3, 'progression 2: square of four', 'the right pair');
+  labels(R2, ['progression 1:', 'front to back'], 'the far marker');
+  labels(R3, ['progression 2:', 'square of four'], 'the right pair');
   return finish(d, [...base, key.marker(), key.path()]);
 })();
 
@@ -331,10 +349,12 @@ const figure8s = (() => {
 const slalom = (() => {
   const d = diagram({
     title: 'Walking slalom',
-    w: 22, h: H,
+    // Taller (1 Dec 2026) so "walk back / backwards" fits beside the shoes and the variations note can
+    // sit under the right picture: at the 0.84 ft floor it ran over the top marker and the puck path.
+    w: 22, h: H + 2.5,
     desc: `${SEEN} Two pictures. Left picture: one, a line of flat markers on a clear floor running away from you, flat because you walk over them; two, walk slowly forwards along the line with the markers passing between your feet, pulling the puck across and slightly forwards through each gap, so its path is a zig-zag, not a smooth curve; three, check the floor behind you is clear, then walk back along the line backwards, still zig-zagging. Right picture, a variation: the same with the markers on your left, stepping clear of them, then with them on your right; drawn walking forwards; do it backwards too, checking the floor behind you first.`,
   });
-  divider(d, 11, 0.4, 11, H - 0.4);
+  divider(d, 11, 0.4, 11, d.h - 0.4);
   const ys = [3.6, 5.6, 7.6];
   const weave = (cx, top = 2.1) => {
     // A zig-zag of straight pulls, across and slightly forwards, sharp at each side: the puck goes
@@ -353,9 +373,10 @@ const slalom = (() => {
   stepLab(d, 0.9, 1.0, 1, ['flat markers in a line']);
   d.step(9.5, 4.6, 2);
   d.step(2.0, 4.6, 3);
-  note(d, 9.5, 10.9, 'forwards', { anchor: 'middle' });
-  note(d, 2.05, 10.9, 'walk back', { anchor: 'middle' });
-  note(d, 2.05, 11.55, 'backwards', { anchor: 'middle' });
+  note(d, 9.2, 10.9, 'forwards', { anchor: 'middle' });
+  // Below the level of the shoes, not beside them: beside, they were ~1 px from the left shoe.
+  note(d, 2.2, 12.6, 'walk back', { anchor: 'middle' });
+  note(d, 2.2, 13.6, 'backwards', { anchor: 'middle' });
   // Right picture: markers on your left.
   const c2 = 18.0, mx = 15.6;
   ys.forEach((y) => marker(d, mx, y));
@@ -363,7 +384,7 @@ const slalom = (() => {
   puck(d, mx, 9.2);
   player(d, c2, 10.9, { gap: 1.0, len: 1.8, wid: 0.72 });
   d.travel(20.6, 9.6, 20.6, 5.6);
-  progLab(d, 17.0, 1.0, ['variations:', 'markers on', 'your left,', 'then your right']);
+  progLab(d, 22.25, 12.5, ['variations:', 'markers on your left,', 'then your right'], { end: true });
   return finish(d, [...base, key.marker(), key.path(), key.walk()]);
 })();
 
@@ -390,12 +411,13 @@ const rebounder = (() => {
   // module's other right-handed drawings (the old toe drag and shooting-pad drawings).
   blade(d, 11, 8.0, 0, 8.2, 8.6);
   player(d, 11, 10.4);
-  stepLab(d, 9.6, 3.6, 1, ['pass into it'], { end: true });
+  stepLab(d, 9.6, 4.2, 1, ['pass into it'], { end: true }); // above the dashed blade line
   stepLab(d, 12.4, 4.4, 2, ['blade out in front,', 'pull it back as', 'the puck arrives']);
   stepLab(d, 1.2, 8.6, 3, ['quietest catch:', 'no clack']);
-  progLab(d, 14.0, 8.6, ['progression:', 'forehand, 20 clean', 'in a row, then', 'backhand, 20 clean']);
-  note(d, 0.8, 10.9, 'drawn on the forehand of');
-  note(d, 0.8, 11.55, 'a right-handed shot');
+  progLab(d, 13.4, 8.6, ['progression:', 'forehand, 20 clean', 'in a row, then', 'backhand, 20 clean']);
+  // The handedness note sits top left, clear of the shoes (it is about the whole drawing).
+  note(d, 0.8, 2.4, 'drawn on the forehand of');
+  note(d, 0.8, 3.4, 'a right-handed shot');
   const ghostBlade = [1.1, (x, y) => `<line x1="${u(x)}" y1="${u(y)}" x2="${u(x + 1.1)}" y2="${u(y)}" stroke="${COL.ink}" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round"/>`, 'blade, out in front'];
   const giveKey = [1.1, (x, y) => `<line x1="${u(x)}" y1="${u(y)}" x2="${u(x + 0.8)}" y2="${u(y)}" stroke="${COL.muted}" stroke-width="3"/><path d="M ${u(x + 0.75)} ${u(y - 0.2)} L ${u(x + 0.75)} ${u(y + 0.2)} L ${u(x + 1.1)} ${u(y)} Z" fill="${COL.muted}"/>`, 'blade gives back'];
   return finish(d, [...base, key.path(), ghostBlade, giveKey]);

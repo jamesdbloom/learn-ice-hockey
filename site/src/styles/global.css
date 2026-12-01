@@ -2834,6 +2834,16 @@ figure.drill svg {
   background: #ffffff;
   border-radius: 12px;
 }
+/* W638 (1 Dec 2026) raised the drill text floor so labels read at ~11 px on a 320 px
+   phone. Scaled to a full desktop column (~792 px) the same labels came out ~30 px, twice
+   the body text, and the tallest drill ran past one screen. Capping the drawing's width
+   keeps desktop labels near 20 px and leaves narrow screens untouched (the column is
+   narrower than the cap there). */
+figure.drill svg {
+  max-width: 540px;
+  margin-inline: auto;
+  display: block;
+}
 figure.diagram figcaption {
   margin-top: 0.6rem;
   font-size: 0.9rem;

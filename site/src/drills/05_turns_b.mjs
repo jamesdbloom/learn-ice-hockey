@@ -2,7 +2,7 @@
 // figure eight), small-circle pivots.
 // DRAFT, 22 Oct 2026. Top-down, feet; x right, y down. Travelling +x, the skater's LEFT is UP (-y).
 // All one-way drills are drawn as a LEFT (anticlockwise) turn, so the LEFT foot is the inside foot.
-import { diagram } from './lib/draw.mjs';
+import { diagram, COL } from './lib/draw.mjs';
 
 const K = 0.5523; // cubic-Bezier factor for a quarter circle
 
@@ -19,7 +19,7 @@ function tightTurnBase(d, { exitX, arrow = true, scissor = false }) {
   const cx = 14.5, cy = 5.5;
   d.cone(cx, cy);
   d.track(uTurn(cx, cy, 1.9, 2.5, exitX), 'L', { arrow, edge: 'OUT', edgeAt: [cx + 0.6, cy + 1.05] });
-  d.track(uTurn(cx, cy, 2.8, 2.5, exitX), 'R', { arrow, edge: 'IN', edgeAt: [cx + 3.6, cy + 1.2] });
+  d.track(uTurn(cx, cy, 2.8, 2.5, exitX), 'R', { arrow, edge: 'IN', edgeAt: [cx + 4.0, cy + 1.2] });
   if (!scissor) {
     // 1: approach, both feet down, left foot on the inside (up the page).
     d.skate(6, cy + 1.9, 0, 'L');
@@ -33,15 +33,15 @@ function tightTurnBase(d, { exitX, arrow = true, scissor = false }) {
     // Scissor stance: the inside (left) skate well AHEAD of the outside (right) skate, both on the arc.
     d.skate(7.6, cy + 1.9, 0, 'L');
     d.skate(5.0, cy + 2.8, 0, 'R');
-    d.step(3.4, cy + 2.35, 1);
+    d.step(1.6, cy + 2.35, 1); // left of where the tracks start, not on them
     // On the turn (anticlockwise; position angle t, heading t - 90): left foot at t = -45, right at t = 25.
     const at = (r, t) => [cx + r * Math.cos(t * Math.PI / 180), cy + r * Math.sin(t * Math.PI / 180)];
     const [lx, ly] = at(1.9, -45), [rx, ry] = at(2.8, 25);
     d.skate(lx, ly, -135, 'L');
     d.skate(rx, ry, -65, 'R');
     d.step(cx + 4.3, cy - 0.3, 2);
-    d.text(cx - 0.8, cy - 0.1, 'scissor: inside foot', { size: 0.42, anchor: 'end' });
-    d.text(cx - 0.8, cy + 0.6, 'well ahead', { size: 0.42, anchor: 'end' });
+    d.text(cx - 0.8, cy - 0.35, 'scissor: inside foot', { size: 0.42, anchor: 'end' });
+    d.text(cx - 0.8, cy + 0.65, 'well ahead', { size: 0.42, anchor: 'end' });
   }
   return { cx, cy };
 }
@@ -55,7 +55,7 @@ const tightTurn = (() => {
   // 3: out of the turn, both feet down, travelling back to the left.
   d.skate(8, cy - 1.9, 180, 'L');
   d.skate(8.3, cy - 2.8, 180, 'R');
-  d.step(6.2, cy - 2.35, 3);
+  d.step(1.8, cy - 2.35, 3); // beyond the arrowheads, not on the tracks
   d.travel(9, 10.2, 13, 10.2);
   d.travel(9, 0.8, 5, 0.8);
   return d.svg();
@@ -94,7 +94,7 @@ function jamBase(d, { exitX, arrow = true }) {
   // 1: approach with speed.
   d.skate(10.8, cy + 1.0, 0, 'L');
   d.skate(10.5, cy + 1.8, 0, 'R');
-  d.step(9.2, cy + 1.4, 1);
+  d.step(10.0, cy + 2.95, 1); // below the approach, clear of both tracks
   // 2: the jam. Blades swing past the line of travel and bite: snow sprays to the outside.
   d.skate(cx + 1.1, cy + 0.1, -125, 'L');
   d.skate(cx + 1.9, cy + 0.35, -125, 'R');
@@ -113,7 +113,7 @@ const jamTurn = (() => {
   // 3: drive out of the jam, back the way you came.
   d.skate(10, cy - 1.0, 180, 'L');
   d.skate(11, cy - 1.8, -155, 'R', { label: 'right push' });
-  d.step(8.4, cy - 1.4, 3);
+  d.step(7.0, cy - 2.9, 3); // above the exit tracks
   d.travel(8, 10.2, 12, 10.2);
   d.travel(9, 0.8, 5, 0.8);
   return d.svg();
@@ -128,11 +128,11 @@ const punchJam = (() => {
   // 3: the punch, straight out of the jam: right foot crosses over in front of (below) the left.
   d.track('M 13 4.5 L 9.6 4.5', 'L');
   d.skate(11.4, cy - 1.0, 180, 'L');
-  d.text(11.4, 3.0, 'push under', { color: '#1f6fd1', size: 0.45, weight: 600 });
+  d.text(10.5, 3.0, 'push under', { color: '#1f6fd1', size: 0.45, weight: 600 });
   d.track('M 13 3.7 C 12 3.7 11.4 5.3 10.4 5.3', 'R', { air: true, arrow: false });
   d.skate(9.8, 5.3, 180, 'R');
   d.track('M 9 5.3 L 6.2 5.3', 'R');
-  d.text(7.0, 6.35, 'cross over', { color: '#e0731b', size: 0.45, weight: 600 });
+  d.text(8.4, 6.3, 'cross over', { color: '#e0731b', size: 0.45, weight: 600, anchor: 'end' });
   d.step(13.9, 2.3, 3);
   // 4: explode away.
   d.step(4.6, 4.3, 4);
@@ -153,7 +153,7 @@ function punchApproach(d) {
   d.track('M 2 6.0 L 9.2 6.0', 'R');
   d.skate(5.0, 5.0, 0, 'L');
   d.skate(4.7, 6.0, 0, 'R');
-  d.step(3.2, 5.5, 1);
+  d.step(1.1, 5.5, 1); // left of where the tracks start, not between them
   d.travel(2, 10.2, 8, 10.2);
 }
 
@@ -166,15 +166,15 @@ const punchStep1 = (() => {
   punchApproach(d);
   d.track('M 9.6 5.0 C 11.6 5.0 11.8 3.6 11.2 2.2', 'L');
   d.skate(11.55, 4.1, -90, 'L');
-  d.tag(12.7, 3.6, 'OUT', 'L');
+  d.tag(12.95, 3.6, 'OUT', 'L');
   d.skate(11.55, 5.25, 0, 'R', { len: 1.3 });
   d.spray(12.45, 5.45, 20, { n: 4, len: 0.6, spread: 40 });
-  d.step(13.6, 2.4, 2);
-  d.text(14.35, 2.62, 'lean back onto', { size: 0.42, anchor: 'start' });
-  d.text(14.35, 3.32, 'the outside edge', { size: 0.42, anchor: 'start' });
-  d.step(13.6, 6.6, 3);
-  d.text(14.35, 6.82, 'back foot down in a T:', { size: 0.42, anchor: 'start' });
-  d.text(14.35, 7.52, 'your safety', { size: 0.42, anchor: 'start' });
+  d.step(14.0, 2.2, 2);
+  d.text(14.75, 2.5, 'lean back onto', { size: 0.42, anchor: 'start' });
+  d.text(14.75, 3.5, 'the outside edge', { size: 0.42, anchor: 'start' });
+  d.step(13.6, 7.0, 3);
+  d.text(14.35, 7.3, 'back foot down', { size: 0.42, anchor: 'start' });
+  d.text(14.35, 8.3, 'in a T: your safety', { size: 0.42, anchor: 'start' });
   return d.svg();
 })();
 
@@ -188,14 +188,14 @@ const punchStep2 = (() => {
   d.track('M 9.6 5.0 Q 10.6 5.4 11.3 4.5', 'L', { air: true, arrow: false });
   d.track('M 11.4 4.4 C 11.8 3.6 11.6 2.8 11.0 2.1', 'L');
   d.skate(11.55, 4.1, -90, 'L');
-  d.tag(12.7, 3.6, 'OUT', 'L');
+  d.tag(12.95, 3.6, 'OUT', 'L');
   d.skate(12.4, 6.1, 0, 'R', { len: 1.3, lifted: true });
-  d.step(13.6, 2.4, 2);
-  d.text(14.35, 2.62, 'jump onto it and', { size: 0.42, anchor: 'start' });
-  d.text(14.35, 3.32, 'dig in, knee bent', { size: 0.42, anchor: 'start' });
-  d.step(13.6, 6.6, 3);
-  d.text(14.35, 6.82, 'back foot off the ice,', { size: 0.42, anchor: 'start' });
-  d.text(14.35, 7.52, 'ready to touch down', { size: 0.42, anchor: 'start' });
+  d.step(14.0, 2.2, 2);
+  d.text(14.75, 2.5, 'jump onto it and', { size: 0.42, anchor: 'start' });
+  d.text(14.75, 3.5, 'dig in, knee bent', { size: 0.42, anchor: 'start' });
+  d.step(13.6, 7.0, 3);
+  d.text(14.35, 7.3, 'back foot off the ice,', { size: 0.42, anchor: 'start' });
+  d.text(14.35, 8.3, 'ready to touch down', { size: 0.42, anchor: 'start' });
   return d.svg();
 })();
 
@@ -208,11 +208,11 @@ const punchStep3 = (() => {
   punchApproach(d);
   d.track('M 9.6 5.0 C 13.2 5.0 15.4 4.6 16.8 2.4', 'L');
   d.skate(13.4, 4.85, -20, 'L');
-  d.tag(13.4, 3.9, 'OUT', 'L');
+  d.tag(11.9, 3.85, 'OUT', 'L'); // up and left of the skate, off its toe and the track
   d.skate(12.0, 6.0, -10, 'R', { len: 1.3, lifted: true });
-  d.step(15.6, 5.2, 2);
-  d.text(14.8, 6.45, 'dive onto the edge,', { size: 0.42, anchor: 'start' });
-  d.text(14.8, 7.15, 'momentum still forward', { size: 0.42, anchor: 'start' });
+  d.step(15.6, 5.4, 2);
+  d.text(12.9, 6.9, 'dive onto the edge,', { size: 0.42, anchor: 'start' });
+  d.text(12.9, 7.9, 'momentum still forward', { size: 0.42, anchor: 'start' });
   return d.svg();
 })();
 
@@ -220,7 +220,7 @@ const punchStep3 = (() => {
 const punchFigure8 = (() => {
   const d = diagram({
     title: 'Punch turns: figure eight round two markers',
-    h: 11.5,
+    h: 13.3,
     desc: 'A figure eight round two markers (pucks at stick-and-puck), turning left round one and right round the other. Into each turn, dive onto the outside edge of the inside foot while the outside foot rides its inside edge and pulls you round. At the far point of the turn, cross over and explode out towards the other marker. Then add a puck on your stick at stick-and-puck.',
   });
   const r = 2.8, cy = 5.5, c1 = 8.2, c2 = 13.8;
@@ -239,7 +239,8 @@ const punchFigure8 = (() => {
     d.skate(x + ix, y + iy, hd(a), 'L', { len: 1.2 });
     d.skate(x - ix, y - iy, hd(a), 'R', { len: 1.2 });
     d.spray(x - ix * 1.9, y - iy * 1.9, a, { n: 5, len: 0.7, spread: 50 });
-    d.tag(x + ix * 3.0, y + iy * 3.0, 'OUT', 'L');
+    // Left of the inside skate, clear of the marker dot (1 Dec 2026).
+    d.tag(x + ix - 1.95, y + iy + 0.25, 'OUT', 'L');
     d.tag(x - ix * 3.4, y - iy * 3.4 - 0.2, 'IN', 'R');
     d.step(9.7, 1.95, 1);
   }
@@ -257,12 +258,13 @@ const punchFigure8 = (() => {
     d.step(x + 1.0, y + 0.2, 3);
   }
   // Key, top-left, in reading order.
-  d.text(0.6, 9.3, '1 bite: outside foot digs in on its inside edge and pulls you round', { size: 0.4, anchor: 'start' });
-  d.text(0.6, 10.05, '   (inside foot on its outside edge)', { size: 0.4, anchor: 'start' });
-  d.text(0.6, 10.8, '2 cross over at the apex · 3 explode out to the other marker', { size: 0.4, anchor: 'start' });
-  d.text(21.3, 1.0, 'same, turning the other way;', { size: 0.42, anchor: 'end' });
-  d.text(21.3, 1.7, 'then carry a puck', { size: 0.42, anchor: 'end' });
-  d.text(21.3, 2.4, '(stick-and-puck)', { size: 0.42, anchor: 'end' });
+  d.text(0.6, 9.7, '1 bite: outside foot digs in on its inside edge', { size: 0.4, anchor: 'start' });
+  d.text(0.6, 10.7, '   and pulls you round (inside foot on its outside edge)', { size: 0.4, anchor: 'start' });
+  d.text(0.6, 11.7, '2 cross over at the apex', { size: 0.4, anchor: 'start' });
+  d.text(0.6, 12.7, '3 explode out to the other marker', { size: 0.4, anchor: 'start' });
+  d.text(21.6, 1.1, 'same, turning the other way;', { size: 0.42, anchor: 'end' });
+  d.text(21.6, 2.1, 'then carry a puck', { size: 0.42, anchor: 'end' });
+  d.text(21.6, 3.1, '(stick-and-puck)', { size: 0.42, anchor: 'end' });
   return d.svg();
 })();
 
@@ -317,7 +319,7 @@ function circleDrill(d, cx, cy, r, mirror) {
   // 4: step at the bottom: outside leg going backward, step onto the other leg going forward.
   d.skate(X(cx - 0.7), cy + r + 0.3, A(-135), F('L'), { len: 1.2 });
   d.skate(X(cx + 0.7), cy + r - 0.2, A(-45), F('R'), { len: 1.2 });
-  d.text(cx, cy + r + 1.35, 'step onto the other leg', { size: 0.4 });
+  d.text(cx, cy + r + 1.6, 'step onto the other leg', { size: 0.4 });
   d.step(X(cx), cy + r - 1.3, 4);
 }
 
@@ -325,17 +327,21 @@ const circlePivots = (() => {
   const d = diagram({
     title: 'Small circle: forward to backward pivots, backward to forward steps',
     desc: 'Two small circles, the skater facing up the page the whole time. On the left circle (anticlockwise) they skate forward up the right side, pivot to backward on the toes with a small hop at the top, skate backward down the left side, and step from backward to forward at the bottom. The right circle is the same, clockwise.',
-    h: 12.5,
+    h: 13.0,
   });
   circleDrill(d, 5.6, 5.9, 3.4, false);
   circleDrill(d, 16.4, 5.9, 3.4, true);
-  d.text(5.6, 12.0, 'one way (anticlockwise)', { size: 0.45 });
-  d.text(16.4, 12.0, 'then the other way (clockwise)', { size: 0.45 });
-  d.text(11, 9.7, 'always facing this way ↑', { size: 0.46, weight: 600, color: '#22303c' });
-  d.raw('<line x1="309" y1="168" x2="351" y2="168" stroke="#22303c" stroke-width="2.5"/>');
-  d.text(11, 6.3, 'forward', { size: 0.42, color: '#22303c' });
-  d.raw('<line x1="309" y1="216" x2="351" y2="216" stroke="#9aa7b2" stroke-width="2.5"/>');
-  d.text(11, 7.9, 'backward', { size: 0.42, color: '#5b6b78' });
+  // Dark ink and 1.6 ft below the grey step-4 captions, so the two do not read as one sentence.
+  d.text(5.6, 12.5, 'one way (anticlockwise)', { size: 0.45, color: COL.ink });
+  d.text(16.1, 12.5, 'then the other way (clockwise)', { size: 0.45, color: COL.ink });
+  // Between the circles near the top, where they are furthest apart: at the bottom it ran into the step-4 skates.
+  d.text(11, 3.4, 'always facing', { size: 0.46, weight: 600, color: '#22303c' });
+  d.text(11, 4.4, 'this way ↑', { size: 0.46, weight: 600, color: '#22303c' });
+  // The line key sits below the step-1 skates: level with them, "forward" ran into both pairs.
+  d.raw('<line x1="309" y1="219" x2="351" y2="219" stroke="#22303c" stroke-width="2.5"/>');
+  d.text(11, 8.15, 'forward', { size: 0.42, color: '#22303c' });
+  d.raw('<line x1="309" y1="262.5" x2="351" y2="262.5" stroke="#9aa7b2" stroke-width="2.5"/>');
+  d.text(11, 9.6, 'backward', { size: 0.42, color: '#5b6b78' });
   return d.svg();
 })();
 

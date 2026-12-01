@@ -182,7 +182,7 @@ const wallReception = {
   caption:
     'One instant, everything visible before the pass: the puck is coming to you on the half-wall ' +
     'and a forechecker is closing. No look is drawn: the notation has no head. Pressure could ' +
-    'come from the middle too, so check both shoulders. The retriever could be any teammate. ' +
+    'come from the middle too, so check both shoulders. The retriever behind the net could be any teammate. ' +
     // SAFETY, LAST. The owner's own override, scanning_and_anticipation.md:149 and Key Takeaway 13
     // at :583, which says in terms that it outranks every tactical point beside it. A player
     // standing on the wall with a checker arriving is exactly the shape that override exists for,
@@ -255,7 +255,12 @@ const wallReception = {
     // A triangle, because a defenceman retrieving behind his own net is the
     // commonest version of this — but the section says only "a teammate", so the
     // caption discloses that the shape was chosen rather than stated.
-    { id: 'D', pos: 'D', at: D1_RETRIEVE, label: 'retrieving' },
+    // NO LABEL (W638, 1 Dec 2026). "retrieving" was drawn at (89.84, -7.25), under the crease,
+    // 5.2 ft from the G and 13.2 from this D, so it read as the goalie's. No hint slot for
+    // "retrieving", "retriever" or even "has it" reads as the D's: the pass route, the boards,
+    // the net and the G fill the ground round him. He is the only teammate behind the net and
+    // the pass starts at him, which the caption's "the retriever" and the describe rely on.
+    { id: 'D', pos: 'D', at: D1_RETRIEVE },
     { id: 'R', pos: 'F', at: D1_YOU, label: 'you, receiving', labelHint: [-4, -14] },
     // labelHint (W403): the placer's slot, about four feet lower, so the words clear the bottom
     // of the faceoff circle and its hash marks instead of running along the arc.
