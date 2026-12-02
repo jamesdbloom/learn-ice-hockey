@@ -203,9 +203,11 @@ So expect **three** layers: **the IIHF rulebook** for what is a penalty, **the I
 
 On a wide sheet the corners are further from the net, and the half-wall (the boards level with the faceoff dot) is further from the slot (the ice in front of the net, between the faceoff circles, where most goals are scored from). Angling an attacker into the boards — steering them with your skating line rather than hitting them — stops being a kill shot. **[Rink Map](../foundation/rink_map.md) covers rink geometry**, including what to check on your first skate at an unfamiliar rink. Read it before you take the systems documents' spacing literally.
 
-**Here is one end zone of the NHL sheet, showing the corners, half-wall and slot. Take the names from it, not the distances.** The names are convention rather than rulebook: many of these areas are not painted on the ice, coaches draw their edges differently, and the trapezoid behind the net is painted on some rinks and not others. [Rink Map](../foundation/rink_map.md) has the whole sheet.
+**Here is one end zone of the NHL sheet, in two maps. Take the names from them, not the distances.** The blue line marks where the end zone starts; the net stands on the goal line. The names are convention rather than rulebook: many of these areas are not painted on the ice, coaches draw their edges differently, and the trapezoid behind the net is painted on some rinks and not others. [Rink Map](../foundation/rink_map.md) has the whole sheet.
 
 ![](diagram:rink-map-end-zone)
+
+![](diagram:rink-map-end-zone-slot-and-corners)
 
 Where a diagram draws players rather than places, [Reading Ice Hockey Diagrams](../reading-diagrams/reading_ice_hockey_diagrams.md) is the key: a circle is a forward, a triangle a defenceman, a bare **G** the goalie, and the unfilled shapes are the team the picture is drawn for.
 

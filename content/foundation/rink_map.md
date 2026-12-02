@@ -350,7 +350,9 @@ Some documents and commentators use **"offensive zone"** where the rulebook says
 
 ![](diagram:rink-map-end-zone)
 
-This map is a close-up of **one end zone**, drawn to scale. The picture starts at the centre red line, so about a quarter of it is neutral zone: the end zone itself begins at the blue line and runs from there to the end boards at the right.
+![](diagram:rink-map-end-zone-slot-and-corners)
+
+These two maps are close-ups of **one end zone**, drawn to scale. Each picture starts at the centre red line, so about a quarter of it is neutral zone: the end zone itself begins at the blue line and runs from there to the end boards at the right.
 
 **Not everything named below is painted on the ice.** The crease, the trapezoid, the faceoff dots and circles and the hash marks are real markings, and §3 covers all of them. The slot, the high slot, the low slot, the goalmouth, the point, the half-wall, and the split above and below the dots are vocabulary read off those markings, not lines of their own.
 

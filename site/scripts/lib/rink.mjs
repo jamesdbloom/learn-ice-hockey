@@ -1032,6 +1032,34 @@ export function longDesc(spec) {
 export function rinkSvg(opts = {}) {
   const { half = false, labels = false, width = 900, ns = 'r', caption, describe,
           zones: zoneSpecs = [] } = opts;
+  // ⚠️ `labels` MAY BE AN OBJECT, NOT ONLY `true` (W643, 2 Dec 2026). The vocabulary overlay
+  // drew every anchor at a flat 2.4 ft, 6.7 px on a 320 px phone, and the only map that uses
+  // it was the one diagram on Getting Started. The config rides INSIDE `labels` because
+  // build-diagrams.mjs passes `labels` through untouched and passes no other new key:
+  //   floor  true -> labels at LABEL_MIN (and zone names at max(2.8, LABEL_MIN)), two-line
+  //          wrapping, and `data-label-floor` on the root so global.css caps desktop width,
+  //          exactly as `labelFloor: true` does in playSvg;
+  //   only   anchor names to label (default: every anchor not in OMIT below);
+  //   at     { name: {x, y} } — draw that anchor's dot here instead (y mirrored for a sided
+  //          anchor). For an anchor whose owner gives it NO single spot (`boards` is the
+  //          whole perimeter), so a dot can be moved away from a neighbour it was confused with;
+  //   hints  { name: [dx, dy] } — replaces the built-in HINT for that anchor (dy mirrored),
+  //          or { name: { left: [dx, dy], right: [dx, dy] } }, NOT mirrored, where a sided
+  //          pair cannot be mirror images (text sits on its baseline, so a two-line label
+  //          above a dot and one below it are not the same distance from it);
+  //   size   overrides LABEL_MIN under `floor` (a map that must fit a label in a fixed gap);
+  //   zoneSize  the zone names' size under `floor`, where it must differ from `size` (bold
+  //          words that must fit inside their own region);
+  //   sideWords  false -> a sided anchor prints its plain name on both sides, no left/right;
+  //   plain  anchor names that print no side word even where `sideWords` is on (one name
+  //          whose side word would push its label onto ice it does not name);
+  //   wrap   anchor names whose label is ASKED to take two lines (playSvg's `labelWrap: true`);
+  //   dotless  anchor names drawn with NO dot, only a leader to the paint or wall, the way the
+  //          painted lines are: for a name that is a whole stretch, not a spot (the boards).
+  // `labels: true` reads as an empty config, so every SVG drawn with it is unchanged.
+  const LCFG = labels && typeof labels === 'object' ? labels : {};
+  const LFLOOR = LCFG.floor === true;
+  const LSIZE = LFLOOR ? (LCFG.size ?? LABEL_MIN) : 2.4;
   const { sheet: S, lines: L, faceoff: F } = RINK;
   // A diagram carries a one-line pointer to the notation, not a copy of it.
   //
@@ -1097,7 +1125,7 @@ export function rinkSvg(opts = {}) {
     if (z.label) {
       const c = z.points.reduce((a, q) => ({ x: a.x + q.x / z.points.length,
                                              y: a.y + q.y / z.points.length }), { x: 0, y: 0 });
-      const zs = 2.8;
+      const zs = LFLOOR ? Math.max(2.8, LCFG.zoneSize ?? LSIZE) : 2.8;
       // ⚠️ A ZONE LABEL IS CENTRED IN ITS POLYGON AND CAN BE WIDER THAN IT. The high
       // slot is 15 ft across (x 54 to 69) and "the high slot" renders about 20 ft at
       // this size, so two adjacent regions centred 14.5 ft apart printed straight
@@ -1139,8 +1167,11 @@ export function rinkSvg(opts = {}) {
     const PAINTED = new Set(['crease', 'neutral-dot', 'faceoff-dot', 'centre-ice',
                              'centre-point', 'blue-line', 'goal-line']);
     const entries = [];
-    for (const [name, p] of Object.entries(RINK.positions)) {
+    const only = LCFG.only ? new Set(LCFG.only) : null;
+    for (const [name, p0] of Object.entries(RINK.positions)) {
       if (name.startsWith('$') || OMIT.has(name)) continue;
+      if (only && !only.has(name)) continue;
+      const p = LCFG.at && LCFG.at[name] ? { ...p0, ...LCFG.at[name] } : p0;
       for (const side of (p.sided ? [1, -1] : [0])) {
         const x = p.x, y = p.sided ? p.y * side : p.y;
         if (half && x < -2) continue;
@@ -1186,7 +1217,9 @@ export function rinkSvg(opts = {}) {
           // rejected it silently — the hint mechanism refusing a bad placement, as intended.
           'goal-line': [2.5, -9],
         }[name];
-        const hint = HINT && (p.sided ? [HINT[0], HINT[1] * side] : HINT);
+        const H = LCFG.hints && name in LCFG.hints ? LCFG.hints[name] : HINT;
+        const hint = H && (Array.isArray(H) ? (p.sided ? [H[0], H[1] * side] : H)
+                                            : H[side > 0 ? 'left' : 'right']);
         // ⚠️ SIDES ARE NAMED IN THE ATTACKING FRAME, AND THAT IS THE MIRROR OF THE KEY
         // (owner decision, 20 Nov 2026, plan row W514). The renderer's +x is toward the
         // attacking end, so a player skating toward the net at the right has the TOP of
@@ -1196,11 +1229,13 @@ export function rinkSvg(opts = {}) {
         // `rink-map-end-zone`, the map getting_started.md tells beginners to "take the
         // names from". The anchor KEYS are not renamed (`point:right` is still +y — see the
         // header and rink.json's positions $comment); only the printed word follows the
-        // attacker. `labels: true` is used by that one map only; check before adding a
+        // attacker. `labels` is used by the two end-zone maps only (W643); check before adding a
         // labelled map drawn in a different frame.
         const sideWord = side > 0 ? 'left' : 'right';
-        entries.push({ name, text: p.sided ? `${sideWord} ${pretty}` : pretty,
-                       x, y, dot: !PAINTED.has(name), hint });
+        const sideOn = LCFG.sideWords !== false && !(LCFG.plain && LCFG.plain.includes(name));
+        entries.push({ name, text: p.sided && sideOn ? `${sideWord} ${pretty}` : pretty,
+                       x, y, dot: !PAINTED.has(name) && !(LCFG.dotless && LCFG.dotless.includes(name)), hint,
+                       ...(LFLOOR && LCFG.wrap && LCFG.wrap.includes(name) ? { wrap: true } : {}) });
       }
     }
     const paint = [[RINK.lines.centre_line_x, 'centre-ice'],
@@ -1217,8 +1252,8 @@ export function rinkSvg(opts = {}) {
       // width already guarantees — it simply need not hover half a foot off it.
       .map(([x, owner]) => ({ x, y: 0, w: 1, h: RINK.sheet.width, owner }));
     overlay = placeLabels(entries,
-      { size: 2.4, dot: 0.8, half, reserve: [...paint, ...zoneReserve], leaderMin: 2.5,
-        noCrossLeaders: true }).join('\n    ');
+      { size: LSIZE, dot: 0.8, half, reserve: [...paint, ...zoneReserve], leaderMin: 2.5,
+        noCrossLeaders: true, ...(LFLOOR ? { wrap: true } : {}) }).join('\n    ');
   }
 
   // Everything inside the ice is clipped to the boards, so a goal line drawn the
@@ -1254,7 +1289,7 @@ export function rinkSvg(opts = {}) {
     (_t ? `<title>${esc(_t)}</title>` : '') +
     (_d ? `<desc>${esc(_d)}</desc>` : '');
 
-  return hideLabels(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${width}" height="${height}"
+  return hideLabels(`<svg ${LFLOOR ? 'data-label-floor="" ' : ''}xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${width}" height="${height}"
      font-family="-apple-system, Helvetica Neue, Arial, sans-serif" role="img">
     ${a11y}<defs>${clip}</defs>
     ${boards}

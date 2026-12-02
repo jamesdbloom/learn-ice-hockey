@@ -1153,30 +1153,83 @@ const endZoneMarkings = {
 // line, how far the point is from the half-wall — is now measurable off the page
 // rather than asserted beside it.
 export const MAPS = [
+  // ⚠️ TWO MAPS, NOT ONE (W643, 2 Dec 2026). Until then this was ONE map carrying 21 word
+  // labels at the overlay's flat 2.4 ft: 6.7 px on a 320 px phone, on the only diagram on
+  // Getting Started, beside diagrams whose labels had all been raised to ~11 px (W640-W642).
+  // Raising 21 labels to the floor on one half sheet does not fit — a floored "right neutral
+  // dot" is 37 ft of reservation in a 24 ft gap — so the vocabulary is split, and each map
+  // is floored through `labels: { floor: true, … }` (see the ⚠️ at the top of rinkSvg).
+  //   1. the boards and the painted lines: point, half-wall, boards, blue line, goal line,
+  //      crease — with left/right in the attacking frame, which this map teaches;
+  //   2. the slot, the circles and the corners: high and low slot, top of circle, faceoff dot,
+  //      corner, plus the neutral-zone dots and centre ice behind the blue line. These print
+  //      no side word: the name is the same on both sides, and dropping it is what lets
+  //      "faceoff dot" fit inside its circle and "corner" between the circle and the goal line.
+  // ⚠️ TWO NAMES WERE DROPPED, AND BOTH ARE CORRECTIONS RATHER THAN SPACE-SAVING.
+  //   `bumper` named a ROLE as if it were a place. The §2 header comment above already says
+  //   it "name[s] no area in §5 at all"; language_and_glossary.md defines it as the middle
+  //   player of a 1-3-1 power play. A dot in the slot labelled "bumper" taught it as a spot.
+  //   `boards` is still labelled, but with NO DOT: it sat at (69, ±42.5), on the dasher four
+  //   feet from the half-wall dot at (69, ±38.5) — two names on one spot, in the picture meant
+  //   to keep the half-wall apart from everything else. §5 gives the boards no spot ("the
+  //   perimeter of the rink"), so it is drawn the way the painted lines are: words and a
+  //   leader to the wall, in the neutral-zone stretch where no other name sits. A dot of its
+  //   own between the point and the half-wall (tried first, W643) read as a third named
+  //   stretch of wall (W643 review).
+  // ⚠️ TWO DOTS ARE MOVED OFF THEIR rink.json ANCHORS ON MAP 1, AND ONLY HERE. rink.json's
+  // values are PLAYER CENTRES, chosen so a glyph does not draw through paint or the dasher.
+  // A vocabulary map draws no player, so its dot marks the PLACE:
+  //   half-wall (69, ±38.5) -> (69, ±42.5), ON the boards. At 38.5 the dot sat between the hash
+  //     marks four feet off the wall, beside a boards label that sat on it, so the picture
+  //     taught that the half-wall is not the boards — against §5's "the boards roughly level
+  //     with the faceoff dot" (W643 review, major).
+  //   point (25, ±20) -> (27, ±20), just inside the blue line rather than on it, under a
+  //     caption that says the point is not the line. rink.json's reasons for x 25 are a
+  //     glyph's width and a hundred anchors that would move; neither applies to one dot here,
+  //     and 2 ft claims no distance — it is the smallest step that puts the dot visibly
+  //     off the paint.
   {
     id: 'rink-map-end-zone',
-    title: 'End zone position vocabulary',
+    title: 'End zone names: the point, half-wall, boards and lines',
     kind: 'rink',
     owner: 'content/foundation/rink_map.md',
     half: true,
-    labels: true,
+    labels: {
+      floor: true,
+      only: ['point', 'half-wall', 'boards', 'blue-line', 'goal-line', 'crease'],
+      // `boards` unsided: ONE label for the whole wall (a sided anchor drew two).
+      at: { boards: { x: 12, sided: false }, 'half-wall': { y: 42.5 }, point: { x: 27 } },
+      dotless: ['boards'],
+      plain: ['half-wall'],
+      hints: {
+        // Inside the zone, beside the dot: §5 says the point is the area just INSIDE the blue
+        // line, so the words sit on that ice.
+        point: [11, -4.5],
+        // ⚠️ OUTSIDE THE CIRCLE, LEVEL WITH IT, AND WITH NO SIDE WORD (W643 re-review).
+        // Inside the circle, above its spot (W642's design, tried first), the words sat ~2 ft above
+        // the faceoff spot, nearer it than their own dot, where map 2 prints "faceoff dot".
+        // Along the boards as "left half wall" they lay over x 36-61, the wall between the
+        // point and the dot that §5 says is NOT the half-wall — and a reader reads words before
+        // dots. Without "left"/"right" (`plain`) the words are 9 characters, short enough to
+        // sit in the narrow gap between the boards and the faceoff circle, over x 47-66,
+        // mostly level with the circle and a few feet from their dot. The side is still
+        // taught by "left point" / "right point". Not mirrored: the lower label's reservation
+        // box (centred on the baseline) runs off the ice at the mirror of the upper slot, so
+        // the placer refuses it. [-14, 4] is accepted but its ascenders clear the circle's arc
+        // by 0.30 ft; [-15, 4.3] clears it by 0.56 ft and is taken (W643 round-3 review).
+        'half-wall': { left: [-10.5, -4.5], right: [-15, 4.3] },
+        // Down from the wall into the empty neutral-zone stretch, on a leader long enough to
+        // see (>= 3 ft): the label names the wall it points at, and nothing else is near.
+        boards: [0, -7],
+        // Off its own line: at this size HEAD's [8, -4] laid "blue" over the line by 0.9 ft.
+        'blue-line': [9.5, -4],
+        // Centred ON the goal line, above the net. HEAD's slot behind the goal is 9 ft deep
+        // and the floored words need 20; the line's own reserve exempts its own label.
+        'goal-line': [0, 8.5],
+        crease: [-10, 0],
+      },
+    },
     width: 1000,
-    // The owner's own polygons, copied from `theHighSlot` and `theLowSlot` above rather
-    // than re-derived — see the ⚠️ in rink.mjs on why copying is the correct move here.
-    // High slot: the tops of the circles in to the dots. Low slot: the dots in to the
-    // front of the crease, x 83 being the goal line less its 6 ft depth.
-    zones: [
-      // Staggered: the labels are wider than their own regions, so centring both on
-      // y 0 printed them through each other. One up, one down — see the ⚠️ in rink.mjs.
-      { points: [{ x: 54, y: 7 }, { x: 69, y: 7 }, { x: 69, y: -7 }, { x: 54, y: -7 }],
-        // Pushed left as well as up: centred, its box reached x 71.7 and denied
-        // `bumper` (anchor x 71) the only slot that keeps it off the lower circle's
-        // arc, which the owner reported as unreadable. The label is still inside its
-        // own region; the region is what carries the meaning, not the centring.
-        label: 'the high slot', labelDy: 3.6, labelDx: -5 },
-      { points: [{ x: 69, y: 7 }, { x: 83, y: 7 }, { x: 83, y: -7 }, { x: 69, y: -7 }],
-        label: 'the low slot', labelDy: -3.6 },
-    ],
     // ⚠️ THE ORIENTATION SENTENCE IS THE FIRST THING A LISTENER HEARS, AND IT MUST
     // MATCH `half: true`'s ACTUAL FRAME. `rinkSvg` builds a half viewBox of
     // `-2 -44.5 104 89` — its own parameter doc says "attacking half only, CENTRE LINE
@@ -1184,33 +1237,113 @@ export const MAPS = [
     // Against src/data/rink.json the centre red line is x 0, the blue line x 25, the
     // goal line x 89 and the end boards x 100, which puts the blue line 27 of 104 units
     // in: a quarter of the way across, not at the edge. The centre red line IS drawn
-    // (full width, 1 ft, PALETTE red) and `centre-ice` is one of the overlay labels, so
-    // naming it points at something the reader can see. This caption said "the blue line
-    // is at the left" and the prose in the pre-split rink_map_and_glossary file said the same; both
-    // were wrong, and this diagram is borrowed into getting_started.md, whose readers
-    // cannot tell a blue line from a red one by looking. `endZoneMarkings` above — the
-    // other `half: true` map in §2 — already words it correctly; keep the two together.
+    // (full width, 1 ft, PALETTE red), so naming it points at something the reader can see.
+    // This caption once said "the blue line is at the left" and the prose in the pre-split
+    // rink_map_and_glossary file said the same; both were wrong, and this diagram is
+    // borrowed into getting_started.md, whose readers cannot tell a blue line from a red one
+    // by looking. `endZoneMarkings` above — the other `half: true` map in §2 — words it the
+    // same way; keep all three together.
     // ⚠️ THE FRAME CLAUSE (W514, owner decision 20 Nov 2026). The overlay prints "left
-    // point", "right corner" and so on; until then it printed RIGHT across the top of the
-    // picture, which is the attacker's LEFT, under prose (§5 here, getting_started.md's
-    // "Take the names from it") that names sides as the attacker sees them. rinkSvg now
-    // prints the attacking frame; this clause says so, because a beginner reading a map
-    // assumes the viewer's own left and right otherwise. The net at the right is this
-    // picture's own frame — rink_map.md §5 says the zone runs "to the end boards at the
-    // right" — so the clause names nothing the picture does not show.
+    // point", "right half wall" and so on in the ATTACKING frame: the top of the picture is
+    // the attacker's left, as the corpus prose names sides. A beginner reading a map assumes
+    // the viewer's own left and right otherwise, so the clause says so. Only THIS map prints
+    // side words, so only this caption carries the clause. The net at the right is this
+    // picture's own frame — rink_map.md §5 says the zone runs "to the end boards at the right".
     caption:
-      'One end zone at twice the scale, labelled with the standard position vocabulary: ' +
-      'the point, half-wall, crease and corners, with the high and low slot shaded as ' +
-      'regions. Left and right are as the attacking team sees them, skating toward the ' +
-      'net on the right of the picture.',
+      'A close-up of one end zone, with the names along its boards and its painted ' +
+      'markings. On each side of the zone are two named places, the point and the ' +
+      'half-wall. The point is the ice just ' +
+      'inside the blue line, toward the boards — not the line itself. The half-wall is the ' +
+      'stretch of boards roughly level with the faceoff dot. The boards are the wall that ' +
+      'runs all the way round the rink. The painted markings named are the blue line, the goal ' +
+      'line and the crease. The labels say left and right as the attacking team sees them, ' +
+      'skating toward the net on the right of the picture.',
     describe:
-      'One half of the rink seen from above, from the centre red line at the ' +
-      'left to the end boards at the right, with the blue line about a quarter of the way ' +
-      'in: two faceoff circles, the net on the goal line with the crease in front of ' +
-      'it and the trapezoid behind. Most named areas — the point, the half-wall, the top ' +
-      'of the circle, the crease and the corners among them — are marked with a dot and a ' +
-      'plain-English label; the high slot and the low slot are shown instead as two ' +
-      'shaded regions in front of the net.',
+      'One half of the rink seen from above, from the centre red line at the left to the ' +
+      'end boards at the right, with the blue line about a quarter of the way in: two ' +
+      'faceoff circles, and the net on the goal line with the crease in front of it and the ' +
+      'trapezoid behind. On each side a grey dot just inside the blue line is labelled as ' +
+      'the point, "left point" at the top of the picture and "right point" at the bottom, ' +
+      'with the words on the ice beside the dot. On each side a grey dot on the side boards ' +
+      'level with the faceoff dot is labelled "half wall", the words just toward the blue ' +
+      'line from it, between the boards and the faceoff circle. A single ' +
+      'label, "boards", sits between ' +
+      'the centre red line and the blue line, with a short line up to the wall at the top ' +
+      'of the picture. The blue line, the goal line and the crease are labelled where they ' +
+      'are painted.',
+  },
+  {
+    id: 'rink-map-end-zone-slot-and-corners',
+    title: 'End zone names: the slot, circles and corners',
+    kind: 'rink',
+    owner: 'content/foundation/rink_map.md',
+    half: true,
+    labels: {
+      floor: true,
+      // ⚠️ 3.85, NOT LABEL_MIN's 3.95, AND IT IS A MEASUREMENT. "neutral dot" is eleven
+      // characters, 0.56 em each, so its box is 24.3 ft at 3.95 against the 24 ft between the
+      // centre red line's paint and the blue line's: no slot exists, and it cannot wrap
+      // ("dot" alone on line 2 is refused). At 3.85 it is 23.7 ft and fits. 3.85 ft is
+      // 10.8 px in a 291 px phone column against 11.06 px for every other diagram.
+      size: 3.85,
+      // ⚠️ AND THE TWO ZONE NAMES SMALLER STILL, 3.7 (10.4 px), SO THEY FIT INSIDE THEIR OWN
+      // REGIONS. Bold "high slot" is 15.8 ft of ink at 3.85 in a 15 ft region and "low slot"
+      // 14.4 in 14, so at 3.85 each started outside its own box (W643 review). A region name
+      // lying over the neighbouring region is the ambiguity this map exists to remove.
+      zoneSize: 3.7,
+      sideWords: false,
+      only: ['corner', 'faceoff-dot', 'top-of-circle', 'neutral-dot', 'centre-ice'],
+      wrap: ['top-of-circle'],
+      hints: {
+        // Inside the circle, between the spot and the slot, on a short leader.
+        'faceoff-dot': [0, -7],
+        // Two lines, right beside the dot, toward the blue line (W643 round-3 review). On one
+        // line, up and out on a leader, the words lay over x 30-50, ten feet from their dot
+        // and over the ice where map 1 prints "left point". Wrapped, a two-line block keeps a
+        // wider gap to other labels, so the hint is lifted 5 ft clear of "faceoff dot" (which
+        // keeps its [0, -7] slot) — and not mirrored, because the lower block hangs from its
+        // baseline and at the mirror its first line touched its own dot.
+        'top-of-circle': { left: [-8, 5], right: [-8, -7.5] },
+        // -4.5, not HEAD's -4: at the floor size the upper label's ascenders came within
+        // 0.2 ft of its own spot.
+        'neutral-dot': [-7.5, -4.5],
+      },
+    },
+    width: 1000,
+    // The owner's own polygons, copied from `theHighSlot` and `theLowSlot` above rather
+    // than re-derived — see the ⚠️ in rink.mjs on why copying is the correct move here.
+    // High slot: the tops of the circles in to the dots. Low slot: the dots in to the
+    // front of the crease, x 83 being the goal line less its 6 ft depth.
+    zones: [
+      // Staggered: the labels are nearly as wide as their own regions, so centring both on
+      // y 0 printed them through each other. One up, one down — see the ⚠️ in rink.mjs.
+      // "high slot" and "low slot", not "the …": at the floor size "the low slot" is
+      // 18 ft of ink in a 14 ft region and ran into the crease.
+      { points: [{ x: 54, y: 7 }, { x: 69, y: 7 }, { x: 69, y: -7 }, { x: 54, y: -7 }],
+        label: 'high slot', labelDy: 3.6 },
+      // Centred: at `zoneSize` 3.7 each name fits inside its own region.
+      { points: [{ x: 69, y: 7 }, { x: 83, y: 7 }, { x: 83, y: -7 }, { x: 69, y: -7 }],
+        label: 'low slot', labelDy: -3.6 },
+    ],
+    caption:
+      'The same end zone, with the names for the middle of the ice and the corners. The ' +
+      'high slot, nearer the blue line, and the low slot, nearer the net, are shaded in ' +
+      'front of the net, split at the level of the faceoff dots; neither is painted on the ' +
+      'ice. Also named are the faceoff dots, the corners, and the top of each circle — the ' +
+      'edge of the circle nearest the blue line. Just past the blue line, in the neutral ' +
+      'zone, are the two neutral-zone dots, and centre ice, the spot on the centre red ' +
+      'line. Each name is the same on both sides.',
+    describe:
+      'The same half of the rink, centre red line at the left and end boards at the right, ' +
+      'with the blue line about a quarter of the way in. Two shaded regions sit side by side ' +
+      'in front of the net, between the faceoff circles: the high slot, from the level of ' +
+      'the faceoff dots up to the tops of the circles, and the low slot, from the dots down ' +
+      'to the front of the crease. On each circle a grey dot on the edge nearest the blue ' +
+      'line is labelled "top of circle", and the spot in its middle "faceoff dot". A grey ' +
+      'dot outside each circle, near the goal line and the side boards, is labelled ' +
+      '"corner". ' +
+      'Between the blue line and the centre red line, the two red spots are labelled ' +
+      '"neutral dot", and the centre spot, on the centre red line, "centre ice".',
   },
 ];
 

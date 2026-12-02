@@ -403,11 +403,11 @@ A centre's shot hand decides which circle they are better in, and coaching staff
 
 ```facts
 Priority: Do not lose a defensive-zone draw cleanly — a tie-up is acceptable, a clean loss to their strong-side point is not
-Position: Boards-side winger on the outside hash mark; inside winger on the inside hash mark facing the slot; boards-side defenceman behind and outside that winger; slot defenceman in front of the goalie
+Position: Boards-side winger on the outside hash mark, boards-side defenceman just behind them on the same wall; inside winger on the inside hash mark facing the slot; slot defenceman in front of the goalie
 Action: On a clean win, pull to the boards-side defenceman to rim it out or hit the boards-side winger
 Action: On a clean loss, wingers release to the points on the drop; the centre covers their opponent, boards-side D takes the corner or half-wall, and the slot D holds the net front and blocks the lane
 Convention: This whole defensive-zone alignment is the house zone system, including who takes the corner and who holds the net front — under man-to-man each winger follows their man and those assignments change, so ask which your team plays
-Action: On a tie-up everyone jumps; the inside winger and the boards-side defenceman are usually closest
+Action: On a tie-up everyone jumps; the inside winger and the boards-side defenceman are usually the two who attack it
 Never: Pull the puck to the middle — a draw won into the slot is barely better than a loss
 Never: Take the contact with your back to anyone coming at you on a defensive-zone draw retrieval, and never duck. Skates parallel to the boards, forearm and hip to the wall, head up and chin off your chest
 ```
@@ -419,7 +419,7 @@ The highest-stakes alignment in hockey. It has to work on a win, a loss and a ti
 - **Centre** — in the dot. Your job is simple: **do not lose this cleanly.** A tie-up is acceptable; a clean loss to their strong-side point is not.
 - **Boards-side winger** — on the **outside hash mark**, nearer the boards. Usually the winger whose natural side matches the circle. You are the first breakout outlet on a win and the first man to the opposing point on a loss.
 - **Inside winger** — on the **inside hash mark**, facing the **slot** (the lane straight out from the net between the circles; the *high slot* runs from the dots up to the top of the circles, the *goalmouth* is the immediate net front). The harder job: on a loss you must reach the far point, and on a scramble you are the closest body to the slot, where most goals are scored from.
-- **Boards-side defenceman** — behind and outside the boards-side winger, near the hash marks, ready to retrieve anything pulled back to the wall or to get behind the net.
+- **Boards-side defenceman** — just behind the boards-side winger, a few feet nearer your own goal line and on the same wall, ready to retrieve anything pulled back to the wall or to get behind the net.
 - **Slot defenceman** — in front of the goalie, responsible for the net front and for blocking a point shot.
 
 **Common variation:** many teams set their defencemen on their **"off" sides** for own-end draws — the right-shot D on the left boards and vice versa — so a puck pulled to the wall arrives on the forehand and the breakout pass is a forehand pass. It costs a little in coverage and gains a lot on the exit. Ask which your team does.
@@ -447,7 +447,7 @@ The highest-stakes alignment in hockey. It has to work on a win, a loss and a ti
 
 **On a tie-up — the most common outcome, though that is a coaching estimate:**
 - **Everyone jumps.** A tied-up draw is a loose puck in a two-foot area with eight players around it, and it belongs to whoever moves first. Players wait to see what happens instead — in coaching experience the most under-coached moment in hockey.
-- The **inside winger** and the **boards-side defenceman** are usually the two closest bodies, and the two who should attack it.
+- The **inside winger** and the **boards-side defenceman** are usually the two who attack it — ask who your team sends.
 - **Call it.** "Loose!" from anyone with eyes on the puck. See [On-Ice Communication](../foundation/on_ice_communication.md).
 
 ### Offensive-zone draws
@@ -1067,11 +1067,11 @@ Rule: IIHF 81.4 adds a fourth, "a Player with a broken skate", which IIHF 82.1 d
 
 ### When the other centre keeps beating you
 
-Some nights one centre beats you clean every time. **The common answer is to go to the tie-up**: lift or press their stick with yours, over or under the blade, then play the puck — stick on stick only, never a hand on their stick or your stick on their hands. Tell your wingers before you line up that it is a tie-up draw, so the two nearest go on the drop. **The realistic alternative is to change the taker** — a centre who shoots the other way and takes the dots on their strong side, or a winger who reads this centre better. Ask your bench which comes first, and scout them from the bench meanwhile.
+Some nights one centre beats you clean every time. **The common answer is to go to the tie-up**: lift or press their stick with yours, over or under the blade, then play the puck — stick on stick only, never a hand on their stick or your stick on their hands. Tell your four teammates off the dot before you line up that it is a tie-up draw, so the two who chase a loose puck move the instant it drops. **The realistic alternative is to change the taker** — a centre who shoots the other way and takes the dots on their strong side, or a winger who reads this centre better. Ask your bench which comes first, and scout them from the bench meanwhile.
 
 ```facts
-Action: Go to the tie-up — lift or press their stick with yours, then play the puck, so their clean win becomes a scramble your four are already leaning into
-Action: Tell your wingers before you line up that it is a tie-up draw, so the two nearest bodies go on the drop
+Action: Go to the tie-up — lift or press their stick with yours, then play the puck, so their clean win becomes a scramble your four teammates off the dot are ready to jump on
+Action: Tell your four teammates off the dot before you line up that it is a tie-up draw, so the two who chase a loose puck move the instant it drops
 Options: Change the faceoff taker — a second centre who shoots the other way, on their strong side, or a winger who reads the opposing centre better; ask your bench which your team prefers
 Read: Scout them from the bench — most centres have one preferred draw and one strong side
 Never: Cheat back against a centre who cheats the drop — hold your timing; under the NHL, IIHF and PWHL a premature move is a violation on either centre, and Hockey Canada names it as one
@@ -1306,7 +1306,7 @@ Under NHL and IIHF Rule 87.1 (PWHL 89.1) there is **no timeout after a faceoff v
 
 - **Chasing your faceoff percentage instead of the important draws.** Prepare the draws that decide something — your own end, the kill, a late lead. Across 2015-16 to 2025-26, a team's faceoff percentage explains only about 6% of the variation in its points percentage (computed for this document from NHL official statistics; a team-level figure).
 - **Standing still after the draw.** Move on the drop. In your own end the wingers go to the points on a loss and to the wall **between the hash marks and the goal line** on a win, not thirty feet up it. Most faceoff goals against come from the four players off the dot, not the centre.
-- **Waiting to see what happens on a tie-up.** Attack it: the two nearest bodies go — in your own end usually the inside winger and the boards-side defenceman — and one of them calls "Loose!"
+- **Waiting to see what happens on a tie-up.** Attack it: two bodies go on the drop — in your own end usually the inside winger and the boards-side defenceman — and one of them calls "Loose!"
 - **Chasing the puck to the point after a lost defensive-zone draw.** Hold the net front and the shooting lane; in the zone system assumed here, your winger has the point. **Under man-to-man the assignments differ**, so ask your bench.
 - **Winning a defensive-zone draw into the middle of the ice.** Win it to the boards. On your weak side your backhand pull sends it into your slot, so learn the forehand pull, flip your hands, or put a centre who shoots the other way on that dot.
 - **Rimming it halfway.** Rim it hard enough to reach your winger, or tight enough that your goalie can legally stop it behind the net. A hard rim is past the forecheckers before they move; one that dies in your corner sends a defenceman to fetch it under pressure.
@@ -1377,9 +1377,10 @@ document, that is named too.*
    has no single answer — say what the versions are, what decides which is
    yours, and when the decision has to have been made. *(§Defensive-zone draws)*
 
-6. Most draws end in neither a win nor a loss. What is supposed to happen then,
-   who are the two players nearest the puck, and what is the most common thing
-   players do instead? *(§Defensive-zone draws, §Common Mistakes)*
+6. A draw most often ends in neither a clean win nor a clean loss — a coaching
+   estimate. What is supposed to happen then, which two players usually attack
+   the puck in your own end, and what is the most common thing players do
+   instead? *(§Defensive-zone draws, §Common Mistakes)*
 
 7. You win a defensive-zone draw back to your boards-side defenceman and the
    rim dies in the corner, so they have to go and fetch it. Say why the pressure
@@ -1402,7 +1403,7 @@ document, that is named too.*
 4. **Send the skate at the puck, never the man; go round the other centre, not through them.** ⚠️ **Kicking or trying to kick the man ends your game in five of six books, and can under the IIHF;** **under USA Hockey a non-kicking push-off is a major and game misconduct.** Under the IIHF, never win the draw with a skate.
 5. **On your weak side in your own end, do not pull to your backhand — it sends the puck into your slot.** Use the forehand pull, flip your hands, or let a centre who shoots the other way take that dot. **Then rim it hard enough to reach your winger, or tight enough for your goalie to stop it legally.**
 6. **Fetching a puck won to the boards, never turn your back to anyone coming at you and never duck:** skates parallel to the boards, forearm and hip to the wall, head up, chin off your chest. As the forechecker, ⚠️ **never hit a player turned toward the wall, and hit no one until you know your game allows checking.**
-7. **On an own-end draw, the four of you off the dot move on the drop, to fixed places.** Commonly the wingers take the points on a loss and the wall between the hash marks and the goal line on a win, the slot defenceman holds the net front, and the two nearest attack a tie-up. Ask your bench.
+7. **On an own-end draw, the four of you off the dot move on the drop, to fixed places.** Commonly the wingers take the points on a loss and the wall between the hash marks and the goal line on a win, the slot defenceman holds the net front, and two of you attack a tie-up. Ask your bench.
 8. **On an offensive-zone draw, win it back to a shooter whose feet are already set, and know what you do if you lose it.** Commonly — ask your bench — the strong-side defenceman shoots and the inside winger drives the net, staying off the goalie. Lose it cleanly and the wingers pressure at once.
 9. **Keep the playbook small enough that the whole line can run it.** Two or three plays per zone, called in one word and acknowledged by everyone, each with a failure branch. When the call is confused or a replacement is in the dot, tie up in your own end and take the point shot in theirs.
 10. **When they ice the puck, win the draw and attack before they breathe.** Under the NHL, IIHF and PWHL books they can neither change nor take a time-out; under other books, check. Where you pick the dot, take your centre's strong side. **When you iced it, get the puck out at the first chance.**

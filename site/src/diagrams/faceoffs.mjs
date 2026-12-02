@@ -89,13 +89,21 @@ const D_CENTRE   = { at: DOT, dx: STICK };                    // (73.2, 22)
 // outside the hash-mark gate and the circle these two wingers actually stand.
 const D_BOARDS_W = { at: DOT, dx: GATE, dy: HASH };           // (74.69, 38.97)
 const D_INSIDE_W = { at: DOT, dx: GATE, dy: -HASH };          // (74.69, 5.03)
-// "Behind and outside the boards-side winger, near the hash marks, ready to
-// retrieve anything pulled back to the wall or to get behind the net." Behind is
-// toward his own goal line (+x), and he is: 5.31 ft nearer it than the winger.
+// "Just behind the boards-side winger, a few feet nearer your own goal line and on the
+// same wall, ready to retrieve anything pulled back to the wall or to get behind the
+// net." Behind is toward his own goal line (+x), and he is: 5.31 ft nearer it than the
+// winger. On the same wall: his ink reaches the boards' inner edge (0.08 ft clear, below).
 //
-// OUTSIDE IS NOT DRAWN, AND CANNOT BE AT THIS SCALE. Outside is toward the boards
-// (+y), and at y 37 this defenceman is already 1.97 ft INSIDE his winger; there is no
-// room outboard of the winger to put him in.
+// W643 (2 Dec 2026): THE SECTION USED TO SAY "BEHIND AND OUTSIDE", and that spot does not
+// exist on a rink. The winger stands at the outer hash marks, about 3.5 ft off the boards,
+// so there is no ice outboard of him for a defenceman to stand on; the caption carried
+// "nearer the boards than their winger, which there is no room to draw" as the disclosure.
+// The prose now says "just behind ... on the same wall", the spot this glyph already
+// drew, and the caption says the same. He is still drawn 1.97 ft further off the boards
+// than his winger (y 37 against 38.97): the corner arc and his own triangle forbid more,
+// and "on the same wall" stays true because his ink touches it. Moving him net-ward of
+// x 80 to get nearer the boards is not available either: at x 79 the arc allows y 37.36
+// at most and his base vertex then overlaps the winger's ring.
 //
 // The numbers, since two previous notes here got them wrong. `pos: 'D'` draws a
 // TRIANGLE whatever team he is on — shape carries the position — whose apex reaches
@@ -124,10 +132,10 @@ const D_INSIDE_W = { at: DOT, dx: GATE, dy: -HASH };          // (74.69, 5.03)
 // 37 + 3.6. The 41.0 above is that vertex plus the 0.4 of stroke the round join carries;
 // the path data does not change when the join does.
 //
-// The caption says the defenceman "stands nearer the boards than their winger, which there is
-// no room to draw": faceoffs.md's own instruction is "behind and outside", the picture delivers
-// the "behind" and cannot deliver the "outside", and the `describe` below therefore states only
-// what is drawn.
+// The caption says the defenceman "stands just behind the boards-side winger, nearer your
+// own goal line and on the same wall" — faceoffs.md's instruction, and what is drawn — and
+// the `describe` says "about five feet nearer the goal line than their winger, close to the
+// same wall". All three now name one spot (W643).
 const D_WALL_D   = { at: DOT, dx: 11, dy: 15 };               // (80, 37)
 // "In the slot in front of the goalie, responsible for the net front and for
 // blocking a point shot." A foot and a half net-ward of the named slot position,
@@ -280,15 +288,17 @@ const dzoneAlignment = {
     // test found the W304/W321 reasons still hold: how_to_watch_hockey.md sends the reader to this
     // caption for the circle-line split; game_management.md, defender.md and faceoffs.md voice no
     // contact or circle-line rule beside the marker). The coaching-choice sentence now comes before
-    // the drawing disclosure, so the tactic leads. "as well as behind" dropped: the picture already
-    // draws the defenceman behind, and only the nearer-the-boards half is undrawn (drawn y 37 against
-    // the winger's 38.97). "really" dropped: "which there is no room to draw" already says it is
-    // undrawn. "the NHL, the IIHF and the PWHL" -> "the NHL, IIHF and PWHL" as in the contact
-    // sentence; "and" before USA Hockey dropped.
+    // the boards-side defenceman sentence, so the tactic leads. "the NHL, the IIHF and the PWHL" ->
+    // "the NHL, IIHF and PWHL" as in the contact sentence; "and" before USA Hockey dropped.
+    // W643 (2 Dec 2026): the defenceman sentence read "stands nearer the boards than their winger,
+    // which there is no room to draw" — a disclosure for an instruction ("behind and outside") that
+    // asked for a spot the rink does not have. faceoffs.md now says "just behind ... on the same
+    // wall", which is what is drawn, so the sentence names him (he carries no label, W642) and
+    // says where he stands, with nothing left undrawn to disclose.
     'A defensive-zone draw frozen before the drop, at the right-hand circle. Where everyone ' +
     'stands is a coaching choice, not a rule: this alignment goes with a low zone collapse, so ' +
-    'find out what your team runs. The boards-side defenceman stands nearer the boards ' +
-    'than their winger, which there is no room to draw. The shaded circle ' +
+    'find out what your team runs. The boards-side defenceman stands just behind the ' +
+    'boards-side winger, nearer your own goal line and on the same wall. The shaded circle ' +
     // ✂️ TRIMMED 12 November 2026, W304: 1,356 -> 1,259 chars. CUT: ": everyone except the two
     // taking the draw keeps both skates outside the circle and the hash marks". It is not a host
     // cut: the same caption states it at a fuller tier later, in the ⚠️ sentence that closes it (skates
@@ -311,7 +321,7 @@ const dzoneAlignment = {
     // - Book split: faceoff-dzone-alignment-other-circle's ⚠️ sentence points at it ("the diagram
     //   above carries that split"), and how_to_watch_hockey.md (016) sends the reader to this caption
     //   for it.
-    // - The boards-side defenceman disclosure is about this drawing and stays with it.
+    // - The boards-side defenceman sentence names an unlabelled glyph in this drawing and stays with it.
     'is the rule. ' +
     // 8 November 2026: "Touching the line is not safe in every book." cut -- it announced the
     // sentence that follows, which states the same split book by book. Nothing else could go: of
@@ -428,9 +438,9 @@ const dzoneAlignment = {
     // beside him except toward the centre, and every slot the placer accepts there sat nearer
     // the C's glyph than his (0.8 ft against 15.8 on the first render). A slot between him and
     // the C far enough out to show a leader is nearer the C; one close enough to need none must
-    // beat every other player by 2 ft, and his own winger, 1.97 ft further up the same boards,
-    // is never that much further away. The caption names him ("The boards-side defenceman stands nearer the boards
-    // than their winger") and so does the describe.
+    // beat every other player by 2 ft, and his own winger, 1.97 ft nearer the boards and 5.31 ft
+    // further up them, is never that much further away. The caption names him ("The boards-side defenceman stands just
+    // behind the boards-side winger, nearer your own goal line and on the same wall") and so does the describe.
     { id: 'D', pos: 'D', at: D_WALL_D },
     { id: 'D', pos: 'D', at: D_SLOT_D,   label: 'slot D', labelHint: [-2.5, -6.5] },
     { id: 'G', pos: 'G', at: D_GOALIE },
@@ -588,8 +598,8 @@ const dzoneTieUp = {
     'A defensive-zone draw on a tie-up, which is the most likely of the three outcomes — a ' +
     'coaching estimate rather than a counted figure. A tied-up draw is a loose puck in a two-foot ' +
     'area with eight players around it, and it belongs to whoever moves first. The two arrows are the' +
-    ' inside winger and the boards-side defenceman, usually the two closest bodies in this alignment ' +
-    '— which is a coaching default rather than a rule, so which two are nearest depends on what your ' +
+    ' inside winger and the boards-side defenceman, the two this alignment usually sends at it ' +
+    '— which is a coaching default rather than a rule, so which two go depends on what your ' +
     'team actually runs. Whoever has eyes on the puck calls it: "Loose!"',
 
   describe:
@@ -599,18 +609,23 @@ const dzoneTieUp = {
     'and the boards-side defenceman comes down from the wall toward it. Both finish short of the ' +
     'two centres rather than on them. The boards-side winger, the slot defenceman and the ' +
     'goalie hold their positions in the picture; the instruction is that ' +
-    'everyone jumps on a tied-up puck, and the two drawn are the two nearest to it.',
+    // W643 (2 Dec 2026): this read "the two drawn are the two nearest to it", and the caption
+    // "usually the two closest bodies in this alignment". Measured from the dot (69, 22): inside
+    // winger 17.90 ft, boards-side winger 17.90 ft, boards-side D 18.60 ft — the undrawn winger is
+    // nearer than the drawn D. Both now say who the alignment SENDS, which is the coaching claim.
+    'everyone jumps on a tied-up puck, and the two drawn are the two this alignment usually sends at it.',
 
   players: [
     { id: 'C', pos: 'F', at: D_CENTRE },
     { id: 'W', pos: 'F', at: D_BOARDS_W },
-    // NO LABELS ON THE TWO NEAREST BODIES (W638, 1 Dec 2026). The D's "nearest body" was drawn
+    // NO LABELS ON THE TWO ARROWED PLAYERS (W638, 1 Dec 2026; heading reworded W643, because the
+    // boards-side D is not one of the two nearest — see the describe). The D's "nearest body" was drawn
     // at (87.41, 20.75), 16 ft from the D at (80, 37) and nearer the C than the D, so it read as
     // the centre's. A 1 ft hint grid (W404), a route-owner skip (W405, rejected) and a shortened
     // "nearest" all failed: the only slot that reads as the D's crosses the goal line and the
     // circle. The W's label alone would say only the winger jumps, so both go. The caption
-    // names both arrows ("the inside winger and the boards-side defenceman, usually the two
-    // closest bodies"), and the describe does too.
+    // names both arrows ("the inside winger and the boards-side defenceman, the two this alignment
+    // usually sends at it"), and the describe does too.
     { id: 'W', pos: 'F', at: D_INSIDE_W },
     { id: 'D', pos: 'D', at: D_WALL_D },
     { id: 'D', pos: 'D', at: D_SLOT_D },
