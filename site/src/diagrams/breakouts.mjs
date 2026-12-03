@@ -196,7 +196,12 @@ const up = {
     // this read ("the forecheck has committed behind the net"). It is shorter, so it no
     // longer runs along the arc, but the circle's bottom arc still cuts through "mitt" (a
     // crossing the checker rates mild). The glyph's position shows "behind".
-    { id: 'F1', pos: 'F', team: 'opp', at: { at: 'behind-net::far', dy: 8 }, label: 'committed' },
+    // W645 (3 Dec 2026): label REMOVED. The only slot the placer would give "committed" was to
+    // F1's right, 1.3 ft under C's glyph, so by drawn ink the word sat nearer C than F1 and read
+    // as the bail-out's. No hint within 14 ft of F1 was accepted: the goaltender, C and "the
+    // bail-out" box it in, and the end boards are behind it. The caption already says it: "the
+    // read drawn here is the first forechecker committed behind the net".
+    { id: 'F1', pos: 'F', team: 'opp', at: { at: 'behind-net::far', dy: 8 } },
   ],
 
   routes: [
@@ -800,7 +805,11 @@ const stretch = {
 
   players: [
     { id: 'G',  pos: 'G', at: GOALIE },
-    { id: 'D1', pos: 'D', at: STRETCH_D1, label: 'looks up first' },
+    // W645 (3 Dec 2026): was "looks up first", which no hint could move off the opposition F3: the
+    // placer accepted only the one slot between D1 and F3, where the words were 4.7 ft from F3's
+    // ink and 10.3 from D1's and read as the forechecker's. "head up" is the section's own
+    // instruction ("Head up before you handle the puck"), short enough to sit just under D1.
+    { id: 'D1', pos: 'D', at: STRETCH_D1, label: 'head up', labelHint: [-2, -10] },
     { id: 'W2', pos: 'F', at: STRETCH_W2, label: 'waiting up ice' },
 
     // "the opposition has committed all three forwards deep on the forecheck and

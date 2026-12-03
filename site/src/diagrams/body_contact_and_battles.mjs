@@ -424,6 +424,12 @@ const netFrontWalkOut = {
     // W642 (1 Dec 2026), labelFloor: the zone label grows to 3.95 ft and is ~19.4 ft wide in
     // bold. At the old offset (3.85, 5.5) it ran from A1's glyph into the end boards. (3.0, 8.5)
     // lifts it above A1's shoulder, clear of him, inside the boards and under the trapezoid line.
+    // W645 (3 Dec 2026): KEPT. Measured to real ink (check_diagram_labels.py), these letters reach
+    // ~0.4 ft into A1's body and ~0.3 ft past the end boards. Every slot clear of both was worse
+    // to read: at labelDy 9 to 11.75 the trapezoid line runs ALONG "frame" (check_label_paint
+    // severe), and at (2.0, 12.25), clear in both tools, the site review found the words read as
+    // a free-floating zone word stacked under "has the spot" rather than as the band's label.
+    // Below the band they land on "holds the inside". Readable beat clean.
     { points: NF_BAND, label: 'goal frame', danger: true, fill: 'rgba(200,16,46,0.28)',
       labelDx: 3.0, labelDy: 8.5 },
   ],
@@ -1685,7 +1691,10 @@ const shotBlockGetClose = {
   // THE LANE. A two-point unfilled zone, so the renderer draws a faint dashed line rather
   // than a shaded region. Both ends are named positions plus offsets.
   zones: [
-    { points: [SB_PUCK, SB_LANE_END], label: 'the shot lane', fill: 'none' },
+    // W645 (3 Dec 2026): at the lane's midpoint the floored bold "t" grazed F's outline, and a
+    // zone label touching a glyph can read as that player's role label. 1.6 ft along the lane
+    // leaves ~1.3 ft of clear ice between "the" and F's body.
+    { points: [SB_PUCK, SB_LANE_END], label: 'the shot lane', fill: 'none', labelDx: 1.6 },
   ],
 
   players: [

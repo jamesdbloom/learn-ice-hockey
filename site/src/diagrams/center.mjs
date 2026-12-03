@@ -380,7 +380,11 @@ const neutralZoneOutside = {
     { id: 'G',  pos: 'G', at: { at: 'crease::far', dx: 1 } },                    // (-85, 0)
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },           // (85, 0)
 
-    { id: 'C',  pos: 'F', at: C_NZ, label: 'the middle is closing' },            // (-4, 2)
+    // labelHint (W645, 3 Dec 2026): level with C, out to the left on a leader. The placer's slot
+    // was below C and ran under the lower opposition F (1.3 ft from his ink, 13.3 from C's), so
+    // the words read as the checker's. At [-34, 0] C is nearest by 11.7 ft; nearer hints overlap
+    // C's own box (the label is ~46 ft wide at this size), and the words cross the blue line.
+    { id: 'C',  pos: 'F', at: C_NZ, label: 'the middle is closing', labelHint: [-34, 0] }, // (-4, 2)
     // ⚠️ THESE TWO COMMENTS READ "(18, 33)" AND "(10, -33)" AND BOTH WERE STALE — the
     // constants above resolved to (26, 34) and (12, -33). The first one is the comment a
     // reviewer checking the blue-line question would have checked the coordinate against,

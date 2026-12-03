@@ -552,7 +552,12 @@ const hardRim = {
     { id: 'D', team: 'opp', pos: 'D', at: { at: 'high-slot', dx: 4, dy: -12 },        // (73, -12)
       label: 'the partner, has to rotate', labelHint: [-18, -4.5] },
 
-    { id: 'F', pos: 'F', at: RIM_CARRIER, label: 'rims it, low and hard', labelHint: [-16, -9] },
+    // labelHint (W645, 3 Dec 2026): [-16, -9] put the two lines below-left of the carrier and
+    // level with the stepping-up D, with no leader: by drawn ink the label was 0.59 ft nearer the
+    // carrier than the D, so nothing but proximity tied it home. [-18, -5] lifts it level with the
+    // carrier, to his left: the D is then the further glyph by more than 3 ft. Every hint from
+    // [-17..-19, -3..-7] scores clean; this one is the middle of that patch.
+    { id: 'F', pos: 'F', at: RIM_CARRIER, label: 'rims it, low and hard', labelHint: [-18, -5] },
     { id: 'F', pos: 'F', at: { at: 'boards:left', dx: -18, dy: 6 },                   // (51, -36.5)
       label: 'coming down the far wall', labelHint: [-18, 1.5], labelWrap: true },
   ],
@@ -874,7 +879,15 @@ const flipOverTrap = {
     // [-9, 12] to [-9, 17.5], whose words cleared the blue line but sat on the neutral-zone
     // dot, inside "the" (faceoff-dot census, 27 Oct 2026).
     { id: 'F', pos: 'F', at: FLIP_CARRIER, label: 'no route along the ice', labelHint: [-9, 17.5] },
-    { id: 'F', pos: 'F', at: FLIP_RUNNER, label: 'running underneath it' },
+    // No label (W645, 3 Dec 2026). "running underneath it" had no slot near this runner: the
+    // flip's own line and both runner routes reserve the ice around him. The only hints the
+    // placer accepted for the full words were on the top edge of the sheet; "runs under it" and
+    // a forced two-line wrap had none within 16 ft. The
+    // placer parked it at the top of the sheet on a 30 ft leader, 4.7 ft from the opposition
+    // forward at (0, 30), where it read as his. The route already draws the run; zone_entries.md
+    // says "run underneath it" in the bullet directly below the marker and in its facts block,
+    // and the describe names both forwards skating toward the landing area.
+    { id: 'F', pos: 'F', at: FLIP_RUNNER },
     { id: 'F', pos: 'F', at: FLIP_SUPPORT },
   ],
 

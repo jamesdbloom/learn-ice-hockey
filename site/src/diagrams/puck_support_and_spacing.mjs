@@ -516,7 +516,12 @@ const supportAngles = {
     'stopping short of the receiver, at clearly different angles. No opposition players are drawn.',
 
   players: [
-    { id: 'C',  pos: 'F', at: NZ_CARRIER,                                label: 'puck carrier' },
+    // labelHint (W645, 3 Dec 2026): unhinted, "puck carrier" sat 15 ft straight above C with its
+    // leader running up the red line, where it vanished, and by drawn ink the words were nearer
+    // S3 (5.8 ft) than C (11.7 ft). Up and to the left the leader shows and C is nearest by 2.6 ft.
+    // It also frees the top-right slot for S3's label, which the placer then takes clear of C
+    // (its left end had sat 3.2 ft from C's ink, nearer C than S3).
+    { id: 'C',  pos: 'F', at: NZ_CARRIER,                                label: 'puck carrier', labelHint: [-12, 12] },
     // NOT `neutral-zone-mid:far`. `resolve()` splits a location on ':' into
     // base, side, end — so ':far' is only read as the end when a side is present
     // ('corner:right:far'). On an unsided position it lands in the `side` slot

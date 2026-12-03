@@ -745,7 +745,10 @@ const regroup = {
     { id: 'G', team: 'opp', pos: 'G', at: THEIR_G },
 
     { id: 'G', pos: 'G', at: OUR_G },
-    { id: 'D1', pos: 'D', at: R_D1, label: 'hips open up the ice' },
+    // W645 labelHint: centred above D1 the words ended over the "close — short outlet" forward,
+    // 4.7 ft from his ink and nearer him than D1. Up-left they end above D1, and the placer then
+    // puts "close — short outlet" directly above its own forward instead of beside the opponent.
+    { id: 'D1', pos: 'D', at: R_D1, label: 'hips open up the ice', labelHint: [-18, 16] },
     { id: 'D2', pos: 'D', at: R_D2, label: 'the new point of attack' },
     // The three forwards are not numbered. The section's own language note says
     // F1, F2 and F3 are set by order of arrival at the puck, and on a regroup
@@ -904,7 +907,10 @@ const hinge = {
 
     { id: 'G', pos: 'G', at: OUR_G },
     { id: 'D1', pos: 'D', at: H_D1, label: 'sinks into mid-ice' },
-    { id: 'D2', pos: 'D', at: H_D2, label: 'carries up, finds nothing' },
+    // W645 labelHint: centred under D2 the words ran right under the "committed" opponent, whose
+    // ink they reached within 0.24 ft (check_diagram_labels.py, NEARER him than D2). Down-left
+    // they end under D2 and clear him by 7.6 ft, the owner nearer by 2.3 ft.
+    { id: 'D2', pos: 'D', at: H_D2, label: 'carries up, finds nothing', labelHint: [-22, -11] },
     // ONE forward, and only because the section gives him a job: he is the "far
     // forward" the second opponent is covering, which is why the partner "finds
     // that everything is covered". The centre and the third forward are NOT drawn.
@@ -1133,6 +1139,9 @@ const backOffAtTheLine = {
         { at: 'neutral-dot:left:far', dx: -5 },    // (-25, -22)
       ],
       label: 'the middle',
+      // W645: at the centroid the backward-skating route's arches touched the "t". 4 ft lower
+      // clears them; still inside the band and clear of every glyph.
+      labelDy: -4,
     },
   ],
 

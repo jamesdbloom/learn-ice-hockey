@@ -295,7 +295,12 @@ const dzoneAlignment = {
     // asked for a spot the rink does not have. faceoffs.md now says "just behind ... on the same
     // wall", which is what is drawn, so the sentence names him (he carries no label, W642) and
     // says where he stands, with nothing left undrawn to disclose.
-    'A defensive-zone draw frozen before the drop, at the right-hand circle. Where everyone ' +
+    // W-frame (owner ruling, 3 Dec 2026): "as the defending team sees it" added. rink_map.md hosts
+    // this beside rink-map-end-zone, whose caption says its labels are left and right "as the
+    // attacking team sees them" — and this circle (DOT = faceoff-dot:right, +y, the TOP) is the
+    // ATTACKER's left. Facing up ice from the net at the right, the top is the DEFENDER's right.
+    // Same construction as that caption, so a reader hearing both meets both frames named.
+    'A defensive-zone draw frozen before the drop, at the right-hand circle as the defending team sees it. Where everyone ' +
     'stands is a coaching choice, not a rule: this alignment goes with a low zone collapse, so ' +
     'find out what your team runs. The boards-side defenceman stands just behind the ' +
     'boards-side winger, nearer your own goal line and on the same wall. The shaded circle ' +
@@ -787,7 +792,13 @@ const goaliePulled = {
     // "The extra attacker usually goes to the net front or the high slot." Net
     // front, offset off the middle so the glyph clears the goaltender's — a sixth
     // attacker standing on the goalie is not what "net front" means.
-    { id: 'F',  pos: 'F', at: { at: 'net-front', dx: -4, dy: 4.5 }, label: 'extra attacker' },
+    // W645 (3 Dec 2026): "extra attacker" label REMOVED. At the full-sheet size it is ~33 ft
+    // wide and no slot beside this F reads as his: the placer's slot sat directly under the
+    // C pair (2.7 ft from the C's ink, 4.8 from the F's), hints above F still ran under the C
+    // or lost the leader so it read as the opposing centre's, and left/below are the W and
+    // the crease. The caption ("The extra attacker is drawn at the net front") and describe
+    // carry it, and this is the only F on the sheet. Do not re-add without a slot that wins.
+    { id: 'F',  pos: 'F', at: { at: 'net-front', dx: -4, dy: 4.5 } },
     // "Both defencemen are at the points."
     { id: 'D',  pos: 'D', at: 'point:right' },
     { id: 'D',  pos: 'D', at: 'point:left' },

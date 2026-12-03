@@ -767,10 +767,16 @@ const ppWalkDown = {
 // to two lines above and right of him; it is still nearer the goalie's glyph than his, as at HEAD
 // (one line, right of him) -- no slot clears both the goalie and the two low D at this size, and
 // 'net front' is the describe's own phrase, so it is not reworded.
+// W645 (3 Dec 2026): N's 'net front' REMOVED. Measured to drawn ink, "net" sat 1.01 ft nearer the
+// strong-side D's triangle than N, level with that D -- and defender.md, which hosts this picture,
+// tells its reader the two low D "own the net front", so the misreading is the one a defender is
+// primed for. No slot reads as N's: a hint search of dx -15..15, dy -12..12 ft (1 ft steps,
+// wrapped, one line, and the shorter "screen") had every hint refused -- even the placer's own
+// fallback slot fails its "nearer strong side, low's anchor" test -- and the only slots nearer N
+// overlap the goalie's reserve. The describe still says "one at the net front".
 const PK_BOX_OPP_LABELS = {
   P: { label: 'point' },
   H: { label: 'half-wall', labelHint: [-15, 0] },
-  N: { label: 'net front' },
   B: { label: 'uncovered', labelHint: [-16, -1] },
 };
 
@@ -901,7 +907,10 @@ const pkDiamond = {
     // dot is a landmark). Level with the dot the words covered it, below him the circle's arc ran
     // along them, and at dy 12 they read as the half-wall man's. labelWrap: false keeps it one line,
     // like the lower M's.
-    { id: 'M', pos: 'F', at: { at: 'faceoff-dot:right', dx: -2, dy: -8 }, label: 'wall and bumper', labelHint: [0, 11], labelWrap: false },
+    // W645 (3 Dec 2026): dy 11 -> 10. Measured to drawn ink, dy 11 left the words' near end 0.40 ft
+    // nearer the half-wall man's glyph than M's; at dy 10 M is nearer by 1.60 ft and the words still
+    // clear the faceoff dot (no knockout). Further left at dy 7-9 knocks the dot out.
+    { id: 'M', pos: 'F', at: { at: 'faceoff-dot:right', dx: -2, dy: -8 }, label: 'wall and bumper', labelHint: [0, 10], labelWrap: false },
     // labelHint: below the dot. The unhinted slot put the words across the faceoff dot (label
     // audit, 3 Nov 2026). The label above mirrors it (W641).
     { id: 'M', pos: 'D', at: { at: 'faceoff-dot:left', dx: -2, dy: 8 },   label: 'wall and bumper', labelHint: [0, -12.5] },

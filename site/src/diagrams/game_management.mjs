@@ -805,6 +805,10 @@ const delayedPenalty = {
       label: 'no goalie',
       fill: 'none',
       stroke: 'none',
+      // W645 (3 Dec 2026): at the bare mean (86, 0) the floored bold label reaches x ~94 and
+      // the behind-the-net pass route ran through its "e". 1.2 ft left gives ~1 ft of clear ice
+      // to the route and still centres the words on the crease (x 83 to 89).
+      labelDx: -1.2,
       points: [
         { at: 'goal-line', dy: 4 },      // (89,  4)
         { at: 'crease', dx: -1.5, dy: 4 },   // (84.5,  4)

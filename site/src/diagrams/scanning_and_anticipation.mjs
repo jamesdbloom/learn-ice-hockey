@@ -262,13 +262,18 @@ const wallReception = {
     // the net and the G fill the ground round him. He is the only teammate behind the net and
     // the pass starts at him, which the caption's "the retriever" and the describe rely on.
     { id: 'D', pos: 'D', at: D1_RETRIEVE },
-    // NO HINT (W642, 1 Dec 2026, labelFloor). He is fenced in by the closing forechecker on his
+    // SUPERSEDED BY W645 BELOW. W642 (1 Dec 2026, labelFloor), for the old label: he is fenced in by the closing forechecker on his
     // left, the pass on his right and S below, so no slot reads as his by nearness: a full grid
     // of hints, one and two lines, found none, and the old [-4, -14] is refused at the floor size.
     // The placer's slot is under him on a leader, above the faceoff dot (which the describe uses
     // as a landmark and stays fully visible), and nearer S than R (box-to-glyph 4.7 ft against
     // 9.3), as at HEAD (5.3 against 9.1). The leader and the pass arriving at him carry it.
-    { id: 'R', pos: 'F', at: D1_YOU, label: 'you, receiving' },
+    // W645 (3 Dec 2026): SHORTENED to "you", with a hint. Measured by drawn ink (check_diagram_labels),
+    // "you, receiving" sat nearer S (5.2 ft) than R (8.9), and a re-sweep of every hint, one and two
+    // lines, again found no slot. "you" is the describe's own word ("where you stand waiting to
+    // receive"); the pass arriving at him says "receiving", and no caption or describe quotes the
+    // old label. At [-3, -10] it sits just under R inside the circle, R nearest by 6.7 ft.
+    { id: 'R', pos: 'F', at: D1_YOU, label: 'you', labelHint: [-3, -10] },
     // W642 (1 Dec 2026), labelFloor: two lines straight under him, with no leader. The W403 slot
     // [-18.93, -13.4] (one line, left of the circle) was refused at the floor size, and the
     // placer's one-line slot sat nearer the goalie than S.
