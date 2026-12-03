@@ -1198,7 +1198,11 @@ const pkNz13 = {
 
   players: [
     { id: 'G', pos: 'G', at: G_AT },
-    { id: 'PP', team: 'opp', pos: 'F', at: { at: 'centre-ice', dx: -24, dy: 14 }, label: 'puck carrier', labelHint: [0, 8] },
+    // labelHint: below and left of the carrier, on a short leader, a few feet from
+    // PP and ~16 ft from F1, the next nearest player. The old [0, 8], above him, was refused
+    // every build (it overlapped "token pressure", and the neutral-zone dot sits under that
+    // slot) and the placer fell back to [-18.93, -9.46], 3.4 ft off (W644 refused-hint report).
+    { id: 'PP', team: 'opp', pos: 'F', at: { at: 'centre-ice', dx: -24, dy: 14 }, label: 'puck carrier', labelHint: [-18, -8] },
 
     // "one forward up on the puck" — ahead of the carrier, between him and the
     // three-man line, giving token pressure rather than attacking. Twenty-two feet

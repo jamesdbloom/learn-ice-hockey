@@ -1223,9 +1223,13 @@ export const MAPS = [
         boards: [0, -7],
         // Off its own line: at this size HEAD's [8, -4] laid "blue" over the line by 0.9 ft.
         'blue-line': [9.5, -4],
-        // Centred ON the goal line, above the net. HEAD's slot behind the goal is 9 ft deep
-        // and the floored words need 20; the line's own reserve exempts its own label.
-        'goal-line': [0, 8.5],
+        // ON the goal line, just above the net, the line running through the word gap. HEAD's
+        // slot behind the goal is 9 ft deep and the floored words need 20; the line's own
+        // reserve exempts its own label. [-1.05, 5.47] IS WHERE THE WORDS ALREADY SAT: the old
+        // [0, 8.5] put the 20 ft box's right end past the curve of the corner, so `inside`
+        // refused it every build and the grid sweep found this slot instead (W644 refused-hint
+        // report). Writing the slot down makes the hint the thing that places it.
+        'goal-line': [-1.05, 5.47],
         crease: [-10, 0],
       },
     },
@@ -1295,14 +1299,18 @@ export const MAPS = [
       only: ['corner', 'faceoff-dot', 'top-of-circle', 'neutral-dot', 'centre-ice'],
       wrap: ['top-of-circle'],
       hints: {
-        // Inside the circle, between the spot and the slot, on a short leader.
-        'faceoff-dot': [0, -7],
+        // Inside the circle, between the spot and the slot, on a short leader. SIDED, because
+        // the two are not mirror images: on the top (left) circle [0, -7] overlapped the
+        // two-line "top of circle" block's separation margin and was refused every build, the
+        // placer taking [0, -7.5] instead (W644 refused-hint report). That slot is now the hint;
+        // the bottom (right) circle keeps the mirror of the old value, [0, 7].
+        'faceoff-dot': { left: [0, -7.5], right: [0, 7] },
         // Two lines, right beside the dot, toward the blue line (W643 round-3 review). On one
         // line, up and out on a leader, the words lay over x 30-50, ten feet from their dot
         // and over the ice where map 1 prints "left point". Wrapped, a two-line block keeps a
-        // wider gap to other labels, so the hint is lifted 5 ft clear of "faceoff dot" (which
-        // keeps its [0, -7] slot) — and not mirrored, because the lower block hangs from its
-        // baseline and at the mirror its first line touched its own dot.
+        // wider gap to other labels, so the hint is lifted 5 ft clear of "faceoff dot" (whose
+        // own hint is sided too, [0, -7.5] on this top circle) — and not mirrored, because the
+        // lower block hangs from its baseline and at the mirror its first line touched its own dot.
         'top-of-circle': { left: [-8, 5], right: [-8, -7.5] },
         // -4.5, not HEAD's -4: at the floor size the upper label's ascenders came within
         // 0.2 ft of its own spot.

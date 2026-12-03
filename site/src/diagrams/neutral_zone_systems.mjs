@@ -469,11 +469,21 @@ const flat14 = {
     // LABEL HINTS, nz-1-4 only. At full-sheet text size no label here is narrower than a
     // half of the neutral zone, so each one has to cross a painted line somewhere. The hints
     // put that line in a WORD GAP rather than through a letter (glyph advances measured in
-    // headless Chrome: the space in each label is ~1.3 ft, the red and blue lines 1 ft), and
-    // lift "races onto it" clear of the neutral-zone dot it used to sit on. Positions of
-    // players and routes are untouched; only where the words sit moved.
+    // headless Chrome: the space in each label is ~1.3 ft, the red and blue lines 1 ft).
+    // Positions of players and routes are untouched; only where the words sit moved.
+    // ⚠️ "races onto it" IS THE EXCEPTION, AND ITS HINT IS WHERE THE WORDS ALREADY SAT. Its old
+    // [15.93, 10.5] put the blue line in the word gap above the neutral-zone dot, but the leader
+    // to that slot ran across the dot, so the placer refused it every build and drew the words
+    // at [18.93, -9.46] instead: below and right of the chaser, on a leader, the blue line
+    // running between the "e" and the "s" of "races" (W644 refused-hint report). The word-gap
+    // x tried below the chaser (dy -8.5 to -10.5) is refused too, for F1's box, and a slot
+    // wholly right of the blue line takes the words 12.7 ft from their player.
+    // This one keeps them a few feet from the chaser and further from F1, the next
+    // nearest player, and well clear of the dot. Four decimals because the slot is the
+    // placer's table offset [16, -8] pushed out by the token's reach; at two the leader's end
+    // moved 0.01 ft and the SVG was no longer byte-identical to the one that shipped.
     { id: 'F', team: 'opp', pos: 'F', at: FOUR_CARRIER, label: 'chips it past', labelHint: [-1.17, 8] },
-    { id: 'F', team: 'opp', pos: 'F', at: FOUR_CHASER, label: 'races onto it', labelHint: [15.93, 10.5] },
+    { id: 'F', team: 'opp', pos: 'F', at: FOUR_CHASER, label: 'races onto it', labelHint: [18.9293, -9.4647] },
 
     { id: 'G', pos: 'G', at: OUR_G },
     // "F1 standing near the red line doing nothing -> 1-3-1 or 1-4" — the section's

@@ -222,6 +222,10 @@ def main(argv: list[str] | None = None) -> int:
     for svg in svgs:
         for m in ZONE_RE.finditer(svg.read_text()):
             label = " ".join(m.group("label").split())
+            # A leading "the" is not a different name: "high slot" on a vocabulary
+            # map and "the high slot" in a play diagram name the same region, and
+            # pairing them as renamed ice was noise (W643). Labels print without it.
+            label = re.sub(r"^the\s+", "", label, flags=re.IGNORECASE)
             if draws_nothing(m.group("attrs")):
                 skipped += 1
                 continue

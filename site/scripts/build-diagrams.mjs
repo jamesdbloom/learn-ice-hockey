@@ -316,6 +316,8 @@ function main() {
   const seen = new Set();
   const manifest = {};
   const relaxed = [];   // labels whose leader-hazard rule was relaxed; reported at the end
+  const refused = [];   // label hints the placer declined; reported at the end
+  const onHintRefused = (id, r) => refused.push({ id, ...r });
   let seq = 0;
   for (const d of DIAGRAMS) {
     if (seen.has(d.id)) throw new Error(`duplicate diagram id: ${d.id}`);
@@ -333,8 +335,9 @@ function main() {
       // graphics. (21 Oct 2026: `title` was missing too, so rink-map-end-zone's
       // explicit title never arrived and the name fell back to its id.)
       : d.kind === 'rink' ? rinkSvg({ half: d.half ?? false, labels: d.labels ?? false, width, ns: d.id, footer: FOOTER, title: d.title,
-                                      caption: d.caption, describe: d.describe, zones: d.zones })
-      : playSvg(spec, { half: d.half ?? true, width, onRelax: (id, r) => relaxed.push({ id, ...r }) });
+                                      caption: d.caption, describe: d.describe, zones: d.zones, onHintRefused })
+      : playSvg(spec, { half: d.half ?? true, width, onRelax: (id, r) => relaxed.push({ id, ...r }),
+                        onHintRefused });
 
     const svgPath = join(OUT_DIR, `${d.id}.svg`);
     writeFileSync(svgPath, svg);
@@ -433,6 +436,15 @@ function main() {
   for (const r of relaxed) {
     console.warn(`build-diagrams: ${r.id}: "${r.text}" kept a leader across painted ice ` +
       `(no hazard-free slot outside the grid sweep${r.fromSweep ? '; placed by the sweep' : ''}).`);
+  }
+  // A label hint the placer declined (a spec `labelHint`, or a rink map's anchor hint). Not an
+  // error -- the hint is a preference and the placer refuses one that collides, leaves the ice
+  // or reads as someone else's -- but a hint that silently stopped working is a comment in the
+  // spec describing a picture that no longer ships. `why` is why the hint slot failed the
+  // strictest tier; `at` is the offset actually used. See `onHintRefused` in lib/rink.mjs.
+  for (const r of refused) {
+    console.warn(`build-diagrams: ${r.id}: "${r.text}" labelHint [${r.hint.join(', ')}] not used ` +
+      `(placed at [${r.at.join(', ')}]${r.fromSweep ? ' by the sweep' : ''}): ${r.why.join('; ')}.`);
   }
   console.log(`build-diagrams: ${Object.keys(manifest).length} diagram(s)` +
               `${chrome ? ' with PNG fallbacks' : ' (SVG only)'} -> public/diagrams/` + cacheNote);

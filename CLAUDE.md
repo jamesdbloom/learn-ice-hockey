@@ -1385,6 +1385,13 @@ scripts/            GATES: check_links.py, check_facts.py, check_absolutes.py,
                     check_facts_antecedents.py, check_callout_flow.py, check_tactics_ratio.py,
                     check_marker_pairs.py, check_readability.py,
                     check_caption_pairs.py, check_label_paint.py, check_unit_openers.py.
+                    check_diagram_labels.py -- reads the BUILT SVGs: (a) zone labels (placed by a fixed
+                    labelDx/labelDy, which no placer test reaches) whose letters hit a glyph, the puck, a
+                    route or the boards; (b) labels nearer another glyph than the player their leader
+                    starts at, measured to REAL ink (a D triangle reaches past the 2.9 ft circle radius,
+                    the W642 blind spot). Added 3 Dec 2026 (W644). WORKLIST: about half of (b) is noise
+                    where the leader and the label's bulk point home. Its glyph sizes are copied from
+                    rink.mjs and must move if that file's glyphs change. NO FIGURE IS WRITTEN HERE.
                     check_unit_openers.py -- spoken units (paragraph, list item, facts line) that OPEN on a
                     bare "it/its/they/them/their", printed beside the END of the unit heard before. Added
                     20 Nov 2026 (W518) after four hand-found defects: a bullet "Once it reaches the head" heard

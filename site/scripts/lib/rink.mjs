@@ -188,6 +188,11 @@ const ADV = new Map(Object.values(ADV_KEYS).flatMap(([cs, ws]) => {
   return [...cs].map((c, i) => [c, w[i] / 1000]);
 }));
 const INK_PAD = 0.05;    // em, beyond half the advance sum
+// Advance of a player id in em, from the same table; used to pin token widths (W644).
+const advEm = (id) => [...String(id ?? '')].reduce((a, c) => a + (ADV.get(c) ?? 0.6), 0);
+const CIRC2_FS = 3.2, CIRC2_DY = 1.15, CIRC2_MAXW = 1.25;   // two-character ids in a circle
+const TRI1_FS = 3.1, TRI1_DY = 1.3;                          // one-character ids in a triangle
+const TRI1_WIDE_FS = 2.75, TRI1_WIDE = 0.8;                 // ...whose letter is wider than 0.75 em (W, M)
 const inkHalfWidth = (text) => [...text].reduce((a, c) => a + (ADV.get(c) ?? 0.6), 0) / 2 + INK_PAD;
 
 /** Resolve a named position, optionally mirrored. `half-wall:right`, `corner:left:far`. */
@@ -368,7 +373,7 @@ export function wrapLabel(text) {
 function placeLabels(entries, opts = {}) {
   const { size = 2.4, dot = 0, half = false, reserve = [], avoid = [], leaderMin,
           noCrossLeaders = false, split = false, paint = null, onRelax = null,
-          inkAvoid = [], wrap = false } = opts;
+          onHintRefused = null, inkAvoid = [], wrap = false } = opts;
   // A label further than this from its point gets a leader line drawn to it. Below
   // it no leader is drawn, so nothing can be crossed and `avoid` does not apply.
   //
@@ -437,13 +442,16 @@ function placeLabels(entries, opts = {}) {
   // Side by side the gap must be TWO line heights: one line height still read as a staircase
   // (one block's line 2 level with the next block's line 1, a word-gap apart).
   const SEP = LH;
-  const collides = (a, e) =>
-    placed.some((b) => {
-      if (b.owner && e && b.owner === e.name) return false;
-      const sep = wrap && b.label && (b.wrapped || (e && e.lines));
-      const gx = sep ? 4 * SEP : 0, gy = sep ? 2 * SEP : 0;
-      return Math.abs(a.x - b.x) * 2 < a.w + b.w + gx && Math.abs(a.y - b.y) * 2 < a.h + b.h + gy;
-    });
+  const hitsBox = (a, e, b) => {
+    if (b.owner && e && b.owner === e.name) return false;
+    const sep = wrap && b.label && (b.wrapped || (e && e.lines));
+    const gx = sep ? 4 * SEP : 0, gy = sep ? 2 * SEP : 0;
+    return Math.abs(a.x - b.x) * 2 < a.w + b.w + gx && Math.abs(a.y - b.y) * 2 < a.h + b.h + gy;
+  };
+  const collides = (a, e) => placed.some((b) => hitsBox(a, e, b));
+  // The text of each label in `placed`, by index (reserves have none). Read only by the
+  // refused-hint diagnostic below, so a report can say WHICH label a hint ran into.
+  const placedText = reserve.map(() => null);
 
   // Keep labels off the boards — text running over the dasher is unreadable and
   // was the first thing to go wrong on the crowded end of the play diagrams.
@@ -630,6 +638,22 @@ function placeLabels(entries, opts = {}) {
     return inkAvoid.some((b) => Math.abs(cand.x - b.x) < hw + b.w / 2
       && hi > b.y - b.h / 2 && lo < b.y + b.h / 2);
   };
+  // Distance from a player's anchor to entry `e`'s glyph box at `cand`, rink feet.
+  const boxDist = (e, cand, x, y) => {
+    const hw = maxLen(e) * size * CLIP_ADV / 2;
+    const ddx = Math.max(cand.x - hw - x, 0, x - cand.x - hw);
+    const ddy = Math.max(cand.y - upOf(e) - size * DESC_H - y, 0, y - cand.y - upOf(e) - size * CAP_H);
+    return Math.hypot(ddx, ddy);
+  };
+  // Does the label read as this entry's to someone judging by the nearest TOKEN to the
+  // WORDS — labelled or not, goaltender included? Every player in `avoid` must be more
+  // than `margin` further from the glyph box than this entry's own anchor.
+  const readsAsOwnOf = (e, cand, margin = 0) => {
+    const mine = boxDist(e, cand, e.x, e.y);
+    return avoid.every((b) => (Math.abs(b.x - e.x) < 0.5 && Math.abs(b.y - e.y) < 0.5)
+      || boxDist(e, cand, b.x, b.y) > mine + margin);
+  };
+  const NO_LEADER_MARGIN = 2;   // see the ⚠️ at `ownsBare` in placeOne
   const placeOne = (e, w, h, strict, needLeader = true, hazardOn = true, inkOn = true) => {
     const ok = (cand) => inside(cand) && !collides(cand, e) && !(inkOn && inkHits(cand, e))
       && (!needLeader || (showsLeader(cand, e) && !(hazardOn && leaderHazard(cand, e))))
@@ -645,21 +669,7 @@ function placeLabels(entries, opts = {}) {
     // would hide all but a stub of its line, it is honoured with NO leader rather than
     // rejected, so a spec can keep a label tight beside its player.
     const insideFree = (cand) => inside(cand) && !collides(cand, e) && !(inkOn && inkHits(cand, e));
-    // Distance from a player's anchor to this label's glyph box, rink feet.
-    const boxDist = (cand, x, y) => {
-      const hw = maxLen(e) * size * CLIP_ADV / 2;
-      const ddx = Math.max(cand.x - hw - x, 0, x - cand.x - hw);
-      const ddy = Math.max(cand.y - upOf(e) - size * DESC_H - y, 0, y - cand.y - upOf(e) - size * CAP_H);
-      return Math.hypot(ddx, ddy);
-    };
-    // Does the label read as this entry's to someone judging by the nearest TOKEN to the
-    // WORDS — labelled or not, goaltender included? Every player in `avoid` must be more
-    // than `margin` further from the glyph box than this entry's own anchor.
-    const readsAsOwn = (cand, margin = 0) => {
-      const mine = boxDist(cand, e.x, e.y);
-      return avoid.every((b) => (Math.abs(b.x - e.x) < 0.5 && Math.abs(b.y - e.y) < 0.5)
-        || boxDist(cand, b.x, b.y) > mine + margin);
-    };
+    const readsAsOwn = (cand, margin = 0) => readsAsOwnOf(e, cand, margin);
     // ⚠️ A LABEL WITH NO LEADER HAS ONLY PROXIMITY TO SAY WHOSE IT IS, SO IT MUST WIN BY A
     // CLEAR MARGIN. `ownsIt` compares centres against LABELLED anchors only; an unlabelled
     // opponent or the goaltender sitting as near the words is invisible to it, and with the
@@ -669,7 +679,6 @@ function placeLabels(entries, opts = {}) {
     // 27 Oct 2026). So a leaderless slot is taken only when its own player is nearer the
     // glyph box than EVERY other player by NO_LEADER_MARGIN; failing that the label keeps a
     // leader, on a later slot if need be.
-    const NO_LEADER_MARGIN = 2;
     const ownsBare = (cand) => ownsIt(cand, e) && readsAsOwn(cand, NO_LEADER_MARGIN);
     if (e.hint) {
       const cand = { x: e.x + e.hint[0], y: e.y + e.hint[1], w, h };
@@ -782,6 +791,41 @@ function placeLabels(entries, opts = {}) {
     return fall;
   };
 
+  // Why the hint slot failed the STRICTEST tier, at the size the label was finally drawn,
+  // against everything placed before it. Every predicate here is one `placeOne` uses; none
+  // writes state. A hint can fail strict and still lose only because a table slot passed
+  // strict first -- so a reason names what the hint lacked, not that nothing else could win.
+  const hintWhy = (e, w, h) => {
+    const cand = { x: e.x + e.hint[0], y: e.y + e.hint[1], w, h };
+    const why = [];
+    if (!inside(cand)) why.push('off the ice');
+    placed.forEach((b, i) => {
+      if (!hitsBox(cand, e, b)) return;
+      why.push(placedText[i] != null ? `overlaps label "${placedText[i]}"`
+        : `overlaps a reserved box at (${b.x.toFixed(1)}, ${b.y.toFixed(1)})`);
+    });
+    if (inkHits(cand, e)) why.push('ink touches a route tag');
+    const leadered = Math.hypot(cand.x - e.x, cand.y - e.y) > LEADER_MIN;
+    if (leadered) {
+      if (!showsLeader(cand, e)) {
+        why.push('leader would be a stub under the token');
+        if (!(ownsIt(cand, e) && readsAsOwnOf(e, cand, NO_LEADER_MARGIN))) {
+          why.push(`leaderless, not ${NO_LEADER_MARGIN} ft nearer its own player than any other`);
+        }
+      }
+      if (leaderHazard(cand, e)) why.push('leader runs along paint or across a dot/puck');
+      if (!leaderClear(cand, e)) why.push('leader crosses a player');
+      if (!leaderUncrossed(cand, e)) why.push('leader crosses another leader');
+    }
+    if (!ownsIt(cand, e) && !(e.reach && readsAsOwnOf(e, cand, NO_LEADER_MARGIN))) {
+      const mine = Math.hypot(cand.x - e.x, cand.y - e.y);
+      const o = entries.find((q) => q !== e && Math.hypot(cand.x - q.x, cand.y - q.y) <= mine);
+      why.push(`nearer ${o ? `"${o.text}"'s anchor` : "another label's anchor"}`);
+    }
+    if (!why.length) why.push('passes strict on its own; lost to tier/wrap/hazard ordering');
+    return why;
+  };
+
   return order.map((e) => {
     const solve = (w, h) => {
     // Strict first, then again without the leader-clearance rule. The old last resort was
@@ -825,7 +869,11 @@ function placeLabels(entries, opts = {}) {
       // tried where a hazard-free slot still reads as the player's own. Reported only when the
       // kept slot actually draws a hazardous leader; a relaxation that changed nothing a
       // reader sees is not worth a warning.
-      if (onRelax && put && !put.noLeader && Math.hypot(put.x - e.x, put.y - e.y) > LEADER_MIN
+      // ⚠️ `relax` IS COMPUTED WHETHER OR NOT `onRelax` IS PASSED, BECAUSE IT IS NOT ONLY A
+      // REPORT: it also decides whether a label tries two lines (below). It used to be set only
+      // when the callback was present, so a script calling `playSvg` without `onRelax` measured
+      // a different picture from the one the build ships (W641/W644). The callback only reports.
+      if (put && !put.noLeader && Math.hypot(put.x - e.x, put.y - e.y) > LEADER_MIN
           && leaderHazard(put, e)) {
         relax = { text: e.text, x: e.x, y: e.y, fromSweep: !!put.fromSweep };
       }
@@ -849,7 +897,18 @@ function placeLabels(entries, opts = {}) {
       if (take) ({ put, relax } = r2);
       else delete e.lines;
     }
-    if (relax) onRelax(relax);
+    if (relax && onRelax) onRelax(relax);
+    // ⚠️ A REFUSED HINT IS NAMED, NEVER SILENT (W641/W644). A spec hint is a preference the
+    // placer may decline (see `hint` in placeOne); declining is correct when the slot is bad,
+    // but nothing said it had happened, so a hint tuned to a hair (or broken by a later edit)
+    // could stop working unnoticed. Diagnostic only: it reads the placer's state and changes
+    // nothing, so every SVG is byte-identical with or without `onHintRefused`.
+    if (onHintRefused && e.hint && put
+        && !(Math.abs(put.x - (e.x + e.hint[0])) < 1e-9 && Math.abs(put.y - (e.y + e.hint[1])) < 1e-9)) {
+      onHintRefused({ text: e.text, x: e.x, y: e.y, hint: e.hint,
+        at: [+(put.x - e.x).toFixed(2), +(put.y - e.y).toFixed(2)],
+        fromSweep: !!put.fromSweep, why: hintWhy(e, put.w, put.h) });
+    }
     // Named, never silent: only the FINAL slot is tested, because an intermediate one may be
     // superseded by the `leaderHazard` relaxation above.
     if (put && inkHits(put, e)) {
@@ -863,6 +922,7 @@ function placeLabels(entries, opts = {}) {
         'has already shipped once.');
     }
     placed.push(wrap ? { ...put, label: true, wrapped: !!e.lines } : put);
+    placedText.push(e.text);
     const moved = Math.hypot(put.x - e.x, put.y - e.y) > LEADER_MIN && !put.noLeader;
     if (moved) drawn.push([e.x, e.y, put.x, put.y]);
     // ⚠️ A LEADER MUST STOP SHORT OF THE WORDS, NOT RUN INTO THEM.
@@ -1253,7 +1313,9 @@ export function rinkSvg(opts = {}) {
       .map(([x, owner]) => ({ x, y: 0, w: 1, h: RINK.sheet.width, owner }));
     overlay = placeLabels(entries,
       { size: LSIZE, dot: 0.8, half, reserve: [...paint, ...zoneReserve], leaderMin: 2.5,
-        noCrossLeaders: true, ...(LFLOOR ? { wrap: true } : {}) }).join('\n    ');
+        noCrossLeaders: true, ...(LFLOOR ? { wrap: true } : {}),
+        // Reports a declined anchor hint (built-in HINT or `labels.hints`); see placeLabels.
+        onHintRefused: opts.onHintRefused ? (r) => opts.onHintRefused(ns, r) : null }).join('\n    ');
   }
 
   // Everything inside the ice is clipped to the boards, so a goal line drawn the
@@ -2545,7 +2607,7 @@ export function playSvg(spec, opts = {}) {
     const halo = (s) => s;
     const text = opp ? '#fff' : ink;
     const r = 2.9;
-    let shape, haloStr = '', dy = 1.05, fs = 3;
+    let shape, haloStr = '', dy = 1.05, fs = 3, tl = 0;
     if (pl.pos === 'pylon') {
       shape = `<g stroke="${ink}" stroke-width="0.9" stroke-linecap="round">` +
               `<line x1="${p.x - 2}" y1="${py(p.y) - 2}" x2="${p.x + 2}" y2="${py(p.y) + 2}"/>` +
@@ -2603,8 +2665,17 @@ export function playSvg(spec, opts = {}) {
       // circle, and the alternatives — enlarging the glyph, or single-character ids —
       // are the owner's call, not the renderer's. Recorded in OPEN_ITEMS.
       const twoChar = String(pl.id ?? '').length >= 2;
-      dy = twoChar ? 1.32 : 1.0;
-      fs = twoChar ? 2.15 : 2.6;
+      // ONE-CHARACTER IDS: fs 2.6 -> 3.1 (W644). The baseline sits 0.1 ft above the base's
+      // inner stroke edge (1.4 - 0.1), where the triangle is widest; cap-top clearance was
+      // measured from bold outlines in SF Pro, Helvetica Neue, Arial and Roboto. Letters over
+      // 0.75 em in the REGULAR-weight ADV table are too wide for 3.1 — W and M are the only ones
+      // in use (G, O and Q would also qualify, unmeasured in bold): they get 2.75 with the advance capped at 0.8 em (textLength), which
+      // also stops the W crossing the stroke as it did at 2.6. (Condensing W to fit 3.1
+      // needed ~0.68 and read as a squashed letter.) Two-character ids
+      // are unchanged: their limit is the triangle (≈2.12 at a 0.1 ft margin), not the text.
+      dy = twoChar ? 1.32 : TRI1_DY;
+      fs = twoChar ? 2.15 : TRI1_FS;
+      if (!twoChar && advEm(pl.id) > 0.75) { fs = TRI1_WIDE_FS; tl = TRI1_WIDE * fs; }
     } else {
       // FORWARD: circle. HEO: `● ○ Forward / Player`.
       haloStr = halo(`<circle cx="${p.x}" cy="${py(p.y)}" r="${r}" fill="none" ` +
@@ -2612,19 +2683,32 @@ export function playSvg(spec, opts = {}) {
       shape = `<circle cx="${p.x}" cy="${py(p.y)}" r="${r}" fill="${fill}" ` +
               `stroke="${ink}" stroke-width="0.75"/>`;
       // ONE-CHARACTER IDS GROW TO fs 3.9 (owner, 1 Dec 2026: token text toward ~11 px on a
-      // 320 px phone). Two-character ids (F1, RW…) stay at 3: they are already the widest
-      // ink the circle holds. dy = 0.35·fs puts the cap-height centre on the anchor.
+      // 320 px phone). Two-character ids (F1, RW…) are sized separately below (W644).
+      // dy = 0.35·fs puts the cap-height centre on the anchor.
       // Measured from bold outlines, not chosen: the widest letter, W, reaches 2.27 ft
       // (SF Pro), 2.32 (Helvetica Neue), 2.33 (Arial) from the centre, against the stroke's
       // inner edge at r − 0.75/2 = 2.525. That is ~0.2 ft of white, and it shrinks by ~0.06
       // per 0.1 of fs — so this is the ceiling for W, not a step on the way up. The radius
       // is the arrival rule's and does not move to make room.
       if (String(pl.id ?? '').length === 1) { fs = 3.9; dy = 0.35 * fs; }
+      // TWO-CHARACTER IDS (W644): fs 3 -> 3.2 with every advance pinned by `textLength` to
+      // min(1.25 em, the ADV estimate). At fs 3 `RW` crossed the stroke by 0.09-0.17 ft
+      // (SF Pro, Helvetica Neue, Arial) and `W2` by 0.16 in SF Pro, whose digits are
+      // proportional. Pinning the advance makes the width the same on every platform, so
+      // the clearance (>= 0.15 ft in all four fonts measured) no longer depends on the font.
+      // RW/LW/W1/W2/BD/CH are condensed to 0.76-0.87 of natural (0.76 is RW in Helvetica
+      // Neue/Arial); the rest sit within 0.92-1.10, the outliers being SF Pro's narrow `1`
+      // (F1 stretched 1.10) and wide `3` (A3 0.92).
+      else if (String(pl.id ?? '').length === 2) {
+        fs = CIRC2_FS; dy = CIRC2_DY; tl = Math.min(CIRC2_MAXW, advEm(pl.id)) * fs;
+      }
     }
     // A pylon carries no label; without this guard it emitted an empty <text>.
     const id = pl.pos === 'pylon' ? '' :
       `<text x="${p.x}" y="${(py(p.y) + dy).toFixed(2)}" font-size="${fs}" ` +
-      `font-weight="700" text-anchor="middle" fill="${text}">${esc(pl.id ?? '')}</text>`;
+      `font-weight="700" text-anchor="middle" fill="${text}"` +
+      (tl ? ` textLength="${tl.toFixed(2)}" lengthAdjust="spacingAndGlyphs"` : '') +
+      `>${esc(pl.id ?? '')}</text>`;
     return { halo: haloStr, body: shape + id };
   });
   // HALOS FIRST, THEN THE WALL, THEN THE GLYPH BODIES. The halos have to be under every
@@ -2668,6 +2752,9 @@ export function playSvg(spec, opts = {}) {
       // `opts.onRelax(spec.id, label)` is called for each label whose leader-hazard rule was
       // relaxed (see `onRelax` in `placeLabels`). Absent, nothing is reported.
       onRelax: opts.onRelax ? (r) => opts.onRelax(spec.id, r) : null,
+      // `opts.onHintRefused(spec.id, report)` is called for each `labelHint` the placer did not
+      // use, with the slot it took and why the hint failed (see placeLabels). Report only.
+      onHintRefused: opts.onHintRefused ? (r) => opts.onHintRefused(spec.id, r) : null,
       // What is painted on the ice, for `leaderHazard`: lines, circles, dots and the puck.
       paint: (() => {
         const F = RINK.faceoff, Lx = RINK.lines;
