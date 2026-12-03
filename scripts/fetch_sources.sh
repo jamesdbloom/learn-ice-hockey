@@ -116,6 +116,13 @@ DOCS=(
   "huh|https://www.usahockey.com/|https://cdn4.sportngin.com/attachments/document/0138/6193/HUH_Program_Guide_FINAL.pdf"
   "ibc|https://www.usahockey.com/|https://cdn4.sportngin.com/attachments/document/55c1-2114751/IntroductiontoBodyContact.pdf"
   "hc|https://www.hockeycanada.ca/|https://cdn.hockeycanada.ca/hockey-canada/Hockey-Programs/Officiating/Downloads/2026-28-hc-rulebook-e.pdf"
+  # Hockey Canada NCCP Goaltending 1: Reference Material, Version 1.0 (2020), hosted by Hockey
+  # Saskatchewan, not hockeycanada.ca. goaltender.md cites pp. 12-13 "Basic Slides" for the butterfly
+  # slide and the power slide (W646, 3 Dec 2026). Archived copy: web.archive.org/web/20250807032643/<url>.
+  # Hockey Alberta Goaltender Guide (2019). goaltender.md cites pp. 8-9 (butterfly slides; backside push,
+  # "Push off front half of blade"); skating.md cites its post-play progressions (W646, 3 Dec 2026).
+  "ha_goaltender_guide|https://www.hockeyalberta.ca/|https://www.hockeyalberta.ca/uploads/source/Goaltender%20Skills%20Camp/Goaltender_Guide_2019_FINAL_SM_BOOKLET.pdf"
+  "hc_goaltending1|https://www.hockeysask.ca/|https://hockeysask.ca/pub/Coaching/goaltending-1_reference-material_2021-en.pdf"
   # CARHA — the adult-recreational association's own book, PRINTED 2020, 99pp. Five documents
   # cited it and it was in NO reproducible source: not here, not in sources/README.md, and its
   # only record anywhere was a row in project/verification/link_baseline.tsv. A rules-verifier
