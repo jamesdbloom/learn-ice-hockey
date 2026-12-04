@@ -114,7 +114,7 @@ const vStart = (() => {
   d.skate(2.6, 4.9, -45, 'L');
   d.skate(2.6, 6.1, 45, 'R');
   d.text(2.6, 3.4, 'V', { size: 0.6, weight: 700, color: COL.ink });
-  d.step(1.3, 5.5, 1);
+  d.step(0.95, 5.5, 1); // left of the heels, so the V's point stays visible
   // Strides: [x, y, angle, foot] with push tracks fanning out and back.
   const strides = [
     [4.4, 6.5, 50, 'R'],
@@ -325,7 +325,9 @@ const lemons = (back, cross) => {
   } else {
     d.tag(4.05, Y - 1.85, 'IN', top);
     d.tag(4.05, Y + 1.85, 'IN', bot);
-    d.text(6.5, Y + 1.0, 'touch', { size: 0.44, weight: 600, color: COL.ink });
+    // Beside badge 3, which marks the touch point: under the junction the lemons' arcs fan out
+    // too steeply for the word to fit between them, and they ran through its first and last letters.
+    d.text(7.45, Y + 2.8, 'touch', { size: 0.44, weight: 600, color: COL.ink, anchor: 'start' });
     d.text(13.8, 9.3, 'boots, ideally blades, touch every time', { size: 0.44 });
   }
   const sk = (x, aTop, aBot, h) => {

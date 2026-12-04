@@ -241,6 +241,10 @@ for (const d of DIAGRAMS) {
     // 8.9 is the FOURTH smallest. The conclusion survives and the arithmetic did not, which
     // is the failure forechecking_systems.mjs names — a guard whose arithmetic does not
     // check out is worse than none.
+    // (W647: those figures are dated. `faceoff-dzone-tie-up`'s D route now starts 1.44 ft
+    // from its anchor so its line leaves the triangle's middle, and its next-nearest player is
+    // 6.88 ft away; both are inside the rule above, but the minimum is no longer that route.
+    // Re-measure before quoting either number.)
     //
     // ⚠️ THIS IS THE CHECK'S OWN BUG, FIXED. The first version had no ownership notion
     // at all: it treated `team: 'opp'` as "the opponent" for every route, which is only

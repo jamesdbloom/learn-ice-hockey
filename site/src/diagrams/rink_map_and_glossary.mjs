@@ -280,7 +280,13 @@ const theHighSlot = {
         { at: 'faceoff-dot:left', dy: CIRCLE_RADIUS },
         { at: 'top-of-circle:left', dy: CIRCLE_RADIUS },
       ],
-      label: 'the high slot',
+      // "high slot", not "the high slot" (W647, 4 Dec 2026): at the `labelFloor` size the
+      // bold "the high slot" is ~23 ft of ink centred on this 15 ft box, so it ran ~4 ft into
+      // the low slot on one side and past the top of the circles on the other — on the page
+      // that defines where the high slot ends. "high slot" (~16 ft) sits on the box's edges.
+      // The term is §5's own (Key Takeaway 4: "high slot (dots to top of the circles)"), and
+      // the end-zone map below already prints it this way. Label only; polygon unchanged.
+      label: 'high slot',
     },
   ],
 };
@@ -317,7 +323,15 @@ const theLowSlot = {
         { at: 'goal-line', dx: CREASE_FRONT_DX, dy: -CIRCLE_EDGE },
         { at: 'faceoff-dot:left', dy: CIRCLE_RADIUS },
       ],
-      label: 'the low slot',
+      // "low slot", not "the low slot" (W647): bold "the low slot" is ~22 ft of ink in this
+      // 14 ft box, so it started over the high slot and ended over the crease. "low slot"
+      // (~15 ft) is §5's own term (Key Takeaway 4) and the end-zone map's. Label only.
+      // Its last letter still reached the crease's front apex at (83, 0), so the word drops
+      // into the lower half of the box, where the crease's arc curves away toward the net,
+      // and steps 0.35 ft toward the dots.
+      label: 'low slot',
+      labelDx: -0.35,
+      labelDy: -3.2,
     },
   ],
 };

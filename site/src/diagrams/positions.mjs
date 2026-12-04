@@ -1450,8 +1450,15 @@ const wingerDzReverse = {
     // W611 labelHint (21 Nov 2026): "arriving behind you" crossed the circle and the goal line.
     // W641: on two lines inside the circle, below its dot and below-left of the D, leaderless;
     // one line at the floor size crossed the circle again.
+    // W647 (4 Dec 2026): [-12, -9.5] centred the block at x 70, directly under the RW (x 69)
+    // and the faceoff dot, so by eye it read as the RW's, and the "a" of "arriving" touched
+    // the dot. [-4, -9.5] centres it at x 78, under the D, with the first line about 1 ft
+    // clear of the dot. Still leaderless (the placer judges a leader here a stub under the
+    // token); proximity alone now ties it to the D. COST, accepted: the right end of both
+    // lines now crosses the circle's arc (haloed). No slot inside the circle both sits under
+    // the D and clears the arc, because the arc runs at x 81-84 at this height.
     { id: 'D',  pos: 'D', at: { at: 'half-wall:right', dx: 13, dy: -13 }, label: 'arriving behind you',
-      labelHint: [-12, -9.5], labelWrap: true },
+      labelHint: [-4, -9.5], labelWrap: true },
   ],
 
   routes: [

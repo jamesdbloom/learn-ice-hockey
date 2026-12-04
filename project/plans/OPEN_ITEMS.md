@@ -26,7 +26,7 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## In flight
 
-- None in flight. W646 shipped in two commits: the www.iihf.com citations (record `w646_iihf_citations_and_butterfly_slide_2026-12-03.md`) and the bigger triangle for two-character ids (record `w646_bigger_triangle_two_character_ids_2026-12-03.md`). W645 shipped with record `w645_wrong_player_labels_2026-12-03.md`.
+- None in flight. W647 shipped with record `w647_leftover_diagram_rows_2026-12-04.md`. W646 shipped in two commits: the www.iihf.com citations (record `w646_iihf_citations_and_butterfly_slide_2026-12-03.md`) and the bigger triangle for two-character ids (record `w646_bigger_triangle_two_character_ids_2026-12-03.md`).
 - W641 shipped as ce5ac388 with record `w641_rink_label_floor_four_modules_2026-12-01.md`.
 - W640 shipped as e5aac025.
 - W639 shipped as 442523c2.
@@ -62,14 +62,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
   Simulated cost of (2): 0 collisions, but 110 of 154 half sheets change and 218 labels move. +43 labels sit nearer another glyph (the W405 wrong-player risk), so each changed diagram needs a diagram-reviewer read. Two-character tokens and D triangles can't grow without a bigger glyph (radius 2.9 is asserted by check-arrivals and check_geometry). The worklist and data are in that session's scratchpad (`w639_rink/worklist_P3.95_F3.9.tsv`); regenerate them if they are gone.
 - **Rink label floor: DONE across the site (W640–W643).** 153 of 154 half sheets are floored by playSvg; the end-zone vocabulary map was split into two rinkSvg maps in W643 at ~11 px (zone names ~10.4 px).
-- **Two possible wrong-player reads left after W641 (site review, minor).** (1) winger-dz-reverse (positions.mjs): "arriving behind you" is leaderless and sits under RW. Logic says it is the D's, but by eye it is about as close to RW; add a short leader to the D. The halo of its "i" also nicks the faceoff dot. (2) forecheck-pinch: "the rim" shares a baseline with F1, so it reads "(F1) the rim"; it names the route, which softens it. Also cosmetic, pre-existing: lines show through word gaps where halos don't reach ("apex — highest", "holds the line").
-- **faceoff-dzone-tie-up: the top arrow starts between the boards-side W and D, slightly nearer the D (W643 site review; pre-existing).** The caption names the D. Start the arrow from the triangle so it cannot be read as the winger's.
-- **Hash marks cross faceoff-alignment labels (W643 site review; pre-existing).** Red hash ticks run through "inside winger", touch "boards-side winger" and cross "slot D". Readable; check_label_paint does not flag hash ticks as severe.
-- **End-zone map 2: "top of circle" on the lower circle sits below its dot (W643 final diagram review).** Whether a beginner reads "top" as page-up needs a reader test; the caption and describe define it as the blue-line edge.
-- **End-zone map 1: the lower "half wall" is not a mirror of the upper (W643).** The placer refuses the exact mirror (its reservation box is centred on the baseline); a placer change to use ink extents would allow it but touches every diagram.
-- **rink_map "goalmouth" now sits in front of its box on low-slot ice, with no leader (W642).** rink_map.md :383 warns that confusing goalmouth with slot blows assignments. A diagram-reviewer or reader check is wanted; consider a short leader to the box.
-- **Rink-map region labels overhang their regions at the floor size (W642 site review, minor).** "the high slot" runs into the low slot, "the low slot" starts over the high slot and ends over the crease, and "trapezoid" crosses the goal line. Each stays centred on its shaded box. Could be fixed by wrapping zone labels or by a smaller zone floor on the defining page.
-- **Drill near-touches left after W638 (minor).** At 320 px: `turns-circle-pivots`' "always facing this way ↑" sits on the left circle's arc; `lemons-forwards`/`-backwards` "touch" grazes the orange arc (as at HEAD); `explosive-v-start` badge 1 covers the V's apex. Several fixes leave 3–5 CSS px margins judged on macOS system-ui, and Android Roboto is untested.
 - **Cosmetic, carry only if a module is edited anyway:** in `cross-ice-in-your-own-end`, F3's curve hugs the circle line. (W623)
 
 ## 6. Sources and tooling

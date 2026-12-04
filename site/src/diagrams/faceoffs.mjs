@@ -639,16 +639,26 @@ const dzoneTieUp = {
   ],
 
   // Both stop short of the dot but stay aimed at it — extend either line and it
-  // passes within 1.53 ft of (69, 22) from the inside winger and 0.62 ft from the
+  // passes within 1.53 ft of (69, 22) from the inside winger and 0.02 ft (W647; was 0.62) from the
   // defenceman, which at a glyph radius of 2.9 ft is still an arrow pointing at the
   // loose puck. This read "and it arrives at (69, 22)" exactly, and did, from the
   // inside winger's superseded (72.5, 6); he moved 2.19 ft outboard when GATE was
   // re-derived and the aim went with him. They have to stop short: a route ending
   // on the dot terminates between the two centres' glyphs and reads as a
   // collision with them, which is not what "attack the loose puck" means.
+  //
+  // W647 (4 Dec 2026): the D's route started ON the D's anchor (80, 37) and ran to (74.5, 30).
+  // The triangle is drawn over its first 1.4 ft, so the visible line emerged from the triangle's
+  // base 1.7 ft from its LEFT corner — the corner nearest the boards-side winger — and at 288 px
+  // the tail sat in the gap between the W and the D and could be read as the winger's. It now
+  // starts at (80.8, 35.8), 1.44 ft from the D's anchor and still under its glyph, on the
+  // bearing to the dot (69, 22); the visible line leaves the base near its MIDDLE (x 80.29),
+  // under the D and away from the W. It finishes at (75.4, 29.5), 9.9 ft short of the dot as
+  // before, and its extension now passes through the dot rather than 0.62 ft from it. Still
+  // attributed to the D by check-arrivals (1.44 ft < ARRIVAL.glyph 2.9; the W is 6.88 ft away).
   routes: [
     { from: D_INSIDE_W, to: { at: DOT, dx: 1.8, dy: -8 }, kind: 'skate' },
-    { from: D_WALL_D,   to: { at: DOT, dx: 5.5, dy: 8 },  kind: 'skate' },
+    { from: { at: DOT, dx: 11.8, dy: 13.8 }, to: { at: DOT, dx: 6.4, dy: 7.5 }, kind: 'skate' },
   ],
 };
 
@@ -690,7 +700,11 @@ const ozoneAlignment = {
   players: [
     { id: 'C', pos: 'F', at: A_CENTRE },
     { id: 'W', pos: 'F', at: A_BOARDS_W, label: 'boards-side winger' },
-    { id: 'W', pos: 'F', at: A_INSIDE_W, label: 'inside winger' },
+    // labelHint (W647, 4 Dec 2026): the placer's own slot had the baseline at y -5.74, so the
+    // words sat across the lower circle's top hash marks (x 66.21 and 71.79, y -5 to -7) with a
+    // leader up to the W. 2.2 ft higher (baseline -3.57) they clear the ticks and sit directly
+    // under their own W with no leader.
+    { id: 'W', pos: 'F', at: A_INSIDE_W, label: 'inside winger', labelHint: [0, -8.6] },
     // "Strong-side defenceman — at the point on the draw side, feet already set,
     // stick already loaded. This is the shooter."
     // labelWrap (W642, 1 Dec 2026): on two lines under the D at the ~11 px floor. On one line
