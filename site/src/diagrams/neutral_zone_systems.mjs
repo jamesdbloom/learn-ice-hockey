@@ -158,10 +158,14 @@ const containment122 = {
     // condition, so it is a label and not an arrow. A still frame cannot say "if".
     // labelHint: below-left, as in nz-1-2-2-trap, so the leader no longer runs down the blue
     // line (diagram review, 27 Oct 2026).
-    { id: 'D1', pos: 'D', at: { at: OUR_BLUE, dy: 18 }, label: 'steps up if beaten', labelHint: [-13.5, -7.5] },
+    // W646 (3 Dec 2026): 1 ft further out on each axis. The bigger two-character triangle's
+    // reserve made the old offset overlap it, and the placer stacked the words on the blue line.
+    { id: 'D1', pos: 'D', at: { at: OUR_BLUE, dy: 18 }, label: 'steps up if beaten', labelHint: [-14.5, -8.5] },
     // labelHint: below-left, as in nz-1-2-2-trap, so the leader no longer runs down the blue
     // line (diagram review, 27 Oct 2026).
-    { id: 'D2', pos: 'D', at: { at: OUR_BLUE, dy: -8 }, label: 'stays home', labelHint: [-15, -7.5] },
+    // W646 (3 Dec 2026): 1 ft further out on each axis. The bigger two-character triangle's
+    // reserve made the old offset overlap it, and the placer stacked the words on the blue line.
+    { id: 'D2', pos: 'D', at: { at: OUR_BLUE, dy: -8 }, label: 'stays home', labelHint: [-16, -8.5] },
   ],
 
   routes: [
@@ -266,7 +270,9 @@ const trap122 = {
     { id: 'D1', pos: 'D', at: { at: OUR_BLUE, dy: 20 }, label: 'behind F2', labelHint: [-16.5, 0] },
     // labelHint: moves this label off a neighbour's label, where the two stacked and read
     // as one player's two-line label (label audit, 27 Oct 2026).
-    { id: 'D2', pos: 'D', at: { at: OUR_BLUE, dy: -8 }, label: 'holds the line', labelHint: [-15, -7.5] },
+    // W646 (3 Dec 2026): 1 ft further out on each axis. The bigger two-character triangle's
+    // reserve made the old offset overlap it, and the placer stacked the words on the blue line.
+    { id: 'D2', pos: 'D', at: { at: OUR_BLUE, dy: -8 }, label: 'holds the line', labelHint: [-16, -8.5] },
   ],
 
   routes: [

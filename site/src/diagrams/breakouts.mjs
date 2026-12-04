@@ -52,9 +52,11 @@ const GOALIE = { at: 'crease::far', dx: -1 };                   // (-87, 0)
 
 // D1 at the retrieval, deep in the strong-side corner and below the goal line —
 // "D1 has the puck below the goal line or on the wall" (the Up option's setup).
-// dy -2 as well as dx -4: at the bare corner point the defender triangle's
-// circumradius of 3.6 ft leaves four tenths of a foot between the glyph and the
-// dasher, and it reads as a player standing in the boards.
+// dy -2 as well as dx -4: at the bare corner point the defender triangle (then
+// circumradius 3.6 ft) left four tenths of a foot between the glyph and the dasher,
+// and it read as a player standing in the boards. Since W646 (3 Dec 2026) a
+// two-character id like "D1" draws at circumradius 4.5; here its ink still clears the
+// boards by about 1.2 ft.
 const RETRIEVAL = { at: 'corner:right:far', dx: -4, dy: -2 };   // (-86, 32)
 
 // The strong-side winger's wall spot: "the boards between the hash marks and the
@@ -132,7 +134,12 @@ const fiveRoles = {
   ],
 
   routes: [],
-  puck: { at: 'corner:right:far', dx: -1, dy: -7 },
+  // At D1's stick on his up-ice side, (-80.5, 28.7). W646 (3 Dec 2026): at dx -1, dy -7 the
+  // disc was drawn across the "i" of "retrieves", whose slot under D1 is the only one the
+  // placer accepts (C's reserve and the leader rules refuse every lower or wider hint). This
+  // moves it 3.0 ft, more than a nudge, but it is still at D1's stick in the corner, which is
+  // all the caption and describe say about it.
+  puck: { at: 'corner:right:far', dx: 1.5, dy: -5.3 },
 };
 
 // ---------------------------------------------------------------------------
@@ -210,7 +217,10 @@ const up = {
     { from: UP_D1, to: { at: 'half-wall:right:far', dx: -10, dy: -1 }, kind: 'pass' },
   ],
 
-  puck: { at: 'corner:right:far', dx: -4, dy: -7 },
+  // dy -7.5, not -7 (W646, 3 Dec 2026): D1's two-character id is drawn in the bigger
+  // triangle (circumradius 4.5, was 3.6), whose base came down over the disc's top half.
+  // Half a foot back gives the disc the same tuck under his base it had before.
+  puck: { at: 'corner:right:far', dx: -4, dy: -7.5 },
 };
 
 // ---------------------------------------------------------------------------
@@ -338,7 +348,10 @@ const wheel = {
   players: [
     { id: 'G',  pos: 'G', at: GOALIE },
     // labelHint: off the faceoff spot, which sat inside the words (site review, 27 Oct 2026).
-    { id: 'D1', pos: 'D', at: RETRIEVAL, label: 'carries it', labelHint: [13.5, -7.5] },
+    // W646 (3 Dec 2026): [13.5, -7.5] was refused once D1 drew in the bigger two-character
+    // triangle (the label box met his reserve) and the words fell back onto the spot;
+    // [14.5, -8] is the same slot a foot right and half a foot down, the spot still below it.
+    { id: 'D1', pos: 'D', at: RETRIEVAL, label: 'carries it', labelHint: [14.5, -8] },
     // "D2 takes up position in front of the net early." Ten feet out and slightly
     // strong side: far enough off the goaltender's glyph to be separable, and on
     // the side a forechecker cutting across from the right corner has to come past.
@@ -346,7 +359,10 @@ const wheel = {
     // labelHint: up and right of W2 with a leader. The placer's slot sat under C and over a
     // faceoff spot, so it read as C's (site review, 27 Oct 2026; HEAD had it too).
     { id: 'W2', pos: 'F', at: { at: 'half-wall:left:far', dx: 8 },    label: 'far-side outlet', labelHint: [18, 7.5] },
-    { id: 'C',  pos: 'F', at: { at: 'faceoff-dot:left:far', dx: -5, dy: 6 }, label: 'low support' },
+    // labelHint (W646, 3 Dec 2026): two feet right of the placer's slot, beside the hash marks
+    // rather than over one. Once D2 drew in the bigger two-character triangle, the placer's slot
+    // was nearer D2's ink than C's (by 0.16 ft); here C is nearer by 1.5.
+    { id: 'C',  pos: 'F', at: { at: 'faceoff-dot:left:far', dx: -5, dy: 6 }, label: 'low support', labelHint: [21, 8.5] },
     { id: 'F1', pos: 'F', team: 'opp', at: { at: 'corner:right:far', dx: 6, dy: 2 }, label: 'beaten' },
   ],
 
@@ -370,13 +386,15 @@ const wheel = {
 // really at 39.5. There the own-team circle's nominal edge (r 2.9) reached 42.4 and
 // cleared the dasher by a tenth of a foot, but the 0.75 stroke's 0.375 halo put
 // 0.28 ft of ink over the boards. The circle's ink ceiling is 39.2, not 39.6.
-// dy -0.3 pulls him 0.3 ft off the wall so his TRIANGLE clears the boards: the apex
-// reaches 3.6 ft from the centroid plus 0.4 of round-joined stroke = 4.0, and the
-// boards' inner ink edge at x -73 is 42.23, so at 38.5 he was 0.27 ft through it.
+// dy -1.3 pulls him 1.3 ft off the wall so his TRIANGLE clears the boards: a
+// two-character id ("D1") is drawn in the larger triangle, circumradius 4.5 ft (W646,
+// 3 Dec 2026; it was 3.6), so the apex reaches 4.5 plus 0.4 of round-joined stroke =
+// 4.9 ft above the centroid, and the boards' inner ink edge at x -73 is 42.23. At the
+// old dy -0.3 the bigger apex was 0.87 ft through the boards; at -1.3 it clears by 0.13.
 // He is the only triangle in the corpus sitting on this datum with no dy. Moving
 // rink.json's half-wall instead was tried and reverted: it falsified 54 comments in
 // ten modules to fix this one glyph. See the ⚠️ in rink.json's half-wall note.
-const REV_D1 = { at: 'half-wall:right:far', dx: -4, dy: -0.3 };  // (-73, 38.2)
+const REV_D1 = { at: 'half-wall:right:far', dx: -4, dy: -1.3 };  // (-73, 37.2)
 // Where the reverse and the arriving partner converge — both below the goal line,
 // which is where the section says the puck is going ("a space you cannot see,
 // below your own goal line"). Kept nine feet apart so two arrowheads meeting in
@@ -477,9 +495,15 @@ const reverse = {
 
   players: [
     { id: 'G',  pos: 'G', at: GOALIE },
-    { id: 'D1', pos: 'D', at: REV_D1, label: 'has the puck' },
-    // SG165 labelHint: below-right of D2, under the faceoff dot rather than on it.
-    { id: 'D2', pos: 'D', at: D2_LOW, label: 'arriving', labelHint: [6, -12] },
+    // labelHint (W646, 3 Dec 2026): HEAD's slot under D1, 0.2 ft lower. When the bigger
+    // two-character triangle moved D1 off the wall (REV_D1), the route and its "2" tag moved
+    // with him and the placer's own slot touched the tag.
+    { id: 'D1', pos: 'D', at: REV_D1, label: 'has the puck', labelHint: [4.5, -13.8] },
+    // SG165 labelHint: below-right of D2, under the faceoff dot rather than on it. W646
+    // (3 Dec 2026): [6, -12] was refused once D2 drew in the bigger two-character triangle
+    // (its leader then ran across paint) and the label jumped 14 ft right, beside the dot;
+    // [6.5, -12.5] is the same slot half a foot over.
+    { id: 'D2', pos: 'D', at: D2_LOW, label: 'arriving', labelHint: [6.5, -12.5] },
     // "a forechecker chasing your hip" who has then "over-committed and skated
     // past you" — so he is up-ice of D1 on the same wall, still going. dx 7 leaves
     // him 11 ft up-ice of D1, the "about ten feet" the description states.
@@ -516,11 +540,16 @@ const reverse = {
     { from: REV_D1, to: REV_PUCK_TO, kind: 'pass', bow: -6 },
   ],
 
-  // The puck at D1's stick, and its dy has to track REV_D1's. At 4.5 ft from his
-  // centre the disc's inner edge sits a tenth of a foot off the glyph's stroke,
-  // which is what "at his stick" looks like; left at dy -3 when D1 came in off the
-  // boards from 39.5 to 38.5, the disc would have been drawn inside him.
-  puck: { at: 'half-wall:right:far', dx: -6, dy: -4 },
+  // The puck at D1's stick, and its dy has to track REV_D1's. Left at dy -3 when D1
+  // came in off the boards from 39.5 to 38.5, the disc would have been drawn inside
+  // him; left at dy -4 when the bigger two-character triangle (W646) moved him to
+  // 37.2, it overlapped his base by about a foot. At dy -5.3 the disc sits just under
+  // the base, clear of the stroke, which is what "at his stick" looks like.
+  // dx -0.5, not -6 (W646 site review, 3 Dec 2026): at dx -6 the disc, the "2" route tag
+  // and D1's bottom-left corner all touched at their corners. Under the up-ice end of his
+  // base it is clear of the tag and still at his stick. Not under the middle (dx -1.5 to
+  // -4.8): there it sits on the leader to "has the puck" and the placer relaxes that rule.
+  puck: { at: 'half-wall:right:far', dx: -0.5, dy: -5.2 },
 };
 
 // ---------------------------------------------------------------------------
@@ -748,7 +777,9 @@ const dToD = {
     { from: DD_D1, to: { at: 'corner:left:far', dx: -5, dy: 10 }, kind: 'pass', bow: -18 },
   ],
 
-  puck: { at: 'corner:right:far', dx: -1, dy: -7 },
+  // dy -7.5, not -7 (W646, 3 Dec 2026): the same half-foot as breakout-up's puck, for the
+  // same reason -- D1's bigger two-character triangle came down over the disc.
+  puck: { at: 'corner:right:far', dx: -1, dy: -7.5 },
 };
 
 // ---------------------------------------------------------------------------
@@ -1265,7 +1296,9 @@ const againstThe131 = {
   players: [
     { id: 'G',  pos: 'G', at: GOALIE },
     // labelHint: off the faceoff spot, which sat inside the words (diagram review, 27 Oct 2026).
-    { id: 'D1', pos: 'D', at: RETRIEVAL,   label: 'carries it', labelHint: [13.5, -7.5] },
+    // W646 (3 Dec 2026): retuned from [13.5, -7.5], refused for the same reason as the
+    // wheel's identical label (the bigger two-character triangle's reserve).
+    { id: 'D1', pos: 'D', at: RETRIEVAL,   label: 'carries it', labelHint: [14.5, -8] },
     { id: 'W1', pos: 'F', at: TRAP_OUTLET, label: 'short outlet' },
 
     // Their five. The middle man of the three is a DEFENCEMAN — a triangle — and

@@ -276,7 +276,7 @@ def main() -> int:
         # which is not a body's width — a body's is nearer two. 4.5 is a drawing
         # tolerance, and what it actually bounds is that a player DRAWN on this datum
         # still touches the wall: a defence triangle's apex reaches 4.0 ft from its
-        # centroid (see below), so a gap wider than that would leave open ice behind
+        # centroid (see below; 4.9 for a two-character id's 4.5 triangle since W646), so a gap wider than that would leave open ice behind
         # a player the corpus calls "on the wall". The owner (§"The half-wall") says
         # only "the boards roughly level with the faceoff dot" and gives no offset,
         # so the number is the renderer's and the label now says so.
@@ -299,6 +299,9 @@ def main() -> int:
         # about 0.28 ft THROUGH the dasher — which the corpus already knows: exactly
         # one such glyph exists, and it carries dy -0.3 in breakouts.mjs. So the
         # claim as written was false for the very case that motivated it.
+        # (W646: a two-character D now draws a 4.5 triangle whose apex ink reaches
+        # 4.9, more than the 4.0 half-wall gap; such a glyph on the boards needs its
+        # own dy, and breakouts.mjs's REV_D1 carries it.)
         #
         # What is true, and what is now asserted: a FORWARD's circle clears. r 2.9
         # plus half of its 0.75 stroke is 3.275. Both constants are read off the

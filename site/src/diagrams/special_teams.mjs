@@ -439,7 +439,11 @@ const ppSpread = {
     // pass leaving him.
     { id: 'A1', pos: 'F', at: { at: 'goal-line', dx: -1, dy: 8 },   label: 'outside the post', labelHint: [-7, 20], labelWrap: true },
     { id: 'A2', pos: 'F', at: { at: 'goal-line', dx: -1, dy: -8 } },
-    { id: 'A3', pos: 'D', at: 'top-of-circle:right',                label: 'high and wide', labelHint: [-18, 5] },
+    // W646 (3 Dec 2026): hint [-18, 5] -> [-19, 5]. A3's triangle grew to circumradius 4.5 (two-character
+    // ids), its reserve box now reaches x 49.7, and the old hint's box ended at 50.4, so the hint was
+    // refused and the words fell below him onto the blue line. One foot left puts them back above-left
+    // of him, where HEAD had them.
+    { id: 'A3', pos: 'D', at: 'top-of-circle:right',                label: 'high and wide', labelHint: [-19, 5] },
     { id: 'A4', pos: 'D', at: 'top-of-circle:left' },
     // "one in the middle of the slot" — the slot runs from the goalmouth out to
     // the tops of the circles, so its middle is four feet up-ice of `slot`.
@@ -455,7 +459,10 @@ const ppSpread = {
     { from: 'top-of-circle:left', to: { at: 'slot', dx: -8, dy: -5 }, kind: 'pass' },
   ],
 
-  puck: { at: 'top-of-circle:right', dx: -2, dy: 3 },
+  // W646 (3 Dec 2026): (-2, 3) -> (-2.4, 3.3), 0.5 ft straight out from A3's up-left edge. His 4.5
+  // triangle put that edge's ink 0.52 ft into the puck; this puts the two back to just touching
+  // (-0.02 ft, ink to ink), as they were at HEAD with the 3.6 triangle (-0.07): the puck on his stick.
+  puck: { at: 'top-of-circle:right', dx: -2.4, dy: 3.3 },
 };
 
 // "two defencemen at the points and three forwards low — one at the net front,
@@ -1220,7 +1227,11 @@ const pkNz13 = {
     // labelHint: above F1, 2 ft higher than the grid-sweep slot the label had been taking (the
     // old [-1.84, -8.02] hint was being rejected), which put the neutral-zone dot inside "token"
     // (faceoff-dot census, 27 Oct 2026).
-    { id: 'F1', pos: 'F', at: { at: 'centre-ice', dx: -10, dy: 12 }, label: 'token pressure', labelHint: [-1, 12] },
+    // W646 (3 Dec 2026): labelWrap + [3, 10] (was [-1, 12], one line). On one line the 25-ft label
+    // ran from above PP to beside the upper D and read as either's (HEAD: 4.14 ft nearer that D's
+    // ink than F1's); wrapped at the old hint it was still 1.93 ft nearer PP. Two lines just above
+    // F1, clear of the neutral-zone dot, read as his. [4, 11] and [3, 11] are also clean.
+    { id: 'F1', pos: 'F', at: { at: 'centre-ice', dx: -10, dy: 12 }, label: 'token pressure', labelHint: [3, 10], labelWrap: true },
 
     // "the other forward and both defencemen in a line across the ice behind him".
     // Which of the three takes the middle is not stated by the section; drawn with

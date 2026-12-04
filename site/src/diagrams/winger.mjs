@@ -249,7 +249,10 @@ const wallDepthBySystem = {
     { id: 'G', pos: 'G', at: { at: 'crease::far', dx: 1 } },                  // (-85, 0)
     // Unlabelled: see the label-width note in the file header. At x = -92 there is no
     // useful label that does not run off the end boards at -100.
-    { id: 'D1', pos: 'D', at: { at: 'goal-line::far', dx: -3, dy: 7 } },      // (-92, 7)
+    // W646 (3 Dec 2026): dy 7 -> 7.5. D1 now draws in the 4.5 ft two-character triangle (was 3.6),
+    // and at dy 7 its base corner sat 0.35 ft off the crease's top corner, one shape on a phone;
+    // half a foot up gives back the ~0.8 ft it had. Still behind the net, which is all the caption says.
+    { id: 'D1', pos: 'D', at: { at: 'goal-line::far', dx: -3, dy: 7.5 } },    // (-92, 7.5)
     { id: 'W', pos: 'F', at: WALL_SWING, label: 'swing' },
     { id: 'W', pos: 'F', at: WALL_FLAT, label: 'flat/spread' },
     // labelHint: above W rather than below; below, the neutral-zone dot sat inside the word
@@ -257,9 +260,10 @@ const wallDepthBySystem = {
     { id: 'W', pos: 'F', at: WALL_STRETCH, label: 'stretch', labelHint: [0, 7] },
   ],
 
-  // 7.21 ft from the defenceman's centroid, which leaves 2.11 ft of ice on the
-  // conservative measure (his full 3.6 circumradius plus 0.4 of stroke, against the puck's
-  // 1.1). It was at (-89, 12) and 5.83 ft, which is 0.73 on that measure — arithmetically
+  // 6.80 ft from the defenceman's centroid, which leaves 0.80 ft of ice on the
+  // conservative measure (his full 4.5 circumradius plus 0.4 of stroke, against the puck's
+  // 1.1; W646 grew the two-character triangle from 3.6 and moved him up 0.5, so this was 7.21
+  // and 2.11). It was at (-89, 12) and 5.83 ft, which is 0.73 on the 3.6 measure — arithmetically
   // survivable on the true triangle edge and not worth defending, since the correction
   // costs nothing. `winger-dz-rim` records what 0.125 ft of white looks like on a phone.
   puck: { at: 'goal-line::far', dx: 1, dy: 13 },                              // (-88, 13)

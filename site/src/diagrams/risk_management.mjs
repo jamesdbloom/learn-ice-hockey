@@ -916,7 +916,8 @@ const pinchCentreDeep = {
 // goal-line (89, 0), crease front 6 ft out at x 83, corner (82, +/-34), half-wall
 // (69, +/-38.5), faceoff-dot (69, +/-22), high-slot (69, 0), crease (86, 0), 28 ft
 // corner radius centred (72, 14.5) - and rink.mjs's glyph ink: forward circle 2.9 + 0.375
-// halo = 3.275, defenceman triangle 3.6 + 0.4 = 4.0, puck 1.1.
+// halo = 3.275, defenceman triangle 3.6 + 0.4 = 4.0 (D1 is a two-character id, so since W646,
+// 3 Dec 2026, his is 4.5 + 0.4 = 4.9), puck 1.1.
 
 // The defenceman with the puck, sealed in the strong-side corner. A TRIANGLE because the
 // section names the position itself in its own remedy — "go D-to-D behind the goal line
@@ -939,8 +940,8 @@ const XI_W2 = { at: 'half-wall:left', dy: 1.5 };                // (69, -37)
 const XI_TO = { at: 'half-wall:left', dx: 1.2, dy: 7.4 };       // (70.2, -31.1)
 
 // Their forechecker on the strong side, inside the carrier and below him - the seal that
-// is the reason a cross-ice pass gets considered at all. 11.70 ft off D1, against 4.0 of
-// triangle ink plus 3.275 of circle, and 10.73 ft off the board arc. `seals the wall` is
+// is the reason a cross-ice pass gets considered at all. 11.70 ft off D1, against 4.9 of
+// triangle ink (4.0 before W646) plus 3.275 of circle, and 10.73 ft off the board arc. `seals the wall` is
 // breakouts.mjs's label for the same job; this diagram shortened it to `seals D1` because
 // the full wording did not fit beside him, and since W642 (labelFloor) draws him unlabelled
 // because even that does not fit (see the players list).
@@ -1009,9 +1010,12 @@ const XI_F3_TO = { at: 'faceoff-dot:left', dx: -6, dy: -7 };    // (63, -29)
 // ASSUMES rink.json as on disk 22 November 2026: top-of-circle (54, +/-22), faceoff-dot
 // (69, +/-22), half-wall (69, +/-38.5).
 
-// 5.41 ft off the carrier's anchor - clear of 4.0 ft of triangle ink plus 1.1 of puck -
-// and on the middle side of him, which is the side the pass leaves on.
-const XI_PUCK = { at: 'corner:right', dx: -2.5, dy: -5 };       // (79.5, 29)
+// 6.40 ft off the carrier's anchor and on the middle side of him, which is the side the pass
+// leaves on. W646 (3 Dec 2026): was dx -2.5, dy -5 (79.5, 29), 5.41 ft off, which cleared a 3.6
+// triangle's ink by 0.33 ft; D1 now draws in the 4.5 ft two-character triangle and the puck sat
+// on its lower-left corner (-0.47), reading as part of the glyph. One foot further down and half
+// a foot toward the middle gives it ~0.6 ft of ice off that corner again, still at his stick.
+const XI_PUCK = { at: 'corner:right', dx: -3, dy: -6 };         // (79, 28)
 
 const crossIceOwnEnd = {
   id: 'cross-ice-in-your-own-end',

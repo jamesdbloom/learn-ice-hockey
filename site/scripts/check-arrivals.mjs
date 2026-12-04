@@ -182,7 +182,7 @@ const PUCK_AIM = 1.0;
  * ⚠️ WHAT IT CANNOT SEE: it samples the underlying quadratic, not the wave/loops/zigzag
  * ornament `carry`, `backward` and `backxover` draw around it (amplitude ~1 ft), so a
  * near-miss within that amplitude can be under- or over-stated by it. It uses ONE radius
- * for every glyph: a defence triangle reaches 3.6 ft at its vertices and ~1.8 ft at its
+ * for every glyph: a defence triangle reaches 3.6 ft at its vertices (4.5 for a two-character id since W646) and ~1.8 ft (2.25) at its
  * edge midpoints, and a goaltender is a bare letter with no body at all. And the white
  * halo widens the visible ink to 3.875 ft, so a 3.0 ft pass is still drawn against the ring.
  */

@@ -941,7 +941,11 @@ const A1_TRAIL = { at: 'faceoff-dot:right:far', dx: 4, dy: 4 };    // (-65, 26) 
 const A2_TRAIL = { at: 'faceoff-dot:left:far', dx: -5, dy: 8 };    // (-74, -14) first wave, net drive
 const A3_TRAIL = { at: 'high-slot::far', dx: 11, dy: 4 };          // (-58, 4)  the trailer, arriving
 const D1_TRAIL = { at: 'faceoff-dot:right:far', dx: -4, dy: -3 };  // (-73, 19)
-const D2_TRAIL = { at: 'faceoff-dot:left:far', dx: -11, dy: 12 };  // (-80, -10)
+// (-81.25, -9.17), at the net front beside A2. W646: was dx -11, dy 12 (-80, -10). The two-character
+// triangle grew to circumradius 4.5, and there its body ran 0.85 ft under A2's circle (0.04 ft with
+// the old 3.6). Moved 1.5 ft straight away from A2, which leaves about 0.55 ft of paper between them:
+// a 0.16 ft gap looked joined at phone size (site review).
+const D2_TRAIL = { at: 'faceoff-dot:left:far', dx: -12.25, dy: 12.83 };
 const F_TRAIL  = { at: 'blue-line::far', dx: -11, dy: -4 };        // (-36, -4)
 
 const trailer = {

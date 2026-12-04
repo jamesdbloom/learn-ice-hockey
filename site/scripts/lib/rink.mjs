@@ -193,6 +193,24 @@ const advEm = (id) => [...String(id ?? '')].reduce((a, c) => a + (ADV.get(c) ?? 
 const CIRC2_FS = 3.2, CIRC2_DY = 1.15, CIRC2_MAXW = 1.25;   // two-character ids in a circle
 const TRI1_FS = 3.1, TRI1_DY = 1.3;                          // one-character ids in a triangle
 const TRI1_WIDE_FS = 2.75, TRI1_WIDE = 0.8;                 // ...whose letter is wider than 0.75 em (W, M)
+// TWO-CHARACTER IDS IN A TRIANGLE (W646, owner 3 Dec 2026: "bigger triangle"). D1/D2/A1/A3/A4 get
+// a triangle of circumradius 4.5 instead of 3.6, which holds them at 3.1 -- the one-character size --
+// with every advance pinned by `textLength` to min(1.1 em, the ADV estimate) (condensed to 0.77-0.97
+// of natural across SF Pro Display/Text, Helvetica Neue, Arial and Roboto bold). Clearance inside the
+// 0.8 stroke measured from rendered outlines in those five faces: >= 0.12 ft (A3, SF Pro), against
+// 0.08 ft for the old 2.15 in the 3.6 triangle. 4.5 is the smallest R at that size with a 0.1 ft
+// margin (4.45 measured), and a 4.5 triangle has the circle's area (26.3 vs 26.4 sq ft).
+// One-character triangles stay 3.6: growing every triangle moved 146 SVGs and 100 labels and put
+// faceoff-circle D's through the boards (W646 study).
+const TRI_R = 3.6, TRI2_R = 4.5, TRI2_FS = 3.1, TRI2_DY = 1.68, TRI2_MAXW = 1.1;
+const triR = (id) => (String(id ?? '').length >= 2 ? TRI2_R : TRI_R);
+// The box a player glyph reserves from labels and leader lines. 7 x 8 is the 3.6 triangle's ink
+// (+-(0.866R + 0.4) by +-(R + 0.4)); a 4.5 triangle gets the same rule. Circles and G keep 7 x 8.
+const glyphBox = (pl, p) => {
+  if (pl.pos !== 'D' || triR(pl.id) === TRI_R) return { x: p.x, y: p.y, w: 7, h: 8 };
+  const R = triR(pl.id);
+  return { x: p.x, y: p.y, w: 2 * (0.866 * R + 0.4), h: 2 * (R + 0.4) };
+};
 const inkHalfWidth = (text) => [...text].reduce((a, c) => a + (ADV.get(c) ?? 0.6), 0) / 2 + INK_PAD;
 
 /** Resolve a named position, optionally mirrored. `half-wall:right`, `corner:left:far`. */
@@ -438,13 +456,13 @@ function placeLabels(entries, opts = {}) {
   // hard" over "stepping up, / from inside"). So when either box is a wrapped label, the two
   // label boxes must be at least SEP (one line height) apart, on whichever axis separates
   // them. Only label boxes carry `label`; reserves (players, routes, zones) are unaffected,
-  // and nothing here can fire without `wrap`, so unfloored diagrams are unchanged.
+  // and nothing here can fire without a wrapped label, so diagrams without one are unchanged.
   // Side by side the gap must be TWO line heights: one line height still read as a staircase
   // (one block's line 2 level with the next block's line 1, a word-gap apart).
   const SEP = LH;
   const hitsBox = (a, e, b) => {
     if (b.owner && e && b.owner === e.name) return false;
-    const sep = wrap && b.label && (b.wrapped || (e && e.lines));
+    const sep = b.label && (b.wrapped || (e && e.lines));
     const gx = sep ? 4 * SEP : 0, gy = sep ? 2 * SEP : 0;
     return Math.abs(a.x - b.x) * 2 < a.w + b.w + gx && Math.abs(a.y - b.y) * 2 < a.h + b.h + gy;
   };
@@ -886,7 +904,10 @@ function placeLabels(entries, opts = {}) {
     // The two-line attempt is then taken if it reached a hint or table slot without
     // relaxation; if both fell to the sweep, the nearer one wins. `labelWrap: false` forbids it.
     let { put, relax } = solve(e.text.length * CH, LH);
-    const lines = wrap && e.wrap !== false ? wrapLabel(e.text) : null;
+    // `e.wrap === true` (a spec's `labelWrap: true`) asks for two lines on ANY sheet, floored or not
+    // (W646: a full sheet never wraps by default, and `pk-nz-1-3`'s "token pressure" had no one-line
+    // slot that read as F1's). No spec carried `labelWrap: true` on an unwrapped sheet before this.
+    const lines = (wrap && e.wrap !== false) || e.wrap === true ? wrapLabel(e.text) : null;
     if (lines && (e.wrap === true || !put || put.fromSweep || relax)) {
       e.lines = lines;
       const r2 = solve(maxLen(e) * CH, 2 * LH);
@@ -921,7 +942,7 @@ function placeLabels(entries, opts = {}) {
         'Loud on purpose: a label that silently does not render is the defect this file ' +
         'has already shipped once.');
     }
-    placed.push(wrap ? { ...put, label: true, wrapped: !!e.lines } : put);
+    placed.push({ ...put, label: true, wrapped: !!e.lines });
     placedText.push(e.text);
     const moved = Math.hypot(put.x - e.x, put.y - e.y) > LEADER_MIN && !put.noLeader;
     if (moved) drawn.push([e.x, e.y, put.x, put.y]);
@@ -2052,7 +2073,7 @@ const headLen = (mw, stroke) => mw * stroke * AH.refFrac;
  */
 const GLYPH_INK = {
   forward: 2.9 + 1.95 / 2,        // circle r 2.9, halo stroke 1.95  -> 3.875
-  triangleR: 3.6,                 // circumradius; halo stroke 2.0   -> inflate by 1.0
+  triangleR: 3.6,                 // circumradius (4.5 for a two-character id: triR); halo 2.0 -> inflate by 1.0
   triangleHalo: 1.0,
 };
 function glyphCovers(g, x, y) {
@@ -2063,7 +2084,7 @@ function glyphCovers(g, x, y) {
   if (g.pos !== 'D') return Math.hypot(dx, dy) <= GLYPH_INK.forward;
   // The triangle exactly as the D branch draws it: apex toward +y, centroid on the
   // anchor, inflated by the halo's half-stroke.
-  const R = GLYPH_INK.triangleR, hh = R * 1.5, half = R * 0.866;
+  const R = triR(g.id), hh = R * 1.5, half = R * 0.866;
   const V = [[0, R], [half, -(hh - R)], [-half, -(hh - R)]];
   let inside = true, near = Infinity;
   for (let i = 0; i < 3; i++) {
@@ -2085,18 +2106,18 @@ function glyphCovers(g, x, y) {
  * `GLYPH_INK` above — which is the HALO's reach and is the wrong number here, because the
  * leader is painted above the halo.
  *  - forward: circle r 2.9, stroke 0.75 -> 3.275.
- *  - defence: triangle, circumradius 3.6, apex toward +y, centroid on the anchor, stroke
+ *  - defence: triangle, circumradius 3.6 (4.5 for a two-character id), apex toward +y, centroid on the anchor, stroke
  *    0.8 -> ray exit + 0.4.
  *  - goaltender: a bare letter, no body. 0: the letter is painted over the leader, so the
  *    line shows through between its strokes, as it did before. Pylons carry no label.
  */
-function bodyReach(pos, dx, dy) {
+function bodyReach(pos, dx, dy, R = GLYPH_INK.triangleR) {
   if (pos === 'G' || pos === 'pylon') return 0;
   if (pos !== 'D') return 2.9 + 0.75 / 2;
   const d = Math.hypot(dx, dy);
   if (!d) return 0;
   const ux = dx / d, uy = dy / d;
-  const R = GLYPH_INK.triangleR, hh = R * 1.5, half = R * 0.866;
+  const hh = R * 1.5, half = R * 0.866;
   const V = [[0, R], [half, -(hh - R)], [-half, -(hh - R)]];
   let t = Infinity;
   for (let i = 0; i < 3; i++) {
@@ -2186,7 +2207,9 @@ export function playSvg(spec, opts = {}) {
   // would otherwise grow to ~30 px); unfloored half sheets keep today's desktop size.
   // A floored half sheet also lets a player label wrap to two lines when one line will not
   // fit beside its player (TWO-LINE LABELS in `placeLabels`); a player's `labelWrap: true`
-  // asks for the wrap, `labelWrap: false` forbids it. Neither has any effect unfloored.
+  // asks for the wrap, `labelWrap: false` forbids it. On a sheet that does not wrap by
+  // default (any full sheet, floored or not), `labelWrap: true` still asks for the wrap (W646) and
+  // `labelWrap: false` has no effect.
   const FLOOR = spec.labelFloor === true;
   const floored = (s) => (FLOOR ? Math.max(s, LABEL_MIN) : s);
 
@@ -2278,7 +2301,7 @@ export function playSvg(spec, opts = {}) {
 
   // Resolved player anchors, for the dash-phase correction below. Same `loc` the
   // glyphs themselves are drawn from, so the two cannot drift.
-  const occluders = (spec.players ?? []).map((pl) => ({ pos: pl.pos, ...loc(pl.at) }));
+  const occluders = (spec.players ?? []).map((pl) => ({ pos: pl.pos, id: pl.id, ...loc(pl.at) }));
 
   const routes = (spec.routes ?? []).map((r, i) => {
     const f = loc(r.from), t = loc(r.to);
@@ -2631,7 +2654,7 @@ export function playSvg(spec, opts = {}) {
     } else if (pl.pos === 'D') {
       // DEFENCE: triangle. SHAPE CARRIES POSITION — HEO "International Drill
       // Symbols": `▲ △ Defender / Player`.
-      const R = 3.6, hh = R * 1.5, half = R * 0.866;   // centroid on the position
+      const R = triR(pl.id), hh = R * 1.5, half = R * 0.866;   // centroid on the position
       const tri = `M ${p.x} ${(py(p.y) - R).toFixed(2)} ` +
                   `L ${(p.x + half).toFixed(2)} ${(py(p.y) + hh - R).toFixed(2)} ` +
                   `L ${(p.x - half).toFixed(2)} ${(py(p.y) + hh - R).toFixed(2)} Z`;
@@ -2651,6 +2674,8 @@ export function playSvg(spec, opts = {}) {
       // predicate matches 42 spec entries. The gap is exactly `breakout-d-to-d`, which
       // carries `D1` and `D2` and is referenced from both `content/systems/breakouts.md`
       // and `content/hockey-iq/risk_management.md`, so its two ids render twice: 42 + 2.
+      // (Historical: since W646 two-character ids render at 3.1 in the 4.5 triangle, so the
+      // 2.15 grep below now returns 0; count with the predicate above.)
       // Verify with `grep -c 'font-size="2.15"'` over `site/dist/**/index.html` (44) and
       // over `site/public/diagrams/*.svg` (42) — the two numbers are both right and count
       // different things. (Counting `![](diagram:…)` across `content/` gives 116 in a clean
@@ -2660,10 +2685,9 @@ export function playSvg(spec, opts = {}) {
       // Derived, not chosen: interior half-width at the cap-top is
       // `half * (dy - 0.72*fs + R)/hh - (0.4 / sin 60°)`, and it must exceed half the
       // text width, measured at 1.296 em for two bold characters.
-      // ⚠️ THE COST IS REAL AND IS NOT ENGINEERED AWAY: this renders `D1` at ~6.8 px on a
-      // 375 px phone against a forward's ~10 px. A triangle simply holds less than a
-      // circle, and the alternatives — enlarging the glyph, or single-character ids —
-      // are the owner's call, not the renderer's. Recorded in OPEN_ITEMS.
+      // That cost (D1 at ~6.0 px on a 320 px phone beside a D at ~8.7) was put to the owner,
+      // who chose a bigger triangle for two-character ids (3 Dec 2026): see TRI2_R above. The
+      // 2.15 derivation in this comment is kept as the record of why 3.6 could not hold them.
       const twoChar = String(pl.id ?? '').length >= 2;
       // ONE-CHARACTER IDS: fs 2.6 -> 3.1 (W644). The baseline sits 0.1 ft above the base's
       // inner stroke edge (1.4 - 0.1), where the triangle is widest; cap-top clearance was
@@ -2671,10 +2695,11 @@ export function playSvg(spec, opts = {}) {
       // 0.75 em in the REGULAR-weight ADV table are too wide for 3.1 — W and M are the only ones
       // in use (G, O and Q would also qualify, unmeasured in bold): they get 2.75 with the advance capped at 0.8 em (textLength), which
       // also stops the W crossing the stroke as it did at 2.6. (Condensing W to fit 3.1
-      // needed ~0.68 and read as a squashed letter.) Two-character ids
-      // are unchanged: their limit is the triangle (≈2.12 at a 0.1 ft margin), not the text.
-      dy = twoChar ? 1.32 : TRI1_DY;
-      fs = twoChar ? 2.15 : TRI1_FS;
+      // needed ~0.68 and read as a squashed letter.) Two-character ids'
+      // limit was the 3.6 triangle (≈2.12 at a 0.1 ft margin), not the text.
+      // Two-character ids sit in the bigger triangle (TRI2_*, see the note at TRI2_R above).
+      if (twoChar) { fs = TRI2_FS; dy = TRI2_DY; tl = Math.min(TRI2_MAXW, advEm(pl.id)) * fs; }
+      else { dy = TRI1_DY; fs = TRI1_FS; }
       if (!twoChar && advEm(pl.id) > 0.75) { fs = TRI1_WIDE_FS; tl = TRI1_WIDE * fs; }
     } else {
       // FORWARD: circle. HEO: `● ○ Forward / Player`.
@@ -2745,9 +2770,9 @@ export function playSvg(spec, opts = {}) {
     // other candidate. It exists for full-sheet labels the greedy offsets park on a painted
     // line; a spec without one places exactly as before.
     labelled.map((pl) => { const p = loc(pl.at);
-      return { text: pl.label, x: p.x, y: p.y, reach: (dx, dy) => bodyReach(pl.pos, dx, dy),
+      return { text: pl.label, x: p.x, y: p.y, reach: (dx, dy) => bodyReach(pl.pos, dx, dy, triR(pl.id)),
                ...(pl.labelHint ? { hint: pl.labelHint } : {}),
-               ...(FLOOR && pl.labelWrap !== undefined ? { wrap: pl.labelWrap } : {}) }; }),
+               ...(pl.labelWrap === true || (FLOOR && pl.labelWrap !== undefined) ? { wrap: pl.labelWrap } : {}) }; }),
     { size: floored(2.8 * TXT), half: opts.half ?? true, split: true, wrap: FLOOR && 2.8 * TXT < LABEL_MIN,
       // `opts.onRelax(spec.id, label)` is called for each label whose leader-hazard rule was
       // relaxed (see `onRelax` in `placeLabels`). Absent, nothing is reported.
@@ -2786,7 +2811,7 @@ export function playSvg(spec, opts = {}) {
         };
       })(),
       reserve: [
-        ...(spec.players ?? []).map((pl) => { const p = loc(pl.at); return { x: p.x, y: p.y, w: 7, h: 8 }; }),
+        ...(spec.players ?? []).map((pl) => glyphBox(pl, loc(pl.at))),
         ...routeReserve,
         ...zoneReserve,
       ],
@@ -2794,7 +2819,7 @@ export function playSvg(spec, opts = {}) {
       // The leader line may cross a route — routes are what a diagram is mostly made of —
       // but not a player. Same 7x8 box the reserve above uses, so there is one statement
       // in this file of how much room a glyph takes, not two that can drift.
-      avoid: (spec.players ?? []).map((pl) => { const p = loc(pl.at); return { x: p.x, y: p.y, w: 7, h: 8 }; }) }
+      avoid: (spec.players ?? []).map((pl) => glyphBox(pl, loc(pl.at))) }
   );
   const players = [
     ...parts.map((g) => g.halo),

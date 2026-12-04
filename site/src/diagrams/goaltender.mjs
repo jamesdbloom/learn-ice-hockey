@@ -472,11 +472,13 @@ const PUCK_BEHIND_NET = { at: 'behind-net', dx: 3.4, dy: 2.4 }; // (97.4, 2.4)
 
 // The strong-side defenceman, on the wall level with the goal line. (88, 31) is
 // 6.5 ft off the boards — the boards run at y = 37.48 at that x, on the corner arc
-// struck from (72, 14.5) with r 28 — and a defenceman's triangle reaches 4.6 ft
-// from its centroid, so the apex finishes 1.9 ft clear of the ink.
+// struck from (72, 14.5) with r 28 — and D1's triangle (circumradius 4.5 for a
+// two-character id since W646, plus the 1.0 ft halo) reaches 5.5 ft from its centroid,
+// so the apex finishes 1.0 ft clear of the ink (1.9 ft with the old 3.6 triangle).
 const D_STRONG_WALL = { at: 'corner:right', dx: 6, dy: -3 };  // (88, 31)
 // Eight feet short of him along the passing line from the puck at (97.4, 2.4), which
-// leaves 3.4 ft between the arrowhead and the triangle's ink. (Re-derived in W508 when
+// left 3.4 ft between the arrowhead and the triangle's ink with the old 3.6 triangle; the
+// 4.5 one (W646) brings its near edge 0.45 ft closer, so about 2.95 ft. (Re-derived in W508 when
 // the puck moved: it was (90.07, 23.27) on the line from the old puck at (95.5, 3).)
 const PASS_SHORT_END = { at: 'corner:right', dx: 8.5, dy: -10.6 }; // (90.5, 23.4)
 
@@ -695,7 +697,10 @@ const rimStopOrClear = {
     // unhinted slot put the words across the faceoff dot at the end of a long leader (label
     // audit, 3 Nov 2026); at the 11 px floor (W642) the old one-line slot inside the circle,
     // [-21, -4], ran across the circle's arc at both ends and sat on a 17 ft leader.
-    { id: 'D1', pos: 'D', at: D_COMING_BACK, label: 'your defenceman', labelHint: [-15, -1], labelWrap: true },
+    // W646: was [-15, -1]. The bigger two-character triangle (circumradius 4.5) reserves a wider
+    // box, the old hint was refused, and the sweep dropped the words into the circle on a leader.
+    // One foot further left is the same slot.
+    { id: 'D1', pos: 'D', at: D_COMING_BACK, label: 'your defenceman', labelHint: [-16, -1], labelWrap: true },
   ],
 
   routes: [{ from: RIM_START, to: RIM_KILL_END, kind: 'pass', bow: 8 }],

@@ -562,7 +562,12 @@ const supportAngles = {
 // in its first sentence.
 // ---------------------------------------------------------------------------
 
-const RETRIEVER = { at: 'behind-net', dy: 5 };            // (94, 5)
+// W646 (3 Dec 2026): dy 5 -> 6.5. D1 now draws in the 4.5 ft two-character triangle (was 3.6), whose
+// base drops 0.45 ft further and whose half-width grows 0.78 ft; at dy 5 its base and white halo
+// covered the whole top bar of the net frame (y 3), so the net read as a three-sided bracket (at HEAD
+// the 3.6 triangle already hid most of that bar). 1.5 ft up puts the base's ink at y 3.85 and its halo
+// clear of the bar, and leaves him behind the net, which is all the caption claims. Puck moved with him.
+const RETRIEVER = { at: 'behind-net', dy: 6.5 };          // (94, 6.5)
 const SWING = { at: 'faceoff-dot:right', dx: 8, dy: -12 };  // (77, 10)
 
 const defensiveZoneSupport = {
@@ -624,10 +629,13 @@ const defensiveZoneSupport = {
     // Held 17 ft off the carrier rather than 14 because at 14 the two triangles,
     // the goaltender and four labels were competing for the same corner and the
     // placer exiled two labels onto leader lines halfway across the zone.
+    // W646 (3 Dec 2026): dy -12 -> -13, and D1 is 1.5 ft higher, so 19.6 ft apart now (17.1 before).
+    // The 4.5 ft two-character triangle put D2's apex 0.9 ft further up, into the arrowhead of the
+    // pass to him; one foot down gives the arrowhead back the gap it had at HEAD.
     // labelHint (W633 A) pinned "the partner" level with D2 at [-15.5, 0]. W642: at the floored
     // size that slot is refused and the fallback laid the words over the faceoff dot; [-22, -4]
     // sits them above the dot and inside the circle, on a leader to D2.
-    { id: 'D2', pos: 'D', at: { at: 'goal-line', dx: 3, dy: -12 },    label: 'the partner', labelHint: [-22, -4] },
+    { id: 'D2', pos: 'D', at: { at: 'goal-line', dx: 3, dy: -13 },    label: 'the partner', labelHint: [-22, -4] },
     // "roughly level with the faceoff dot on the boards" — which is exactly what
     // the coordinate table's half-wall is.
     // labelHint (W642): level with W1 on the boards, no leader; the placer's slot needed the
@@ -657,7 +665,7 @@ const defensiveZoneSupport = {
     { from: SWING, to: { at: 'faceoff-dot:right', dx: -3, dy: -2 }, kind: 'skate', bow: -4 },
   ],
 
-  puck: { at: 'behind-net', dx: -1.5, dy: 6.5 },
+  puck: { at: 'behind-net', dx: -1.5, dy: 8 },     // W646: +1.5 with RETRIEVER, same place at his feet
 };
 
 // ---------------------------------------------------------------------------

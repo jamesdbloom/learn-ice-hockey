@@ -14,8 +14,8 @@ Why it exists (plan rows from W642, 1 Dec 2026):
       boards and was caught only by eye. And a zone label is painted UNDER the
       routes, the glyph halos and the puck, so whatever it overlaps erases it.
   (b) THE TRIANGLE BLIND SPOT. Every W642 ownership check measured label box to
-      glyph centre minus a fixed 2.9 ft. A defender triangle (circumradius 3.6)
-      reaches 4 ft toward its vertices, so a label near a D was under-measured
+      glyph centre minus a fixed 2.9 ft. A defender triangle (circumradius 3.6; 4.5 for a two-character id since W646)
+      reaches 4 ft (4.9 for the 4.5 triangle) toward its vertices, so a label near a D was under-measured
       and attack-the-seam passed its author. This tool measures to the drawn
       outline: the circle or the triangle path read from the SVG itself, plus
       the stroke.

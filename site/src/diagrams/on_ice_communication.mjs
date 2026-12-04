@@ -155,7 +155,8 @@
  * the near corner's arc centre is (72, 14.5). Glyph ink is rink.mjs's: a forward's
  * circle is r 2.9, 3.275 with half its 0.75 outline and 3.875 counting the 1.95
  * halo; a defenceman's triangle reaches 3.6 from the centroid and 4.0 with half its
- * 0.8 round-joined stroke.
+ * 0.8 round-joined stroke — but D1 and D2 are two-character ids, and since W646 (3 Dec
+ * 2026) theirs reaches 4.5 and 4.9.
  */
 
 // A caption clause that appears in more than one diagram is imported, never
@@ -221,7 +222,8 @@ const F1 = { at: 'top-of-circle:right', dx: -6, dy: -2.5 }; // (48, 19.5)
 // (0.993, 0.115). Tip -> retriever (67, 26) is (6, 5), 7.81 ft, and the tangent misses his
 // anchor by 4.28 ft (> 2.9), on his INSIDE (the middle-of-the-ice side). The two terminal bars
 // sit 2 ft either side of the tip across travel, at (60.77, 22.99) and (61.23, 19.01); the
-// nearer is 6.92 ft from the retriever's anchor, clearing his triangle's 4.0 ft of ink by 2.92.
+// nearer is 6.92 ft from the retriever's anchor, clearing his triangle's 4.9 ft of ink by 2.02
+// (4.0 and 2.92 before W646's larger two-character triangle).
 const F1_TO = { at: 'faceoff-dot:right', dx: -8, dy: -1 };   // (61, 21)
 
 // THE TWO WHO CAN SEE IT AND CANNOT REACH IT.

@@ -227,7 +227,9 @@
  * site/scripts/lib/rink.mjs rather than remembered: a forward's circle is r 2.9 with a
  * halo stroke of 1.95, so 3.875 ft of ink from the centre; a defenceman's triangle has
  * circumradius 3.6 plus 0.4 of round-joined stroke, so 4.0, and spans only ±3.5 in x
- * because the apex points along +y; a puck is r 1.1; a route stroke is 0.7, so ±0.35; a
+ * because the apex points along +y — BUT every defenceman in this file is D1 or D2, and
+ * since W646 (3 Dec 2026, the owner's "bigger triangle") a two-character id draws at
+ * circumradius 4.5, so 4.9 of ink and ±4.3 in x; a puck is r 1.1; a route stroke is 0.7, so ±0.35; a
  * `carry` wave has amplitude 1.05, so its ink reaches ±1.4 from the spine.
  *
  * WHAT THE CAPTIONS HERE STATE. `defender-step-up` carries four rule citations, and every
@@ -304,7 +306,8 @@ const OWNER = 'content/positions/defender.md';
  *
  *   you      (38, 16)   thirteen feet inside your own blue line, so the
  *                       step-up has somewhere to come FROM. The triangle
- *                       spans x 34.5 to 41.5 (±3.5, apex on +y).
+ *                       spans x 33.7 to 42.3 (±4.3, apex on +y; W646's
+ *                       4.5 triangle for a two-character id).
  *   partner  (48, -14)  retreating on the far side, between the blue line
  *                       and the top of the faceoff circle. x = 48 rather
  *                       than 52 to buy clearance for the `partner` label:
@@ -456,7 +459,8 @@ const stepUp = {
  * the LEFT and the attack going right, so the defending end is negative x
  * and `::far` resolves there.
  *   D, D     (-26, ±11)  on their own blue line at x = -25: each triangle
- *                        spans x -29.5 to -22.5, so both straddle the
+ *                        (D1/D2, so circumradius 4.5 since W646)
+ *                        spans x -30.3 to -21.7, so both straddle the
  *                        line's 1 ft stroke. That is the picture. |y| = 11
  *                        puts each between the middle of the ice and his
  *                        own neutral-zone dot at |y| = 22 — the section's
@@ -477,8 +481,10 @@ const stepUp = {
  *                        the far faceoff circle. See the file header.
  * ROUTES.
  *   The pass (2, 20) -> (-18, 11.5). It stops 8.02 ft short of the near
- *   defenceman's centroid, which is 4.0 ft of white against his triangle's
- *   ink — a pass drawn to a receiver's anchor buries its arrowhead inside
+ *   defenceman's centroid, which is at least 3.1 ft of white against his
+ *   triangle's ink (8.02 less the 4.5 triangle's 4.9 of reach; 5.1 ft along
+ *   the pass's own line; it was 4.0 / 5.6 with the 3.6 triangle before W646)
+ *   — a pass drawn to a receiver's anchor buries its arrowhead inside
  *   the glyph. `check-arrivals.mjs` does not reach a pass by design.
  *   The forechecker's `pressure` (18, 10) -> (8, 17), 12.2 ft. Bar-ended,
  *   so it is out of scope for the arrival rule by construction; its bars

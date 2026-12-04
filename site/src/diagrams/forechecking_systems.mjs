@@ -17,9 +17,21 @@ import { WALL_POSTURE_SHORT } from './wall_contact_clauses.mjs';
 const EXIT = { at: 'faceoff-dot:right', dx: 12, dy: 4 };   // (81, 26)
 const F1_AT = { at: 'goal-line', dy: -14 };                // (89, -14)
 const F2_AT = { at: 'top-of-circle:right', dx: 14, dy: -2 }; // (68, 20)
-// Clear of the goal frame (x 89-92.3, y +-3): the defender triangle is 6.2 ft
-// across, and at dy 2 it was drawn sitting on the net's back rail.
+// Clear of the goal frame (x 89-92.3, y +-3): at dy 2 the defender triangle was drawn sitting on
+// the net's back rail. CARRIER is the one-character "D" of forecheck-angling, on the 3.6 triangle:
+// base ink 0.63 ft above the frame's ink, and its 1.0 ft white halo just clears the rail.
+// CARRIER_D1 (W646, 3 Dec 2026) is the same carrier as the two-character D1 of every other
+// diagram here except forecheck-pinch. A two-character id now draws in a triangle of
+// circumradius 4.5, 7.8 ft across; at dy 6 its base ink sat 0.17 ft above the frame and its
+// 1.0 ft halo ERASED the net's top rail, so the net read as a three-sided bracket with D1 on its
+// corner (diagram review). Raised 1.5 ft: base ink 1.68 ft above the frame's ink, halo about
+// 1.1 ft clear of it; 1.4 ft of base ink inside the end boards; the puck (OPP_PUCK) 0.53 ft from
+// his ink, at his stick. The captions say only "behind the net". Routes that START at the
+// carrier move with him. Its halo still nicks the goal line beside the base's left corner,
+// as it did at dy 6: that is set by x, and x 94 cannot move right without the halo reaching
+// the end boards.
 const CARRIER = { at: 'behind-net', dy: 6 };               // (94, 6)
+const CARRIER_D1 = { at: 'behind-net', dy: 7.5 };          // (94, 7.5)
 
 // WHERE BODY CHECKING IS BARRED -- the enumeration three captions carry (forecheck-212,
 // forecheck-roles-rotate, forecheck-2-3-lock). W457 (18 November 2026) made it ONE constant:
@@ -83,8 +95,10 @@ const CARRIER = { at: 'behind-net', dy: 6 };               // (94, 6)
 // unlike every system diagram below, which is free to use them because its section
 // already has.
 //
-// REUSES F1_AT AND CARRIER FROM forecheck-212 BELOW, DELIBERATELY, rather than inventing a
-// second pair of anchors for the same idea, and the route is forecheck-212's own route 1
+// REUSES F1_AT AND forecheck-212's CARRIER POINT, DELIBERATELY, rather than inventing a
+// second pair of anchors for the same idea (W646: forecheck-212's two-character D1 now stands
+// 1.5 ft higher, at CARRIER_D1, because of his bigger triangle; this one-character D keeps
+// CARRIER, where the 3.6 triangle leaves the net drawn whole), and the route is forecheck-212's own route 1
 // — "F1 takes away the weak side" — copied verbatim, `bow: -2` included. That route
 // already stops well short of the carrier for a reason recorded in forecheck-212's own
 // comment: two earlier attempts to draw the finish of the angle were each wrong (one
@@ -324,9 +338,12 @@ const forecheck212 = {
     // W641 wording: "carrier", not "puck carrier" -- the section's own word ("The carrier behind
     // their net will turn up the wall", 2-1-2 section; the caption's "angles the carrier"). At the
     // floor size "puck carrier" had no slot nearer D1 than the goaltender; "carrier" sits just
-    // left of him, nearer him than the G. It touches route tag 2 (placeLabels names it): there is
-    // no tag-free slot beside him, and the two stay legible at 288 px.
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER,                              label: 'carrier' },
+    // left of him, nearer him than the G. It touched route tag 2 (placeLabels named it), and stayed
+    // legible at 288 px. W646 (3 Dec 2026): with D1 raised to CARRIER_D1 the placer's slot rose
+    // 2 ft and ran "carrier" into tag 2's box. labelHint [-13, 2] keeps it at HEAD's height,
+    // (81, 9.5), leaderless and clear of the tag (placeLabels no longer warns): D1 nearer by ink
+    // by 2.58 ft (F2 next; 2.45 ft at HEAD, G next).
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER_D1,                              label: 'carrier', labelHint: [-13, 2] },
     // No labelHint (W641): the 27 Oct [-13.5, 3] is not taken at the floor size; the placer's
     // own slot (left of D2 on a short leader, beside the faceoff spot) is identical without it.
     { id: 'D2', team: 'opp', pos: 'D', at: { at: 'corner:left', dx: -4, dy: 6 }, label: 'the reverse' },
@@ -381,7 +398,7 @@ const forecheck212 = {
     // Bowed towards the end boards, so the carrier's route hugs the wall and F1's
     // arrives inside it. Bowed the other way the two curves overlay each other and
     // the picture shows one line where it means to show a forechecker and a carrier.
-    { from: CARRIER, to: EXIT, kind: 'carry', bow: -6 },
+    { from: CARRIER_D1, to: EXIT, kind: 'carry', bow: -6 },
     // 3 — F2 attacks the lane, not the puck.
     { from: F2_AT, to: { at: 'half-wall:right', dx: 9, dy: -8 }, kind: 'skate', bow: 2 },
     // 4 — the first pass. Whether it beats F2 is not settled here, and must not be.
@@ -409,8 +426,9 @@ const forecheck212 = {
 // forecheck-131, and every difference the reader sees is a difference in the
 // system.
 //
-// CARRIER is shared with forecheck-212 above deliberately: it is the same point,
-// and a second copy of it is a second place it can drift.
+// CARRIER_D1 is shared with forecheck-212 above deliberately: it is the same point,
+// and a second copy of it is a second place it can drift. (forecheck-angling's
+// one-character D uses CARRIER, 1.5 ft lower; see the W646 note at the top.)
 //
 // THE FROZEN SHAPE IS THE CLAIM. A system named for its rows is a lie if the
 // glyphs do not sit in those rows, and the reader who most needs the picture is
@@ -515,7 +533,7 @@ const forecheck212Stacked = {
 
   players: [
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER_D1 },
     { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2 },
     { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right' },
     // Unlabelled, and not for want of trying. Their winger and their partner sit
@@ -552,9 +570,12 @@ const forecheck212Stacked = {
   // the net. At bow 4 it cleared the back rail (x 92.33) by a tenth of a foot on
   // the base curve — and a carry is drawn as a wave with an amplitude of 1.25 ft
   // either side, so the drawn line sat on the net. At bow 8 the base curve crosses
-  // the middle of the ice at x 94.8 and the wave's inner edge at 93.6.
+  // the middle of the ice at x 94.9 and the wave's inner edge at 93.65 (94.8 and 93.6 from
+  // (94, 6) before W646 raised the carrier to CARRIER_D1). Its terminal tangent passes D2's
+  // 4.5 triangle by 0.18 ft of ink: D2 is the carrier's own partner in the corner he is
+  // carrying to, so it reads as the corner, not as a pass.
   routes: [
-    { from: CARRIER, to: { at: 'corner:left', dx: 4, dy: 8 }, kind: 'carry', bow: 8 },
+    { from: CARRIER_D1, to: { at: 'corner:left', dx: 4, dy: 8 }, kind: 'carry', bow: 8 },
   ],
 
   puck: OPP_PUCK,
@@ -687,11 +708,14 @@ const forecheck122 = {
   players: [
     // Opposition — identical to forecheck-212, for the comparison to mean anything.
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER_D1 },
     // The section's own counter to this system: "D-to-D passes to shift the wall",
     // and "if the whole shape simply shifts across ... D-to-D is a free reset".
-    // labelHint (W641): up and left of him on two lines, short leader.
-    { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2,             label: 'the D-to-D reset', labelHint: [-15, 6], labelWrap: true },
+    // labelHint (W641): up and left of him on two lines, short leader. W646 (3 Dec 2026): was
+    // [-15, 6]; the 4.5 ft triangle a two-character id now draws in reserves a box that slot
+    // overlapped, so the hint was refused and the label fell to one line above him across the goal
+    // line. [-15.5, 7] is the same slot half a foot out: owner D2 nearer by ink by 4.44 ft (3.83 at HEAD).
+    { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2,             label: 'the D-to-D reset', labelHint: [-15.5, 7], labelWrap: true },
     // Unlabelled (W641 diagram review): at the floor size "the outlet" had no slot beside W1 and
     // landed nearer F2's glyph than W1's. F2 is the player who jumps the outlet, so it read as
     // F2 BEING the outlet (W405). The describe and the section prose carry "the outlet"; route
@@ -725,7 +749,7 @@ const forecheck122 = {
     //     choose a play." That concession is the system, so it is route one.
     //     Bowed toward the end boards so it hugs the wall; it crosses the goal
     //     line at y = 21, nowhere near the goal mouth.
-    { from: CARRIER, to: EXIT_122, kind: 'carry', bow: -6 },
+    { from: CARRIER_D1, to: EXIT_122, kind: 'carry', bow: -6 },
     // 2 — "F2 is the one who actually creates the turnover in this system, by
     //     jumping an outlet pass that F1 has made predictable." Ordered BEFORE
     //     the pass, because jumping a pass means anticipating it — the same
@@ -879,7 +903,7 @@ const forecheck131 = {
 
   players: [
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER_D1 },
     { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2 },
     // labelHint (W641): below W1, inside the circle, leaderless.
     { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right', label: 'the outlet', labelHint: [3, -8] },
@@ -1189,8 +1213,11 @@ const forecheckPinch = {
     // through to the grid fallback and landed nearer F1 than the carrier it named.
     // The route and the caption say what a rim is.
     // labelHint (W641): just below him, leaderless; the placer's own slot was a leader nearer
-    // F1's glyph than his.
-    { id: 'D1', team: 'opp', pos: 'D', at: 'corner:right',   label: 'the rim', labelHint: [3, -7] },
+    // F1's glyph than his. W646 (3 Dec 2026): was [3, -7]; the 4.5 ft triangle a two-character id
+    // now draws in reserves a box that slot overlapped, the hint was refused, and the placer put
+    // the words 8 ft lower on a leader, 2.75 ft from F1's ink and 8.95 from D1's. [4, -8] is the
+    // old slot one foot out: leaderless, D1 nearer by ink by 2.16 ft (1.71 at HEAD).
+    { id: 'D1', team: 'opp', pos: 'D', at: 'corner:right',   label: 'the rim', labelHint: [4, -8] },
     // "by the time their defenceman has the puck down there their forwards have
     // already released above it — climbing towards their blue line looking for
     // the exit". Drawn because it is the reason the weak-side defenceman stays
@@ -1409,7 +1436,7 @@ const forecheckRolesRotate = {
     // landed nearer F2's glyph than D1's -- a wrong-player read (W405). The caption opens "Drawn
     // just after the opponents pass it defenceman to defenceman" and the dashed D1 -> D2 pass
     // shows it, so the picture loses nothing.
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER_D1 },
     { id: 'D2', team: 'opp', pos: 'D', at: ROT_D2,              label: 'the new carrier' },
     { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right' },
     { id: 'W2', team: 'opp', pos: 'F', at: 'half-wall:left' },
@@ -1437,12 +1464,19 @@ const forecheckRolesRotate = {
   routes: [
     // The D-to-D itself, round the BACK of the goal. Bowed 5 because the straight
     // chord goes through the net: sampled on the drawn quadratic, the curve's
-    // minimum x while |y| <= 3.6 is 93.4 against a back rail at 92.33, and its
-    // maximum x is 94.0 against end boards at 100. At bow 0 that minimum is 91.5,
-    // i.e. inside the goal frame. The corpus's own instruction is to take a D-to-D
+    // minimum x while |y| <= 3.6 is 93.63 against a back rail at 92.33, and its
+    // maximum x is 94.08 against end boards at 100. At bow 0 that minimum is 91.46,
+    // i.e. inside the goal frame.
+    // ENDS SHORT OF D2 (W646, 3 Dec 2026). It used to end on D2's anchor, and once D2's
+    // two-character triangle grew to circumradius 4.5 the arrowhead was painted entirely
+    // under it and vanished. The tip is now corner:left +(4, 6.5) = (86, -27.5): 4.92 ft from
+    // D2's anchor, 1.33 ft of white from his ink (clear of his 1.0 ft halo), with an end
+    // tangent of (-0.47, -0.88), so the arrowhead still points into him and reads as the pass
+    // to D2. The start is CARRIER_D1 (94, 7.5). Same rule as defender.mjs: a pass drawn to a
+    // receiver's anchor buries its arrowhead inside the glyph. The corpus's own instruction is to take a D-to-D
     // behind your own net rather than through the slot, so a picture of one cutting
     // across the goal mouth would contradict the sibling document that owns it.
-    { from: CARRIER, to: ROT_D2, kind: 'pass', bow: 5 },
+    { from: CARRIER_D1, to: { at: 'corner:left', dx: 4, dy: 6.5 }, kind: 'pass', bow: 5 },
     // The new F1 closing. `pressure`, so it ends in two bars: arrive and contain,
     // not continue through.
     // ⚠️ RE-AIMED W555 (20 Nov 2026): the old tip (75, -29) made the route (66,-26) -> (75,-29),
@@ -1582,7 +1616,7 @@ const forecheck23Lock = {
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
     // Unlabelled for the reason set out above forecheck-212-stacked: a label on a
     // player at x 94 gets pushed sideways and lands nearer the goaltender.
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER_D1 },
     { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2 },
     { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right' },
     { id: 'W2', team: 'opp', pos: 'F', at: 'half-wall:left' },
@@ -1718,7 +1752,7 @@ const forecheckPress = {
 
   players: [
     { id: 'G',  team: 'opp', pos: 'G', at: { at: 'crease', dx: -1 } },
-    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER },
+    { id: 'D1', team: 'opp', pos: 'D', at: CARRIER_D1 },
     { id: 'D2', team: 'opp', pos: 'D', at: OPP_D2 },
     { id: 'W1', team: 'opp', pos: 'F', at: 'half-wall:right' },
     { id: 'W2', team: 'opp', pos: 'F', at: 'half-wall:left' },
