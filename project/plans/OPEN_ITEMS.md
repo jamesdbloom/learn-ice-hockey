@@ -26,7 +26,7 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## In flight
 
-- None in flight. W647 shipped with record `w647_leftover_diagram_rows_2026-12-04.md`. W646 shipped in two commits: the www.iihf.com citations (record `w646_iihf_citations_and_butterfly_slide_2026-12-03.md`) and the bigger triangle for two-character ids (record `w646_bigger_triangle_two_character_ids_2026-12-03.md`).
+- None in flight. W648 shipped with record `w648_iihf_rebuilt_site_2026-12-06.md`. W647 shipped with record `w647_leftover_diagram_rows_2026-12-04.md`. W646 shipped in two commits: the www.iihf.com citations (record `w646_iihf_citations_and_butterfly_slide_2026-12-03.md`) and the bigger triangle for two-character ids (record `w646_bigger_triangle_two_character_ids_2026-12-03.md`).
 - W641 shipped as ce5ac388 with record `w641_rink_label_floor_four_modules_2026-12-01.md`.
 - W640 shipped as e5aac025.
 - W639 shipped as 442523c2.
@@ -66,8 +66,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## 6. Sources and tooling
 
-- **Three IIHF coaching drills cited by skating.md (19530, 19527, 19545) have no archived copy (W646).** www.iihf.com answers robots with a 429 challenge. skating.md discloses it and sends the reader to USA Hockey Goaltending and Hockey Alberta's Goaltender Guide. Re-test in a real browser, or when the new IIHF site launches; if the pages return, drop the disclosure.
-- **IIHF 2026/27 Situation Handbook has no complete archived copy (W639).** (3 Dec, W646: www.iihf.com itself now answers robots with a 429 Vercel challenge, so re-test with a real browser.) Its 18 citations in 17 content/ files are still dead `blob.iihf.com` links, and only goaltender.md's trailer tells the reader so. Treat all 18 as one claim when this closes. A 5 MiB prefix capture might cover the cited sections; that is untested. The only Wayback capture (`20260815095500`) is truncated at 5 MiB of 32 MB. Re-test when the new IIHF site launches, or find a complete copy elsewhere (archive.today, a federation mirror). 
 - **PWHL 2026-27, remainder.** The Sources trailers that cite the 2025-26 PDF record what was read and when, so they are accurate provenance and stay as they are. Re-point a trailer only when its rule is re-read in the new book. [The "summary layers built on the old rule" sweep is dropped under the 23 Nov bar: it is a speculative sweep with no named defect.]
 - **Hockey Canada PDF.** The PDF itself is still not in sources/; only its two extractions are. The Appendix D scramble note was added to sources/README.md on 23 Nov. Fetch the PDF only if a page needs it. (W385 (8))
 - **The IHUK-distributed compressed IIHF PDF.** It bears on the In-House edition contradiction. It needs an unfiltered network, so the owner must fetch it.

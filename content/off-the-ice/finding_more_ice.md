@@ -139,7 +139,7 @@ Ask who coaches it, what level it suits, how many players there are per coach an
 
 ### Anywhere else
 
-> - Search for your country's national ice hockey federation by name, then ring the rink. If you don't know its name, the IIHF lists every federation it recognises; its own page is offline for now, so use the [archived copy of the list](https://web.archive.org/web/20261031123030/https://www.iihf.com/en/associations).
+> - Search for your country's national ice hockey federation by name, then ring the rink. If you don't know its name, the IIHF [lists every federation it recognises](https://www.iihf.com/member-national-associations). Its live pages do not link each federation's own website, so the [archived copy of the list](https://web.archive.org/web/20261031123030/https://www.iihf.com/en/associations) is the quicker route.
 
 ---
 

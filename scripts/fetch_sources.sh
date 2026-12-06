@@ -37,6 +37,8 @@ DOCS=(
   # is a rebuild holding page). The IIHF lines below fetch byte-identical Wayback `id_` captures,
   # each verified by MD5 or byte-identical extraction against the file on disk (sources/README.md).
   # The original URL stays inside each Wayback URL. Re-point to iihf.com if the documents return.
+  # 6 Dec 2026: the rebuilt site carries only the CURRENT (2026/27) books; the 2025/26 lines stay
+  # on Wayback.
   "iihf_rules|https://www.iihf.com/|https://web.archive.org/web/20261116100957id_/https://blob.iihf.com/iihf-media/iihfmvc/media/contentimages/3_the_iihf/2025-26_iihf_rulebook_22122025-v1.pdf"
   # ⚠️ THIS URL CHANGED WHAT IT SERVES WITHOUT CHANGING. It fetched **v1.0, June 2025** in July
   # 2026 (that file is sources/iihf_situations.txt) and serves **v1.1, August 2025** as of
@@ -60,12 +62,18 @@ DOCS=(
   # See "The IIHF published 2026/27 books, and the faceoff regime changed" in sources/README.md.
   # ⚠️ These are ADDITIONAL files, not replacements. Do not point the 2025/26 entries at them —
   # the corpus cites 2025/26 by name and those citations are honest about their edition.
-  "iihf_rules_2026-27|https://www.iihf.com/|https://web.archive.org/web/20261028182404id_/https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf"
-  # ⚠️ 1 Dec 2026: DEAD, and NOT re-pointed. The Wayback Machine holds one capture (20260815095500)
-  # and it is TRUNCATED at 5,242,880 of 32,298,048 bytes. No complete archived copy is known.
-  # sources/iihf_situations_2026-27.txt was extracted on 29 Aug 2026 from the full file; keep it.
-  "iihf_situations_2026-27|https://www.iihf.com/|https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/officiating%20files/situation%20handbook/2026-27_iihf_situation_handbook.pdf"
-  "iihf_disciplinary_regs_2026|https://www.iihf.com/|https://web.archive.org/web/20260318215815id_/https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/regulations/2026/2026_iihf_disciplinary_regulations_-_final.pdf"  # in effect 6 Oct 2025; see sources/README.md
+  # 6 Dec 2026: back on the rebuilt IIHF site (www.iihf.com/rules-regulations). This 9.3 MB PDF is a
+  # different file from the 13.6 MB Wayback capture, but its pdftotext -layout is byte-identical to
+  # sources/iihf_rules_2026-27.txt. Old source: web.archive.org/web/20261028182404id_/<blob URL>.
+  "iihf_rules_2026-27|https://www.iihf.com/|https://content-delivery-api.iihf.com/media/urwiu40k/iihf-official-rule-book-2026-27.pdf"
+  # 6 Dec 2026: back on the rebuilt IIHF site (www.iihf.com/officiating, Downloads). The old
+  # blob.iihf.com URL is NXDOMAIN and its only Wayback capture is truncated. This 3.0 MB PDF's
+  # pdftotext -layout is byte-identical to sources/iihf_situations_2026-27.txt (extracted on
+  # 29 Aug 2026 from the 32 MB original, which /rules-regulations also links as media/zgbbr2j3/).
+  "iihf_situations_2026-27|https://www.iihf.com/|https://content-delivery-api.iihf.com/media/h51dkmjv/iihf-official-situation-handbook-2026-27.pdf"
+  # 6 Dec 2026: back on the rebuilt IIHF site (www.iihf.com/rules-regulations), sha256 and cmp
+  # identical to the file on disk. Old source: web.archive.org/web/20260318215815id_/<blob URL>.
+  "iihf_disciplinary_regs_2026|https://www.iihf.com/|https://content-delivery-api.iihf.com/media/gu3pa1jn/iihf_disciplinary_regulations_2026.pdf"  # in effect 6 Oct 2025; see sources/README.md
   # adultsskatetoo_how_to_fall is an HTML page, not a PDF, so this script does not fetch it:
   # https://adultsskatetoo.com/pages/how-to-fall-safely-and-get-back-up-on-ice (browser UA; see sources/README.md)
   "nhl_rules|https://www.nhl.com/|https://media.d3.nhle.com/image/private/t_document/prd/slwjuaqwmuvj5bkplixo.pdf"
