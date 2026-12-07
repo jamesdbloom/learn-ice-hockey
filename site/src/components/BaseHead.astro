@@ -173,6 +173,11 @@ const jsonLd = {
       author: { '@type': 'Person', name: SITE_AUTHOR, url: SITE_AUTHOR_URL },
       publisher: { '@type': 'Person', name: SITE_AUTHOR, url: SITE_AUTHOR_URL },
       ...(section ? { articleSection: section } : {}),
+      // The page's own share card, so Google's Article check has the image it asks
+      // for. Only when the card was actually written, like og:image above.
+      ...(og
+        ? { image: { '@type': 'ImageObject', url: `${siteBase}${og.image}`, width: og.width, height: og.height } }
+        : {}),
       ...(dateModified ? { dateModified } : {}),
       // Only on a document. On the home page the WebSite node *is* the site,
       // and `isPartOf` pointing at its own @id asserts that it contains itself.
