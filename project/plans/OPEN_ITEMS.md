@@ -54,14 +54,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## 5. Diagrams
 
-- **Rink diagram labels on a phone (measured W639, 1 Dec; the OWNER chose "both, module by module" on 1 Dec).** Every size is a per-call literal in `site/scripts/lib/rink.mjs` (no floor). At 320 px on a half sheet: role labels 7.84 px, D tokens 7.28, two-character D 6.02, rink-map vocabulary 6.72. 197 of 201 rink diagrams have text under 11 px. The proposal:
-  - (1) DONE in W639: one-character forward tokens fs 3 → 3.9 (10.9 px on a half sheet at 320; ~12.2 px on a full sheet, which is held at 640 px), 348 tokens in 139 SVGs, nothing else moved;
-  - (2) DONE in W640 for zone_entries and in W641 for offensive_zone_play, positions, forechecking_systems and special_teams: `LABEL_MIN = 3.95` ft for role and zone labels (10.9 px at 320 in a 288 px column), behind a per-spec `labelFloor` flag, with two-line wrapping, a label gap and a guarded spot knockout. The other modules follow;
-  - (3) DONE in W640: a CSS width cap of 560 px on FLOORED half sheets only, so desktop labels stay at ~21 px;
-  - excluded: route tags (collisions). The rinkSvg end-zone maps were redesigned separately in W643 and are floored through rinkSvg's own `labels` config.
-
-  Simulated cost of (2): 0 collisions, but 110 of 154 half sheets change and 218 labels move. +43 labels sit nearer another glyph (the W405 wrong-player risk), so each changed diagram needs a diagram-reviewer read. Two-character tokens and D triangles can't grow without a bigger glyph (radius 2.9 is asserted by check-arrivals and check_geometry). The worklist and data are in that session's scratchpad (`w639_rink/worklist_P3.95_F3.9.tsv`); regenerate them if they are gone.
-- **Rink label floor: DONE across the site (W640–W643).** 153 of 154 half sheets are floored by playSvg; the end-zone vocabulary map was split into two rinkSvg maps in W643 at ~11 px (zone names ~10.4 px).
 - **Cosmetic, carry only if a module is edited anyway:** in `cross-ice-in-your-own-end`, F3's curve hugs the circle line. (W623)
 
 ## 6. Sources and tooling
