@@ -101,6 +101,23 @@ function cdata(value: string): string {
 // ⚠️ The pubDate constant and the ordering now live in src/lib/podcast-feed.ts.
 
 /**
+ * The show's Podcasting 2.0 identity (`<podcast:guid>`), which directories such as Podcast
+ * Index use to recognise the show if its feed ever moves.
+ *
+ * The namespace's own docs (docs/tags/guid.md, read 7 December 2026) define it as a UUIDv5 of
+ * the feed URL "with the protocol scheme and trailing slashes stripped off", in the namespace
+ * ead4c236-bf58-58c6-a2c6-a6b28d128cb6. Computed over `learn-ice-hockey.com/feed/podcast.xml`;
+ * the same computation reproduces both worked examples on that page.
+ *
+ * ⚠️ HARD-CODED, NEVER DERIVED FROM `site` OR THE REQUEST. Its whole job is to stay the same
+ * when the feed URL changes. Recomputing it from a new domain would announce a different show.
+ *
+ * No `<podcast:transcript>` is emitted: no episode has a published transcript, and a document
+ * page is not one. No `<podcast:locked>` either: whether to lock the feed is the owner's call.
+ */
+const PODCAST_GUID = '0d8a4938-4722-5347-b02f-c95436abdc55';
+
+/**
  * ⚠️ THE LINK BACK TO THE SITE MUST BE AN ANCHOR, NOT A BARE URL.
  * Read from both platforms' own documentation on 10 September 2026:
  *   - Apple, A Podcaster's Guide to RSS: episode `<description>` accepts "some HTML
@@ -149,7 +166,10 @@ export const GET: APIRoute = ({ site }) => {
         page,
         notes:
           `<p>${html(doc.description)}</p>` +
-          `<p>Full text, diagrams and sources at ` +
+          // ⚠️ "The full guide", never "the full text" or "transcript": no episode is a
+          // reading of its page (see PODCAST_DESCRIPTION in consts.ts), so the page is where
+          // a listener goes deeper, not a written copy of what they heard.
+          `<p>Read the full guide, with diagrams and sources, at ` +
           `<a href="${html(page)}">${html(page.replace(/^https?:\/\//, ''))}</a></p>`,
       };
     }
@@ -204,7 +224,7 @@ export const GET: APIRoute = ({ site }) => {
     .join('\n');
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
   <channel>
     <title>${xml(SITE_TITLE)}</title>
     <link>${origin}/</link>
@@ -229,6 +249,7 @@ export const GET: APIRoute = ({ site }) => {
       <link>${origin}/</link>
     </image>
     <atom:link href="${origin}/feed/podcast.xml" rel="self" type="application/rss+xml" />
+    <podcast:guid>${PODCAST_GUID}</podcast:guid>
 ${items}
   </channel>
 </rss>

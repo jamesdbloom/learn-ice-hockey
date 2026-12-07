@@ -1,9 +1,28 @@
 /** Site-wide configuration. */
 
 export const SITE_TITLE = 'Ice Hockey — Learning to Play the Game';
+/** The visible header brand and the citation's publication name. Not the tab title. */
 export const SITE_SHORT_TITLE = 'Learning to Play the Game';
+/**
+ * The suffix of every page's `<title>` except the home page's, which is SITE_TITLE.
+ *
+ * It names the site the way the web app manifest, the downloads and the home page's
+ * lede already do, and it carries the words people search for. "Skating — Learning to
+ * Play the Game" said nothing about which game. Kept short because search results
+ * truncate a title at about 60 characters: the longest document title makes 54.
+ *
+ * ⚠️ `<title>` ONLY. Open Graph and twitter titles stay the page's own title, because
+ * a share card shows `og:site_name` beside it; the header keeps SITE_SHORT_TITLE.
+ */
+export const SITE_NAME = 'Learn Ice Hockey';
+/*
+  The meta description on every page without its own, the home page's Open Graph
+  description and the article RSS channel description. Written for someone choosing
+  a search result, so it says what a reader gets rather than what the site is made of.
+  ⚠️ `scripts/build-og.mjs` keeps its own copy for the home page's share image.
+*/
 export const SITE_DESCRIPTION =
-  'A documentation corpus for learning ice hockey: where to be, how to execute, how to read the play, and how five players work as one unit.';
+  'A free guide to learning ice hockey: where to be on the ice, how to skate, pass and shoot, how to read the play, and how five players work as one unit.';
 
 /**
  * The podcast episodes.
@@ -88,9 +107,9 @@ export const SITE_AUTHOR_URL = 'https://github.com/jamesdbloom';
  * under the show title, and what a listener reads before subscribing.
  *
  * ⚠️ DELIBERATELY NOT `SITE_DESCRIPTION`, and the two must not be merged back.
- * `SITE_DESCRIPTION` is the meta description on every page, the homepage lede
- * and the article RSS channel description — it describes a documentation corpus,
- * because that is what the site is. This one is written in the podcast's voice
+ * `SITE_DESCRIPTION` is the site's default meta description and the article RSS
+ * channel description — it describes the website and what a reader learns there.
+ * This one is written in the podcast's voice
  * and set by the owner on 10 September 2026. Pointing the feed at
  * `SITE_DESCRIPTION` again would make the show sound like a by-product of a
  * website; pointing the site at this one would have the homepage announce

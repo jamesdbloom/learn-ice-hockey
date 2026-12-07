@@ -1,23 +1,38 @@
 ---
 import {
-  SITE_TITLE, SITE_SHORT_TITLE, SITE_DESCRIPTION, SITE_AUTHOR, SITE_AUTHOR_URL,
-  GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION,
+  SITE_TITLE, SITE_NAME, SITE_DESCRIPTION, SITE_AUTHOR, SITE_AUTHOR_URL,
+  GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION, AUDIO_ENABLED,
 } from '../consts';
 import { LAYERS } from '../data/nav';
 import ogManifest from '../data/og.json';
 
-interface Props {
+export interface Props {
   title?: string;
   description?: string;
   /** "article" for documents, "website" for index pages. */
   ogType?: 'website' | 'article';
   /** Section shown in Open Graph metadata (the corpus layer). */
   section?: string;
+  /** ISO 8601 date the page's source last changed in git. Absent when unknown. */
+  dateModified?: string;
+  /** The podcast episodes this page plays, already filtered to those that exist,
+   *  are switched on and are in the feed. See `[...slug].astro`. */
+  episodes?: PageEpisode[];
 }
 
-const { title, description, ogType = 'website', section } = Astro.props;
+export interface PageEpisode {
+  /** `conversation` or `principles`; makes the node's @id unique on the page. */
+  formatId: string;
+  /** The feed item's <itunes:title> (the item <title> adds a season prefix), e.g. "Skating — Conversation". */
+  name: string;
+  /** Site-relative audio URL from the episode manifest. */
+  audio: string;
+  durationS: number;
+}
 
-const pageTitle = title ? `${title} — ${SITE_SHORT_TITLE}` : SITE_TITLE;
+const { title, description, ogType = 'website', section, dateModified, episodes = [] } = Astro.props;
+
+const pageTitle = title ? `${title} — ${SITE_NAME}` : SITE_TITLE;
 const pageDescription = description ?? SITE_DESCRIPTION;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const siteBase = (Astro.site ?? new URL('/', Astro.url)).href.replace(/\/$/, '');
@@ -34,8 +49,16 @@ const siteBase = (Astro.site ?? new URL('/', Astro.url)).href.replace(/\/$/, '')
   above, and the breadcrumb trail is read off the URL path rather than from a
   hand-kept list that could drift out of step with the routes.
 
-  No `datePublished`. The layout does not carry document dates, and a fabricated
-  one is worse than an absent one — Google treats a date it can see as a claim.
+  `dateModified` only on a document, and only when the build could read it from
+  git (scripts/extract-meta.mjs, which emits nothing from a shallow clone rather
+  than stamping every document with the deploy commit). Never the build clock: a
+  fabricated date is worse than an absent one — Google treats a date it can see as
+  a claim. Hubs, the home page, search, downloads and the Basics carry no date,
+  because no one source file's history is the history of the page.
+
+  No `datePublished`, for the reason extract-meta.mjs gives: a first commit is not
+  a publication date for a document written before the site existed or split out
+  of an older one.
 */
 /*
   The trail is Home → Section → document.
@@ -96,6 +119,44 @@ const og = (ogManifest as Record<string, { image: string; width: number; height:
   Astro.url.pathname
 ];
 
+/*
+  The podcast episodes this page plays, so a search engine knows the page has them.
+
+  One PodcastEpisode per episode in the player, each part of the one show the feed
+  publishes, with that feed as the series' `webFeed`. The series `name` is the feed's
+  own channel title. ⚠️ NOT a `transcript`, NOT a `description` calling it a reading
+  of the page, and nothing linking it as the page's `audio`: the episodes are not
+  verbatim readings of their documents (see AUDIO_ENABLED's notes in consts.ts), so
+  any of those would assert something false. They are episodes on the same subject.
+
+  The caller passes only episodes that are switched on and in the feed, so every
+  `partOfSeries` here is true of the feed as built.
+*/
+const isoDuration = (seconds: number) => {
+  const s = Math.round(seconds);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  return `PT${h ? `${h}H` : ''}${m ? `${m}M` : ''}${r || (!h && !m) ? `${r}S` : ''}`;
+};
+const feedUrl = `${siteBase}/feed/podcast.xml`;
+const series = { '@type': 'PodcastSeries', '@id': `${siteBase}/#podcast`, name: SITE_TITLE, url: `${siteBase}/podcast/`, webFeed: feedUrl };
+const podcastNodes = (AUDIO_ENABLED ? episodes : []).map((ep) => ({
+  '@type': 'PodcastEpisode',
+  '@id': `${canonical}#podcast-${ep.formatId}`,
+  url: canonical,
+  name: ep.name,
+  inLanguage: 'en-GB',
+  duration: isoDuration(ep.durationS),
+  associatedMedia: {
+    '@type': 'AudioObject',
+    contentUrl: `${siteBase}${ep.audio}`,
+    encodingFormat: 'audio/x-m4a',
+    duration: isoDuration(ep.durationS),
+  },
+  partOfSeries: series,
+}));
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -112,6 +173,7 @@ const jsonLd = {
       author: { '@type': 'Person', name: SITE_AUTHOR, url: SITE_AUTHOR_URL },
       publisher: { '@type': 'Person', name: SITE_AUTHOR, url: SITE_AUTHOR_URL },
       ...(section ? { articleSection: section } : {}),
+      ...(dateModified ? { dateModified } : {}),
       // Only on a document. On the home page the WebSite node *is* the site,
       // and `isPartOf` pointing at its own @id asserts that it contains itself.
       ...(canonical === `${siteBase}/`
@@ -119,6 +181,7 @@ const jsonLd = {
         : { isPartOf: { '@type': 'WebSite', '@id': `${siteBase}/`, name: SITE_TITLE, url: `${siteBase}/` } }),
     },
     { '@type': 'BreadcrumbList', itemListElement: breadcrumb },
+    ...podcastNodes,
   ],
 };
 ---
@@ -167,6 +230,12 @@ const jsonLd = {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" href="/sitemap.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
+{/* On every page, not only those with a player: it is the show's feed, and a
+    feed-aware browser or crawler finds it from whichever page it lands on. Gated
+    with the player, so a switched-off podcast is not advertised. */}
+{AUDIO_ENABLED && (
+  <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} (podcast)`} href="/feed/podcast.xml" />
+)}
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 

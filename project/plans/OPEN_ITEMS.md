@@ -26,7 +26,7 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## In flight
 
-- None in flight. W648 shipped with record `w648_iihf_rebuilt_site_2026-12-06.md`. W647 shipped with record `w647_leftover_diagram_rows_2026-12-04.md`. W646 shipped in two commits: the www.iihf.com citations (record `w646_iihf_citations_and_butterfly_slide_2026-12-03.md`) and the bigger triangle for two-character ids (record `w646_bigger_triangle_two_character_ids_2026-12-03.md`).
+- None in flight. W649 shipped with record `w649_search_and_podcast_visibility_2026-12-07.md`. W648 shipped with record `w648_iihf_rebuilt_site_2026-12-06.md`. W647 shipped with record `w647_leftover_diagram_rows_2026-12-04.md`. W646 shipped in two commits: the www.iihf.com citations (record `w646_iihf_citations_and_butterfly_slide_2026-12-03.md`) and the bigger triangle for two-character ids (record `w646_bigger_triangle_two_character_ids_2026-12-03.md`).
 - W641 shipped as ce5ac388 with record `w641_rink_label_floor_four_modules_2026-12-01.md`.
 - W640 shipped as e5aac025.
 - W639 shipped as 442523c2.
@@ -64,6 +64,7 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
+- **PODCAST_DESCRIPTION.** It says "Every topic now comes in two formats", but The Basics' 13 episodes are one format, and the new /podcast/ page shows both side by side. The wording is yours (10 Sept), so reword it or keep it. (W649)
 - **Podcasts.** An ear test of a sample of the two-voice episodes.
 - **Screen reader.** A real screen-reader pass of the site. (W472 (2))
 

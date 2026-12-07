@@ -117,7 +117,15 @@ jobs:
       id-token: write   # required to mint the OIDC token
       contents: read
     steps:
+      # Full history, not the default depth-1 clone. The build reads each
+      # document's last-modified date from `git log` (site/scripts/extract-meta.mjs)
+      # for the sitemap's <lastmod> and the Article `dateModified`. In a shallow
+      # clone HEAD is the only commit, so every document would claim to have
+      # changed on every deploy; the script detects that and emits no dates, so
+      # dropping this line costs the dates rather than falsifying them.
       - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4.1.0
         with:

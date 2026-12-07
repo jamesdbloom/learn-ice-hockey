@@ -14,10 +14,20 @@ export const GET: APIRoute = ({ site }) => {
   // Driven off LAYERS rather than a list, so a merged or renamed layer leaves
   // the sitemap automatically — which is what you want, because the URL it
   // leaves behind becomes a redirect, and a redirect must never be sitemapped.
+  // `<lastmod>` only for a document, and only when extract-meta.mjs read a date from
+  // git: never the build clock, and nothing for a page that is not one source file.
+  const lastmod = new Map(
+    READING_ORDER.flatMap((d) => {
+      const date = (d as typeof d & { dateModified?: string }).dateModified;
+      return date ? [[d.href, date] as const] : [];
+    }),
+  );
   const paths = [
     '/',
     '/search/',
     '/downloads/',
+    // The podcast's own landing page; it lists no episodes with the audio off.
+    ...(AUDIO_ENABLED ? ['/podcast/'] : []),
     // The Basics listing page; with the audio switched off it lists no episodes.
     ...(AUDIO_ENABLED ? [BASICS_PATH] : []),
     ...LAYERS.map((l) => `/${l.id}/`),
@@ -26,7 +36,12 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${origin}${p}</loc></url>`).join('\n')}
+${paths
+  .map((p) => {
+    const date = lastmod.get(p);
+    return `  <url><loc>${origin}${p}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+  })
+  .join('\n')}
 </urlset>
 `;
 

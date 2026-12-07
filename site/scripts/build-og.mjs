@@ -62,7 +62,7 @@ const RULE = '#e3e3e0';
 
 const SITE_SHORT_TITLE = 'Learning to Play the Game';
 const SITE_DESCRIPTION =
-  'A documentation corpus for learning ice hockey: where to be, how to execute, how to read the play, and how five players work as one unit.';
+  'A free guide to learning ice hockey: where to be on the ice, how to skate, pass and shoot, how to read the play, and how five players work as one unit.';
 const DOMAIN = 'learn-ice-hockey.com';
 
 const esc = (s) =>
@@ -172,6 +172,13 @@ function targets() {
     eyebrow: SITE_SHORT_TITLE,
     title: 'Downloads',
     description: 'The whole corpus as EPUB, PDF and Markdown, for reading offline.',
+  });
+  out.push({
+    key: 'podcast',
+    path: '/podcast/',
+    eyebrow: SITE_SHORT_TITLE,
+    title: 'Podcast',
+    description: 'Every episode of the show, season by season, and the feed to subscribe to.',
   });
 
   return out;

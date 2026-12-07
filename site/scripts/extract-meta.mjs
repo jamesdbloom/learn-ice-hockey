@@ -15,6 +15,7 @@
 
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -208,6 +209,75 @@ function extract(id, source) {
   return { id, title, description, related };
 }
 
+/**
+ * When each document last changed, read from git history: the committer date of
+ * the newest commit that touched `content/<id>.md`. It becomes `dateModified` in
+ * the Article JSON-LD and `<lastmod>` in the sitemap.
+ *
+ * ⚠️ RETURNS AN EMPTY MAP RATHER THAN A WRONG DATE, and the shallow-clone case is
+ * the reason this function exists in this shape. `actions/checkout` defaults to a
+ * depth-1 clone, where the only commit there is is HEAD — so every document would
+ * be stamped with the date of whatever commit was deployed, and every deploy would
+ * tell search engines that all of them had just changed. That is a fabricated date
+ * with a plausible face. The deploy job asks for full history (`fetch-depth: 0`),
+ * but a build that cannot prove it has it emits no date at all: no git, not a
+ * repository, or `--is-shallow-repository` anything but "false" all mean absent.
+ *
+ * Never the build clock and never the file's mtime: a checkout sets every mtime to
+ * the moment of the clone, which is the same fabrication by another route.
+ *
+ * Committer date, not author date: it is when the change landed on the branch
+ * that deploys, which is the nearer of the two to when a reader could see it.
+ *
+ * No `datePublished`. A first-commit date is not a publication date here: several
+ * documents were committed before the site that publishes them existed, and some
+ * were created by splitting or moving an older file, which `--follow` reports
+ * inconsistently. An absent date is honest; an unreliable one is a claim.
+ *
+ * A document with uncommitted edits keeps its last COMMITTED date. Only a clean
+ * checkout is ever deployed, so that is correct where it matters.
+ */
+function gitLastModified() {
+  const dates = new Map();
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: CONTENT_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+  let top;
+  try {
+    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') {
+      warnings.push('git history is shallow or unavailable — no document dates emitted');
+      return dates;
+    }
+    top = git('rev-parse', '--show-toplevel').trim();
+  } catch {
+    warnings.push('git is unavailable or this is not a repository — no document dates emitted');
+    return dates;
+  }
+  const prefix = path.relative(top, CONTENT_ROOT).split(path.sep).join('/') + '/';
+  // Newest first, so the first time a path appears is its latest change. `-z` keeps
+  // paths unquoted; `--no-renames` makes a renamed file count as changed at the
+  // rename, which is when its URL's content last moved.
+  let out;
+  try {
+    out = git('log', '-z', '--no-renames', '--format=%x01%cI', '--name-only', '--', '.');
+  } catch {
+    warnings.push('git log failed — no document dates emitted');
+    return dates;
+  }
+  let date = null;
+  for (const token of out.split('\0')) {
+    let t = token.replace(/^\n+/, '');
+    if (t.startsWith('\x01')) {
+      const nl = t.indexOf('\n');
+      date = (nl === -1 ? t.slice(1) : t.slice(1, nl)).trim();
+      t = nl === -1 ? '' : t.slice(nl + 1).replace(/^\n+/, '');
+    }
+    if (!t || !date || !t.startsWith(prefix) || !t.endsWith('.md')) continue;
+    const id = t.slice(prefix.length, -3);
+    if (!dates.has(id)) dates.set(id, date);
+  }
+  return dates;
+}
+
 async function main() {
   if (!existsSync(CONTENT_ROOT)) {
     console.error(`extract-meta: content directory not found at ${CONTENT_ROOT}`);
@@ -216,11 +286,14 @@ async function main() {
 
   const files = await collectMarkdown(CONTENT_ROOT);
   const docs = {};
+  const modified = gitLastModified();
 
   for (const rel of files) {
     const id = rel.replace(/\.md$/, '').split(path.sep).join('/');
     const source = await readFile(path.join(CONTENT_ROOT, rel), 'utf8');
     docs[id] = extract(id, source);
+    // Absent, not null, when unknown: consumers test for the key.
+    if (modified.has(id)) docs[id].dateModified = modified.get(id);
   }
 
   // --- Cross-check against the declared reading order ---------------------

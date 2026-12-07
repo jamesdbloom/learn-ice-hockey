@@ -9,6 +9,7 @@ import CiteThis from '../components/CiteThis.astro';
 import ReadingTools from '../components/ReadingTools.astro';
 import { getDoc, getNeighbours } from '../data/nav';
 import { episodesFor } from '../data/podcast';
+import { principlesInFeed } from '../lib/podcast-feed';
 import { AUDIO_ENABLED } from '../consts';
 
 export async function getStaticPaths() {
@@ -35,7 +36,22 @@ const playerFormats = episodesFor(entry.id).map(({ format, episode }) => ({
 }));
 const hasPlayer = AUDIO_ENABLED && playerFormats.length > 0;
 
+// The same episodes, for the page's structured data. Filtered to the formats the
+// feed actually carries, because the markup names the feed as their series.
+const headEpisodes = hasPlayer
+  ? episodesFor(entry.id)
+      .filter(({ format }) => format.id === 'conversation' || principlesInFeed())
+      .map(({ format, episode }) => ({
+        formatId: format.id,
+        name: `${episode.title} — ${format.label}`,
+        audio: episode.audio,
+        durationS: episode.duration_s,
+      }))
+  : [];
+
 const doc = getDoc(entry.id);
+// From git history via extract-meta.mjs; absent when the build could not know it.
+const dateModified = (doc as typeof doc & { dateModified?: string }).dateModified;
 const { prev, next } = getNeighbours(entry.id);
 ---
 
@@ -44,6 +60,8 @@ const { prev, next } = getNeighbours(entry.id);
   description={doc.description}
   ogType="article"
   section={doc.layerTitle}
+  dateModified={dateModified}
+  episodes={headEpisodes}
   withToc={true}
   {/* ⚠️ AUDIO_ENABLED, not `true`. `hasPlayer` raises `--player-h`, which
       `scroll-padding-top` adds — and AudioPlayer renders behind this same flag.

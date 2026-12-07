@@ -304,5 +304,11 @@
     "width": 1200,
     "height": 630,
     "alt": "Downloads"
+  },
+  "/podcast/": {
+    "image": "/og/podcast.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Podcast"
   }
 }

@@ -1,5 +1,6 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
+import type { Props as HeadProps } from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { VERSION_COMMENT } from '../lib/build-version.mjs';
@@ -22,6 +23,9 @@ interface Props {
   /** True when the player carries the two-format toggle. On a narrow screen that
    *  bar wraps to two rows, so `--player-h` must grow with it (global.css). */
   playerMulti?: boolean;
+  /** Passed through to BaseHead's structured data and nowhere else. */
+  dateModified?: HeadProps['dateModified'];
+  episodes?: HeadProps['episodes'];
 }
 
 const {
@@ -33,6 +37,8 @@ const {
   bare = false,
   hasPlayer = false,
   playerMulti = false,
+  dateModified,
+  episodes,
 } = Astro.props;
 const htmlClass = hasPlayer ? (playerMulti ? 'has-player has-player--multi' : 'has-player') : undefined;
 ---
@@ -41,7 +47,14 @@ const htmlClass = hasPlayer ? (playerMulti ? 'has-player has-player--multi' : 'h
 <html lang="en-GB" class={htmlClass}>
   <head>
     <Fragment set:html={`<!-- ${VERSION_COMMENT} -->`} />
-    <BaseHead title={title} description={description} ogType={ogType} section={section} />
+    <BaseHead
+      title={title}
+      description={description}
+      ogType={ogType}
+      section={section}
+      dateModified={dateModified}
+      episodes={episodes}
+    />
     <slot name="head" />
   </head>
   <body>

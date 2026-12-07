@@ -1,0 +1,153 @@
+---
+/*
+  /podcast/ — the show's own page: what it is, the feed address, and every episode the feed
+  carries, grouped and numbered exactly as a podcast app shows them.
+
+  ⚠️ BUILT FROM feedItems(), THE SAME FUNCTION THE FEED RENDERS FROM, so this list cannot
+  drift from what subscribers get: the same episodes, seasons, numbers and order. Never a
+  hand list.
+
+  ⚠️ NO PLAYERS. Ninety-odd <audio> elements would make a slow page for no gain: each
+  document's own page already carries its player, and The Basics has its own listing page.
+  Each row links there instead.
+
+  ⚠️ NO APPLE OR SPOTIFY BUTTONS HERE. The Spotify link and the reasoning for it live on
+  /downloads/ and are registered in the link baseline; Apple has no verified show URL, and a
+  guessed one would be a fabricated citation.
+*/
+import Base from '../layouts/Base.astro';
+import { getDoc } from '../data/nav';
+import { BASICS_LABEL, BASICS_PATH, minutes } from '../data/podcast';
+import { feedItems, seasonTitle, type FeedItem } from '../lib/podcast-feed';
+import { AUDIO_ENABLED, PODCAST_DESCRIPTION } from '../consts';
+
+const origin = (Astro.site ?? new URL('http://localhost/')).origin;
+const feedPath = '/feed/podcast.xml';
+const feedUrl = `${origin}${feedPath}`;
+
+const items = AUDIO_ENABLED ? feedItems() : [];
+const hasBasics = items.some((it) => it.basics);
+
+/** One row per document (its formats side by side), or per Basics topic. */
+interface Row {
+  key: string;
+  title: string;
+  href: string;
+  eps: { episodeNumber: number; label: string; duration_s: number }[];
+}
+interface Season {
+  season: number;
+  title: string;
+  rows: Row[];
+}
+
+const seasons: Season[] = [];
+for (const it of items) {
+  let s = seasons.find((x) => x.season === it.season);
+  if (!s) {
+    s = { season: it.season, title: seasonTitle(it.season), rows: [] };
+    seasons.push(s);
+  }
+  const { key, title, href, label } = rowFor(it);
+  let row = s.rows.find((r) => r.key === key);
+  if (!row) {
+    row = { key, title, href, eps: [] };
+    s.rows.push(row);
+  }
+  row.eps.push({ episodeNumber: it.episodeNumber, label, duration_s: it.media.duration_s });
+}
+
+function rowFor(it: FeedItem): { key: string; title: string; href: string; label: string } {
+  if (it.episode && it.format) {
+    const doc = getDoc(it.episode.doc_id);
+    return { key: doc.id, title: doc.title, href: doc.href, label: it.format.label };
+  }
+  const ep = it.basics!;
+  return { key: ep.slug, title: ep.title, href: `${BASICS_PATH}#${ep.slug}`, label: BASICS_LABEL };
+}
+
+const description = 'The podcast that teaches you to think the game: the feed address and every episode, grouped the way your podcast app shows them.';
+---
+
+{/* bare: a standalone page, the same single-column shell as /downloads/. */}
+<Base title="Podcast" description={description} bare={true}>
+  <main class="main" id="main" tabindex="-1">
+    <article>
+      <h1>Podcast</h1>
+      <p>{PODCAST_DESCRIPTION}</p>
+
+      {!AUDIO_ENABLED && (
+        <p>
+          <strong>Not published yet.</strong> The episodes are recorded but not on the server
+          yet. The feed and the episode list will appear here once they are.
+        </p>
+      )}
+
+      {AUDIO_ENABLED && (
+        <Fragment>
+          <h2>Subscribe</h2>
+          <p>
+            Copy this address into your podcast app&rsquo;s &ldquo;add a show by URL&rdquo; box.
+            It works in Apple Podcasts, Overcast, Pocket Casts and anything else that reads RSS.
+          </p>
+          <p class="feed-url"><a href={feedPath}><code>{feedUrl}</code></a></p>
+          <p>
+            The show is grouped into seasons, one per section of this site, and your app will
+            play them in the order the site is meant to be read.
+            {hasBasics && (
+              <Fragment>
+                {' '}<a href={BASICS_PATH}>{BASICS_LABEL}</a>, short episodes for newer players or
+                younger players, is <a href={`#season-${seasons[seasons.length - 1].season}`}>the
+                last season below</a> but is the place to start if you are new.
+              </Fragment>
+            )}
+            {' '}Audio files, playlists and the show's Spotify link are on the{' '}
+            <a href="/downloads/">downloads page</a>.
+          </p>
+
+          <h2>Every episode</h2>
+          <p class="podcast-note">
+            Each title links to its page on this site, where you can listen in your browser.
+          </p>
+          {seasons.map((s) => (
+            <section class="podcast-season" id={`season-${s.season}`}>
+              <h3>Season {s.season}: {s.title}</h3>
+              <ul class="podcast-list">
+                {s.rows.map((r) => (
+                  <li>
+                    <a href={r.href}>{r.title}</a>
+                    {r.eps.map((e) => (
+                      <span class="podcast-ep">
+                        Episode {e.episodeNumber} · {e.label} · {minutes(e.duration_s)} min
+                      </span>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </Fragment>
+      )}
+    </article>
+  </main>
+</Base>
+
+<style>
+  /* Same list look as /downloads/, so the two pages read as one set. */
+  .podcast-list { list-style: none; padding: 0; }
+  .podcast-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .podcast-list a { font-weight: 600; }
+  .podcast-ep {
+    display: block;
+    padding-left: 1rem;
+    color: var(--text-muted);
+    font-size: 0.92em;
+  }
+  .podcast-note { color: var(--text-muted); font-size: 0.92em; }
+  /* A full URL is one unbreakable word; let it wrap on a phone rather than push the page
+     sideways. */
+  .feed-url code { overflow-wrap: anywhere; word-break: break-all; }
+</style>

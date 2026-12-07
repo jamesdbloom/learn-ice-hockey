@@ -402,6 +402,12 @@ function seasonLayerTitle(season: number): string {
   return layer.title;
 }
 
+/** A season's name as a listener meets it: its site section, or The Basics. Exported so the
+ *  /podcast/ page heads its groups with the same names the feed's titles carry. */
+export function seasonTitle(season: number): string {
+  return season === BASICS_SEASON ? BASICS_LABEL : seasonLayerTitle(season);
+}
+
 /**
  * ⚠️ pubDate IS SYNTHETIC, FIXED, AND ENCODES THE ORDER. NEVER DERIVE IT FROM THE BUILD.
  *
