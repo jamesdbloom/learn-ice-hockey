@@ -26,6 +26,7 @@ interface Props {
   /** Passed through to BaseHead's structured data and nowhere else. */
   dateModified?: HeadProps['dateModified'];
   episodes?: HeadProps['episodes'];
+  noindex?: HeadProps['noindex'];
 }
 
 const {
@@ -39,6 +40,7 @@ const {
   playerMulti = false,
   dateModified,
   episodes,
+  noindex,
 } = Astro.props;
 const htmlClass = hasPlayer ? (playerMulti ? 'has-player has-player--multi' : 'has-player') : undefined;
 ---
@@ -54,6 +56,7 @@ const htmlClass = hasPlayer ? (playerMulti ? 'has-player has-player--multi' : 'h
       section={section}
       dateModified={dateModified}
       episodes={episodes}
+      noindex={noindex}
     />
     <slot name="head" />
   </head>

@@ -7,7 +7,8 @@ import { AUDIO_ENABLED } from '../consts';
 export const GET: APIRoute = ({ site }) => {
   const origin = (site ?? new URL('http://localhost/')).origin;
   // /offline/ is deliberately absent — it is a service-worker fallback, not a
-  // page anyone should reach from a search result.
+  // page anyone should reach from a search result. /search/ is absent too: it is an
+  // empty box until JavaScript runs, and both pages carry noindex.
   // The section hubs are listed before the documents they contain. They are
   // real pages now (src/pages/[layer]/index.astro); while they were not, a
   // sitemap naming them would have been advertising 404s to a crawler.
@@ -24,7 +25,6 @@ export const GET: APIRoute = ({ site }) => {
   );
   const paths = [
     '/',
-    '/search/',
     '/downloads/',
     // The podcast's own landing page; it lists no episodes with the audio off.
     ...(AUDIO_ENABLED ? ['/podcast/'] : []),

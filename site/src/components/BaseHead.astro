@@ -18,6 +18,9 @@ export interface Props {
   /** The podcast episodes this page plays, already filtered to those that exist,
    *  are switched on and are in the feed. See `[...slug].astro`. */
   episodes?: PageEpisode[];
+  /** Keeps the page out of search results: a page with nothing to read until
+   *  JavaScript runs, or one that only a failed connection should ever show. */
+  noindex?: boolean;
 }
 
 export interface PageEpisode {
@@ -30,7 +33,7 @@ export interface PageEpisode {
   durationS: number;
 }
 
-const { title, description, ogType = 'website', section, dateModified, episodes = [] } = Astro.props;
+const { title, description, ogType = 'website', section, dateModified, episodes = [], noindex = false } = Astro.props;
 
 const pageTitle = title ? `${title} — ${SITE_NAME}` : SITE_TITLE;
 const pageDescription = description ?? SITE_DESCRIPTION;
@@ -195,6 +198,7 @@ const jsonLd = {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{pageTitle}</title>
 <meta name="description" content={pageDescription} />
+{noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical} />
 
 <meta property="og:type" content={ogType} />

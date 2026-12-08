@@ -26,6 +26,17 @@ const OUT_FILE = path.join(SITE_ROOT, 'src', 'data', 'docs-meta.json');
 const STRUCTURE_FILE = path.join(SITE_ROOT, 'src', 'data', 'structure.json');
 
 const MAX_DESCRIPTION = 185;
+// The <meta name="description"> copy only. Google cuts a search snippet at roughly
+// 155-160 characters, so a longer description ends in its "…" on the results page.
+// A description that already fits (the 185 cut often ends at a sentence) is kept
+// whole; only a longer one is cut, to 155. The cards, the feeds and the share images keep the 185 text, which reads
+// better on a tile than a sentence cut short.
+const MAX_META_DESCRIPTION = 155;
+const META_FITS = 160;
+// A cut at a sentence end must keep most of the snippet. At the 185 cap's default of
+// half, a 155 cut could fall back to the first sentence alone and leave an 80-character
+// snippet that drops what the page is for.
+const META_SENTENCE_FLOOR = 0.7;
 
 const errors = [];
 const warnings = [];
@@ -69,7 +80,7 @@ function toPlainText(md) {
  * result to `max + 1`: foundation/uk_rules shipped a 186-character meta
  * description against a declared limit of 185.
  */
-function truncate(text, max = MAX_DESCRIPTION) {
+function truncate(text, max = MAX_DESCRIPTION, sentenceFloor = 0.5) {
   if (text.length <= max) return text;
 
   // A sentence boundary ends the description cleanly and takes no ellipsis, so
@@ -81,7 +92,7 @@ function truncate(text, max = MAX_DESCRIPTION) {
     window.lastIndexOf('? '),
     window.lastIndexOf('! '),
   );
-  if (sentenceEnd > max * 0.5) return window.slice(0, sentenceEnd + 1).trim();
+  if (sentenceEnd > max * sentenceFloor) return window.slice(0, sentenceEnd + 1).trim();
 
   // A word boundary does take an ellipsis, so it gets one character less to
   // work with: search only the first `max - 1` characters, and fall back to a
@@ -135,6 +146,7 @@ function extract(id, source) {
   // --- Description: first paragraph of the Overview -----------------------
   const overviewIdx = lines.findIndex((l) => /^##\s+Overview\s*$/i.test(l));
   let description = '';
+  let metaDescription = '';
   if (overviewIdx === -1) {
     warnings.push(`${id}: no "## Overview" section — falling back to first paragraph`);
   }
@@ -163,7 +175,14 @@ function extract(id, source) {
       !b.startsWith('![') &&
       !b.startsWith('```'),
   );
-  if (paragraph) description = truncate(toPlainText(paragraph));
+  if (paragraph) {
+    const plain = toPlainText(paragraph);
+    description = truncate(plain);
+    metaDescription =
+      description.length <= META_FITS
+        ? description
+        : truncate(plain, MAX_META_DESCRIPTION, META_SENTENCE_FLOOR);
+  }
   if (!description) errors.push(`${id}: could not derive a description`);
 
   // --- Structural sanity checks on the document footer --------------------
@@ -206,7 +225,7 @@ function extract(id, source) {
     if (!citations) warnings.push(`${id}: no citation paragraphs found under Sources`);
   }
 
-  return { id, title, description, related };
+  return { id, title, description, metaDescription, related };
 }
 
 /**

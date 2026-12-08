@@ -14,6 +14,8 @@ export interface DocMeta {
   id: string;
   title: string;
   description: string;
+  /** The same text cut to fit a search snippet; the page's meta description only. */
+  metaDescription: string;
   related: { text: string; href: string }[];
 }
 
