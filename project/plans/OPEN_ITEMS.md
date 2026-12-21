@@ -64,8 +64,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- **PODCAST_DESCRIPTION.** It says "Every topic now comes in two formats", but The Basics' 13 episodes are one format, and the new /podcast/ page shows both side by side. The wording is yours (10 Sept), so reword it or keep it. (W649)
-- **Podcasts.** An ear test of a sample of the two-voice episodes.
 - **Screen reader.** A real screen-reader pass of the site. (W472 (2))
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]
