@@ -18,8 +18,9 @@ import { AUDIO_ENABLED, PODCAST_DESCRIPTION, SITE_DESCRIPTION, SITE_NAME } from 
  * paragraph is that section's blurb from structure.json; each link's description is
  * the document's own description, verbatim except for two mechanical changes
  * (see `plain` and `wholeSentences` below). That field is itself capped near 180
- * characters with a trailing "…" by extract-meta.mjs, so a capped one is cut back
- * to its last whole sentence rather than ending mid-phrase. The podcast lines use PODCAST_DESCRIPTION. Do not add prose
+ * characters with a trailing "…" by extract-meta.mjs, so a capped one is replaced
+ * by whole sentences from its untruncated `lead` rather than ending mid-phrase.
+ * The podcast lines use PODCAST_DESCRIPTION. Do not add prose
  * here: a sentence written in this file is a sentence no content review will read.
  *
  * Audio links follow the sitemap's rule: listed only while AUDIO_ENABLED is true.
@@ -56,18 +57,31 @@ function plain(value: string): string {
   return out;
 }
 
-/** A description capped mid-phrase by extract-meta ("…") is cut back to its last whole sentence. */
-function wholeSentences(value: string): string {
-  const v = value.trim();
-  if (!v.endsWith('\u2026')) return v;
-  const end = v.lastIndexOf('. ');
-  return end > 0 ? v.slice(0, end + 1) : v;
+/**
+ * A description capped mid-phrase by extract-meta ("…") is replaced by whole
+ * sentences from the untruncated opening paragraph (`lead`): the first sentence
+ * always, then more while they fit in about 300 characters. Cutting at a comma
+ * instead would have dropped "that is coaching experience, not a counted
+ * figure" from Body Contact and Battles, which is a disclosure.
+ */
+function wholeSentences(description: string, lead?: string): string {
+  const v = description.trim();
+  if (!v.endsWith('\u2026') || !lead) return v;
+  // Split only at a stop followed by whitespace and a capital or opening quote, so a
+  // figure such as "1.27 seconds" or "Rule 41.1" is never broken in two.
+  const sentences = lead.trim().split(/(?<=[.!?])\s+(?=[A-Z"'\u201c\u2018(])/);
+  let out = sentences[0].trim();
+  for (const s of sentences.slice(1)) {
+    if ((out + ' ' + s.trim()).length > 300) break;
+    out += ' ' + s.trim();
+  }
+  return out;
 }
 
 export const GET: APIRoute = ({ site }) => {
   const origin = (site ?? new URL('http://localhost/')).origin;
-  const entry = (title: string, path: string, description: string) =>
-    `- [${linkText(oneLine(title))}](${origin}${path}): ${oneLine(wholeSentences(description))}`;
+  const entry = (title: string, path: string, description: string, lead?: string) =>
+    `- [${linkText(oneLine(title))}](${origin}${path}): ${oneLine(wholeSentences(description, lead))}`;
 
   const sections = LAYERS.map((layer) =>
     [
@@ -78,7 +92,7 @@ export const GET: APIRoute = ({ site }) => {
       // The section blurb above already describes the section; a tagline such as
       // "Before everything else" read oddly as a link description, so this link has none.
       `- [${linkText(oneLine(layer.title))} (section overview)](${origin}/${layer.id}/)`,
-      ...layer.docs.map((doc) => entry(doc.title, doc.href, doc.description)),
+      ...layer.docs.map((doc) => entry(doc.title, doc.href, doc.description, doc.lead)),
     ].join('\n'),
   );
 

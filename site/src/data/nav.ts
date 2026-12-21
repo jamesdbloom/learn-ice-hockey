@@ -16,6 +16,8 @@ export interface DocMeta {
   description: string;
   /** The same text cut to fit a search snippet; the page's meta description only. */
   metaDescription: string;
+  /** The full opening paragraph, present only when `description` was cut mid-sentence. */
+  lead?: string;
   related: { text: string; href: string }[];
 }
 

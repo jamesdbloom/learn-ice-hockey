@@ -261,6 +261,16 @@ export default function rehypeCorpus() {
             ...(Array.isArray(node.properties.className) ? node.properties.className : []),
             'external',
           ];
+          // A screen-reader user is otherwise not told the link opens a new tab
+          // (WCAG 3.2.5 advisory). Hidden visually, and ignored by Pagefind so it
+          // never appears in a search excerpt. The audio is unaffected:
+          // md_to_speech reads the markdown, not this HTML.
+          node.children = [
+            ...(node.children ?? []),
+            el('span', { className: ['visually-hidden'], dataPagefindIgnore: '' }, [
+              { type: 'text', value: ' (opens in a new tab)' },
+            ]),
+          ];
         }
       }
     });

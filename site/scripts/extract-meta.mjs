@@ -147,6 +147,9 @@ function extract(id, source) {
   const overviewIdx = lines.findIndex((l) => /^##\s+Overview\s*$/i.test(l));
   let description = '';
   let metaDescription = '';
+  // The untruncated opening paragraph, kept only when `description` had to be cut
+  // mid-sentence (it ends in '…'), so /llms.txt can quote whole sentences instead.
+  let lead;
   if (overviewIdx === -1) {
     warnings.push(`${id}: no "## Overview" section — falling back to first paragraph`);
   }
@@ -178,6 +181,7 @@ function extract(id, source) {
   if (paragraph) {
     const plain = toPlainText(paragraph);
     description = truncate(plain);
+    if (description.endsWith('…')) lead = plain;
     metaDescription =
       description.length <= META_FITS
         ? description
@@ -225,7 +229,7 @@ function extract(id, source) {
     if (!citations) warnings.push(`${id}: no citation paragraphs found under Sources`);
   }
 
-  return { id, title, description, metaDescription, related };
+  return { id, title, description, metaDescription, ...(lead ? { lead } : {}), related };
 }
 
 /**

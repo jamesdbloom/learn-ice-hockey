@@ -331,6 +331,11 @@ done
 # bytes MD5 511592dc…; plain extraction of each is byte-identical to the on-disk
 # file, so neither PDF has drifted).
 #
+# ⚠️ THE HC FIGURES ABOVE ARE THE AUGUST PRINT. Hockey Canada republished the PDF on
+# 10 September 2026 at the same URL: 30,153,556 bytes, sha256 4628570e…b9c, 167 pages.
+# Re-downloaded 21 Dec 2026, its plain and -layout extractions are byte-identical to
+# the current sources/hc.txt and sources/hc_layout.txt (see sources/README.md).
+#
 #   Plain pdftotext SILENTLY JOINS HYPHENATED LINE BREAKS. Measured: 96 hyphen
 #   breaks across the two books, 84 adjacency-confirmed, 88 corrupted word-instances
 #   (56 NHL across 23 words, 32 HC across 24), and ZERO cases where the hyphen

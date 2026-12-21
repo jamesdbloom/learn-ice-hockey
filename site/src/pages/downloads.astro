@@ -205,7 +205,7 @@ const epubs = [
           margin; keep the tag inline, or use {' '}.
         */}
         The show is on {PODCAST_LISTINGS.map((l, i) => (
-          <Fragment>{i === 0 ? '' : i === PODCAST_LISTINGS.length - 1 ? ' and ' : ', '}<a class="external" href={l.url} rel="noopener noreferrer" target="_blank">{l.name}</a></Fragment>
+          <Fragment>{i === 0 ? '' : i === PODCAST_LISTINGS.length - 1 ? ' and ' : ', '}<a class="external listing-link" href={l.url} rel="noopener noreferrer" target="_blank">{l.name}<span class="visually-hidden" data-pagefind-ignore=""> (opens in a new tab)</span></a></Fragment>
         ))}{' '}too, which need no feed address — follow a link, or search for the show in the app.
       </p>
 
@@ -315,6 +315,7 @@ const epubs = [
 </Base>
 
 <style>
+  .listing-link { white-space: nowrap; }
   .download-list { list-style: none; padding: 0; }
   .download-list li {
     padding: 0.5rem 0;

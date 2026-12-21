@@ -330,6 +330,15 @@ pre code .line {
   border: 0;
 }
 
+/* The " (opens in a new tab)" hint rehype-corpus.mjs adds to every external link:
+   without this, selecting a Sources paragraph and copying it pasted the phrase glued
+   to the link text ("…CSA's data(opens in a new tab)"). The accessible name is
+   unaffected. */
+.external > .visually-hidden {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .skip-link {
   position: absolute;
   left: 0.5rem;
@@ -841,6 +850,8 @@ main:focus {
 }
 
 @media (min-width: 78rem) {
+  /* The wrapper nav goes too, so a wide screen has one "On this page" landmark (the aside), not two. */
+  .toc-inline-nav,
   .toc-inline {
     display: none;
   }

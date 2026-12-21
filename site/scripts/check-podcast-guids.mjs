@@ -295,6 +295,8 @@ const LIVE_NUMBERS = [
   ['learn-ice-hockey:off-the-ice/how_to_watch_hockey', 7, 13],
   ['learn-ice-hockey:principles:off-the-ice/how_to_watch_hockey', 7, 14],
   ['learn-ice-hockey:principles:off-the-ice/practising_on_your_own', 7, 15],
+  // Live as 7/16 since 11 Aug 2026 (pubDate in the production feed); frozen 21 Dec 2026.
+  ['learn-ice-hockey:off-the-ice/practising_on_your_own', 7, 16],
 ];
 
 // ---- expected: the OLD logic, restated --------------------------------------

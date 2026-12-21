@@ -42,15 +42,17 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
         </ol>
       </nav>
     ) : (
-      <details class="toc-inline">
-        <summary>On this page</summary>
-        <ol>
-          {items.map((h) => (
-            <li class={`depth-${h.depth}`}>
-              <a href={`#${h.slug}`}>{h.text}</a>
-            </li>
-          ))}
-        </ol>
-      </details>
+      <nav class="toc-inline-nav" aria-label="On this page">
+        <details class="toc-inline">
+          <summary>On this page</summary>
+          <ol>
+            {items.map((h) => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      </nav>
     ))
 }

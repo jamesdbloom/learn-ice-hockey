@@ -73,8 +73,11 @@ function extractArticle(id) {
   const article = root.querySelector('article');
   if (!article) return null;
 
-  // Drop things that only make sense on the web.
-  for (const sel of ['script', 'noscript', '.no-print', '[data-download-only]']) {
+  // Drop things that only make sense on the web. `a.external .visually-hidden` is the
+  // " (opens in a new tab)" hint rehype-corpus.mjs gives every external link: the EPUB
+  // stylesheet has no .visually-hidden rule, so it showed as text after every citation,
+  // and in an e-reader or a printed PDF it is not true anyway.
+  for (const sel of ['script', 'noscript', '.no-print', '[data-download-only]', 'a.external .visually-hidden']) {
     article.querySelectorAll(sel).forEach((n) => n.remove());
   }
   return article;

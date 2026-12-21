@@ -95,14 +95,20 @@ const description = 'The podcast that teaches you to think the game: the feed ad
           */}
           <p>
             Listen on{' '}{PODCAST_LISTINGS.map((l, i) => (
-              <Fragment>{i === 0 ? '' : i === PODCAST_LISTINGS.length - 1 ? ' or ' : ', '}<a class="external" href={l.url} rel="noopener noreferrer" target="_blank">{l.name}</a></Fragment>
+              <Fragment>{i === 0 ? '' : i === PODCAST_LISTINGS.length - 1 ? ' or ' : ', '}<a class="external listing-link" href={l.url} rel="noopener noreferrer" target="_blank">{l.name}<span class="visually-hidden" data-pagefind-ignore=""> (opens in a new tab)</span></a></Fragment>
             ))}.
           </p>
           <p>
             Using another app? Copy this address into its &ldquo;add a show by URL&rdquo; box.
             It works in Overcast and anything else that reads RSS.
           </p>
-          <p class="feed-url"><a href={feedPath}><code>{feedUrl}</code></a></p>
+          <p class="feed-url"><a href={feedPath}><code>{
+            /* A break opportunity after each "/" so a narrow screen wraps the address
+               between path segments instead of mid-word ("podca/st.xml"). */
+            feedUrl.split('/').map((part, i, all) => (
+              <Fragment>{part}{i < all.length - 1 && <Fragment>/<wbr /></Fragment>}</Fragment>
+            ))
+          }</code></a></p>
           <p>
             The show is grouped into seasons, one per section of this site, and your app will
             play them in the order the site is meant to be read.
@@ -161,5 +167,9 @@ const description = 'The podcast that teaches you to think the game: the feed ad
   .podcast-note { color: var(--text-muted); font-size: 0.92em; }
   /* A full URL is one unbreakable word; let it wrap on a phone rather than push the page
      sideways. */
-  .feed-url code { overflow-wrap: anywhere; word-break: break-all; }
+  /* overflow-wrap only as a last resort: the <wbr> after each "/" is where it
+     should break. word-break: break-all was what split "podcast" mid-word. */
+  .feed-url code { overflow-wrap: anywhere; }
+  /* "Pocket Casts" was splitting across two lines at 400 px. */
+  .listing-link { white-space: nowrap; }
 </style>
