@@ -1068,6 +1068,9 @@ export default function remarkCorpus(options = {}) {
     markCosts(children);
     markEssentials(children);
     recordReadingTime(children, file);
+    // Before the text pass below, so the definitions it records carry no NBSP or
+    // word joiner that the page shows as an ordinary space or nothing at all.
+    markGlossaryTerms(children, file);
 
     // 🇬🇧 THE FLAG MUST NOT WRAP ALONE either — the same defect as the warning
     // glyph above, for the marker that scopes a sentence to British hockey. The
@@ -1307,4 +1310,79 @@ function recordReadingTime(children, file) {
     // The Essentials note names "section summaries" only when this page has one.
     hasInShort: children.some((n) => hasClass(n, 'in-short')),
   };
+}
+
+// ------------------------------------------------------------ glossary terms
+//
+// ONE DOCUMENT ONLY: foundation/language_and_glossary.md, its `## Glossary`
+// section, and nothing else on the site. Each entry there is a paragraph that
+// opens with the term in bold and then " — ", optionally with a parenthesis
+// between them: "(also **x**)" or a qualifier such as "(the goalkeeper's)". This
+// pass gives each entry paragraph a stable, readable anchor — `#term-half-wall` —
+// so a definition can be linked to and quoted on its own, and
+// records the entries in the page's frontmatter for `[...slug].astro` to emit as
+// a DefinedTermSet.
+//
+// NOTHING IS WRITTEN HERE. The name is the bold run's own text; the description
+// is the rest of that same paragraph after the dash, flattened to the text the
+// page shows; an alternate name only where the entry itself says "(also …)".
+// Continuation paragraphs of a long entry are not added — the description is the
+// definition paragraph, not the rule detail that follows it.
+//
+// The anchor is derived from the term, not its position, so it survives entries
+// being added or reordered. ⚠️ Renaming a term moves its anchor. A duplicate
+// anchor THROWS rather than being suffixed: a silently renumbered anchor is a
+// broken inbound link that no check would see.
+const GLOSSARY_DOC_RE = /(^|[\\/])foundation[\\/]language_and_glossary(\.md)?$/;
+// The parenthesis is an alternate name only when it says "also"; "(the goalkeeper's)"
+// qualifies the term and is not another name for it.
+const TERM_DASH_RE = /^\s*(?:\((?:also ([^)]*)|[^)]*)\)\s*)?—\s*/;
+
+function termSlug(name) {
+  return 'term-' + name
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function markGlossaryTerms(children, file) {
+  const here = String(file?.data?.astro?.frontmatter?.__id ?? file?.path ?? '');
+  if (!GLOSSARY_DOC_RE.test(here)) return;
+  const start = children.findIndex(
+    (n) => n.type === 'heading' && n.depth === 2 && toText(n).trim() === 'Glossary',
+  );
+  if (start === -1) return;
+  const terms = [];
+  const seen = new Set();
+  for (let i = start + 1; i < children.length; i++) {
+    const node = children[i];
+    if (node.type === 'heading' && node.depth <= 2) break;
+    if (node.type !== 'paragraph' || node.children?.[0]?.type !== 'strong') continue;
+    const name = toText(node.children[0]).trim();
+    // A term is a short name. A long bold run opening a paragraph is the first
+    // sentence of a continuation paragraph ("**"Screen!" from your goalie means
+    // move…** —"), not an entry.
+    if (!name || name.length > 40) continue;
+    const rest = node.children.slice(1).map(toText).join('');
+    const m = rest.match(TERM_DASH_RE);
+    if (!m) continue;
+    const description = rest.slice(m[0].length).trim();
+    if (!description) continue;
+    const id = termSlug(name);
+    if (id === 'term-' || seen.has(id)) {
+      throw new Error(`remark-corpus: glossary term "${name}" gives anchor #${id}, which is empty or already used on this page.`);
+    }
+    seen.add(id);
+    node.data = node.data || {};
+    node.data.hProperties = { ...(node.data.hProperties || {}), id };
+    const term = { id, name, description };
+    if (m[1]) term.alternateName = m[1].replace(/\*\*/g, '').trim();
+    terms.push(term);
+  }
+  if (!terms.length || !file.data) return;
+  file.data.astro = file.data.astro || {};
+  file.data.astro.frontmatter = file.data.astro.frontmatter || {};
+  file.data.astro.frontmatter.glossaryTerms = terms;
 }

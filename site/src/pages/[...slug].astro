@@ -53,6 +53,39 @@ const doc = getDoc(entry.id);
 // From git history via extract-meta.mjs; absent when the build could not know it.
 const dateModified = (doc as typeof doc & { dateModified?: string }).dateModified;
 const { prev, next } = getNeighbours(entry.id);
+
+// The glossary's entries as a DefinedTermSet — on Language and Glossary only, because
+// remark-corpus.mjs (markGlossaryTerms) records them for that one document and no
+// other. Every name and description is the entry's own rendered text; nothing here
+// writes a definition. Each term's @id and url is the anchor the plugin put on its
+// paragraph. `isPartOf` points at the page's Article node in BaseHead.astro's graph,
+// which uses the same canonical URL as its @id. DefinedTerm earns no rich result:
+// this is for machines reading the page, and the anchors are the part readers use.
+const glossaryTerms: { id: string; name: string; description: string; alternateName?: string }[] =
+  remarkPluginFrontmatter?.glossaryTerms ?? [];
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const glossaryLd = glossaryTerms.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'DefinedTermSet',
+      '@id': `${pageUrl}#glossary`,
+      url: `${pageUrl}#glossary`,
+      name: 'Glossary',
+      inLanguage: 'en-GB',
+      isPartOf: { '@id': pageUrl },
+      hasDefinedTerm: glossaryTerms.map((t) => ({
+        '@type': 'DefinedTerm',
+        '@id': `${pageUrl}#${t.id}`,
+        url: `${pageUrl}#${t.id}`,
+        name: t.name,
+        ...(t.alternateName ? { alternateName: t.alternateName } : {}),
+        description: t.description,
+        inDefinedTermSet: { '@id': `${pageUrl}#glossary` },
+      })),
+    }
+  : null;
+// `<` escaped so no definition can ever close the script element early.
+const glossaryLdJson = glossaryLd ? JSON.stringify(glossaryLd).replace(/</g, '\\u003c') : '';
 ---
 
 <Base
@@ -75,6 +108,7 @@ const { prev, next } = getNeighbours(entry.id);
   playerMulti={hasPlayer && playerFormats.length > 1}
 >
   <script is:inline slot="head" src="/essentials-view.js"></script>
+  {glossaryLd && <script is:inline type="application/ld+json" slot="head" set:html={glossaryLdJson} />}
   <main class="main" id="main" tabindex="-1">
     {/* ⚠️ BEFORE the article, not after it, and the reason is keyboard order.
         The player is `position: sticky; top: var(--header-h)` (global.css), so it is ON SCREEN

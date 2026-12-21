@@ -26,4 +26,26 @@ window.addEventListener('DOMContentLoaded', function () {
     }
     input.focus();
   }
+
+  // Pagefind's result count ("41 results for icing") is a plain <p> that it
+  // rebuilds as the reader types, so a screen reader is never told results
+  // arrived. Copy it into a stable polite live region, debounced so typing a
+  // word announces once rather than once per keystroke.
+  var status = document.getElementById('search-status');
+  var root = document.getElementById('search');
+  if (status && root && 'MutationObserver' in window) {
+    var timer = null;
+    var last = '';
+    new MutationObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var msg = root.querySelector('.pagefind-ui__message');
+        var text = msg ? msg.textContent.trim() : '';
+        if (text !== last) {
+          last = text;
+          status.textContent = text;
+        }
+      }, 600);
+    }).observe(root, { childList: true, subtree: true, characterData: true });
+  }
 });

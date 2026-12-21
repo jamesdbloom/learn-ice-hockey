@@ -880,7 +880,7 @@ This is the coach's decision, but you should understand the logic, because you w
 
 In North American rec or youth hockey the mismatch is probably not there. **Press after their icing because you like the shape, not because they are stuck out there — and ask which book your league runs.**
 
-#### The one row coaches genuinely disagree on: facing an elite puck-mover
+### The one row coaches genuinely disagree on: facing an elite puck-mover
 
 Against a defenceman who moves the puck well, **press with a 2-1-2 only if you will actually arrive before the pass** — fast, fit forwards, or chasing the game. If you cannot be confident of getting there first, your forwards are tired or you are protecting a lead, contain with a 1-2-2 or 1-3-1 instead. Coaches go both ways on this, so ask which your bench wants.
 

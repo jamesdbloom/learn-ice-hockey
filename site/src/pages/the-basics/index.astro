@@ -30,7 +30,7 @@ import TableOfContents from '../../components/TableOfContents.astro';
 import { getDoc } from '../../data/nav';
 import takeawayData from '../../data/basics-takeaways.json';
 import signpostData from '../../data/basics-signposts.json';
-import { BASICS_EPISODES, BASICS_LABEL, BASICS_PLANNED, basicsNumber, minutes } from '../../data/podcast';
+import { BASICS_DESCRIPTION, BASICS_EPISODES, BASICS_LABEL, BASICS_PLANNED, basicsNumber, minutes } from '../../data/podcast';
 import { AUDIO_ENABLED } from '../../consts';
 
 const episodes = AUDIO_ENABLED ? BASICS_EPISODES : [];
@@ -42,7 +42,7 @@ const pointsFor = (slug: string): string[] => takeaways[slug] ?? [];
 const signposts = signpostData as Record<string, string>;
 // The right-hand rail: one entry per episode, the same shape a document's headings take.
 const headings = episodes.map((ep) => ({ depth: 2, slug: ep.slug, text: `${basicsNumber(ep.slug)}. ${ep.title}` }));
-const description = 'Short podcast episodes on the core principles of ice hockey, suitable for newer players or younger players.';
+const description = BASICS_DESCRIPTION;
 ---
 
 <Base title={BASICS_LABEL} description={description} withToc={true}>

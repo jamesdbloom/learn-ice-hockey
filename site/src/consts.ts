@@ -130,6 +130,30 @@ export const PODCAST_DESCRIPTION =
 export const PODCAST_OWNER_EMAIL = 'podcast@learn-ice-hockey.com';
 
 /**
+ * The show's listings in podcast directories, as plain links: "Listen on …".
+ *
+ * ⚠️ EVERY URL HERE WAS VERIFIED, NEVER GUESSED (21 December 2026). Apple: the public
+ * iTunes Search and Lookup APIs return collectionId 6810729890 with feedUrl exactly
+ * `https://learn-ice-hockey.com/feed/podcast.xml`, and the page answers 200 titled with
+ * the show's name. Spotify: the show already linked from /downloads/. Pocket Casts:
+ * `pca.st/itunes/6810729890` redirects here, and the page carries the show's title and
+ * the site's URL. A guessed directory URL would be a fabricated citation.
+ *
+ * ⚠️ NOT LISTED, AND NOT BECAUSE THEY ARE ABSENT: Overcast (its public page redirected an
+ * automated fetch to a login) and Podcast Index (its search is script-rendered and its
+ * API needs a key). Neither could be verified; add one only once it has been.
+ *
+ * ⚠️ Each URL should also be a row in project/verification/link_baseline.tsv, so the
+ * link check notices if one dies. Plain links, no badge images: the CSP is script-src
+ * 'self' and a badge is a third-party asset.
+ */
+export const PODCAST_LISTINGS: readonly { name: string; url: string }[] = [
+  { name: 'Apple Podcasts', url: 'https://podcasts.apple.com/us/podcast/ice-hockey-learning-to-play-the-game/id6810729890' },
+  { name: 'Spotify', url: 'https://open.spotify.com/show/6efEshtC6EDwLOVGuN1lKH' },
+  { name: 'Pocket Casts', url: 'https://pocketcasts.com/podcast/ice-hockey-learning-to-play-the-game/9509bbd0-94bb-013f-aeb2-0e76ff9c8f21' },
+];
+
+/**
  * Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'.
  *
  * Empty disables analytics entirely and emits no third-party script, which is

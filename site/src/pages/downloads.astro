@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { LAYERS, DOC_COUNT } from '../data/nav';
 import { getFormat, episodesFor, DOCUMENT_COUNT, BASICS_EPISODES, BASICS_LABEL, BASICS_PATH } from '../data/podcast';
 import { principlesInFeed } from '../lib/podcast-feed';
-import { AUDIO_ENABLED } from '../consts';
+import { AUDIO_ENABLED, PODCAST_LISTINGS } from '../consts';
 
 // The audio episodes, in the corpus's reading order. Two formats per document
 // (owner, 16 October 2026): Conversation and Playing principles.
@@ -166,8 +166,8 @@ const epubs = [
 
       <h3>Subscribe</h3>
       <p>
-        <a href="/feed/podcast.xml">The podcast feed</a> works in Apple Podcasts,
-        Overcast, Pocket Casts and anything else that reads RSS: copy that
+        <a href="/feed/podcast.xml">The podcast feed</a> works in Overcast and
+        any other app that reads RSS: copy that
         address into your app's &ldquo;add a show by URL&rdquo; box. Episodes are
         numbered section by section, so your app will play them in the order the
         corpus is meant to be read. <a href="/podcast/">The podcast page</a> lists
@@ -191,10 +191,9 @@ const epubs = [
         content/, never over a page in src/pages.
 
         ⚠️ Registered in project/verification/link_baseline.tsv so link-check.yml
-        notices if it dies. A dead "listen on Spotify" link is exactly the rot that
-        file exists to catch. Apple Podcasts is NOT here yet — deliberately, because
-        no show URL for it existed when this was written, and a guessed one would
-        have been a fabricated citation. Add it beside Spotify when there is one.
+        notices if it dies. A dead "listen on" link is exactly the rot that file
+        exists to catch. The links now come from PODCAST_LISTINGS in consts.ts, where
+        each URL's verification is recorded; every one must also be in the baseline.
       */}
       <p>
         {/*
@@ -205,8 +204,9 @@ const epubs = [
           the whole built site where prose was glued to a link. Do not fix that with a CSS
           margin; keep the tag inline, or use {' '}.
         */}
-        The show is on <a class="external" href="https://open.spotify.com/show/6efEshtC6EDwLOVGuN1lKH" rel="noopener noreferrer" target="_blank">Spotify</a> too, which needs no feed
-        address — follow that link, or search for it in the app.
+        The show is on {PODCAST_LISTINGS.map((l, i) => (
+          <Fragment>{i === 0 ? '' : i === PODCAST_LISTINGS.length - 1 ? ' and ' : ', '}<a class="external" href={l.url} rel="noopener noreferrer" target="_blank">{l.name}</a></Fragment>
+        ))}{' '}too, which need no feed address — follow a link, or search for the show in the app.
       </p>
 
       <h3>Playlists</h3>

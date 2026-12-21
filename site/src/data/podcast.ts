@@ -182,6 +182,9 @@ export interface BasicsEpisode extends BasicsTopic {
 
 export const BASICS_LABEL = 'The Basics';
 export const BASICS_PATH = '/the-basics/';
+/** The Basics page's meta description. One string, so /llms.txt and the page cannot drift apart. */
+export const BASICS_DESCRIPTION =
+  'Short podcast episodes on the core principles of ice hockey, suitable for newer players or younger players.';
 export const BASICS_GUID_PREFIX = 'learn-ice-hockey:core:';
 
 /** Every planned topic, in series order. */

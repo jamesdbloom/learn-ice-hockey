@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getDoc } from '../../data/nav';
 import { SITE_TITLE, PODCAST_DESCRIPTION, SITE_AUTHOR, PODCAST_OWNER_EMAIL } from '../../consts';
 import { feedItems, type FeedItem } from '../../lib/podcast-feed';
+import { transcriptFor } from '../../lib/podcast-transcripts';
 import { BASICS_LABEL, BASICS_PATH } from '../../data/podcast';
 import coverData from '../../data/podcast-cover.json';
 
@@ -112,8 +113,10 @@ function cdata(value: string): string {
  * ⚠️ HARD-CODED, NEVER DERIVED FROM `site` OR THE REQUEST. Its whole job is to stay the same
  * when the feed URL changes. Recomputing it from a new domain would announce a different show.
  *
- * No `<podcast:transcript>` is emitted: no episode has a published transcript, and a document
- * page is not one. No `<podcast:locked>` either: whether to lock the feed is the owner's call.
+ * `<podcast:transcript>` is emitted ONLY for an episode whose audio is proven to have been
+ * rendered from the published text — see src/lib/podcast-transcripts.ts for the proof and for
+ * why every other episode has none. A document page is never a transcript. No
+ * `<podcast:locked>`: whether to lock the feed is the owner's call.
  */
 const PODCAST_GUID = '0d8a4938-4722-5347-b02f-c95436abdc55';
 
@@ -193,6 +196,7 @@ export const GET: APIRoute = ({ site }) => {
     .map((it) => {
       const ep = it.media;
       const { page, notes } = pageAndNotes(it);
+      const transcript = transcriptFor(it.guid, ep.audio);
       return [
         '    <item>',
         `      <title>${xml(it.title)}</title>`,
@@ -218,6 +222,11 @@ export const GET: APIRoute = ({ site }) => {
         '      <itunes:explicit>false</itunes:explicit>',
         `      <pubDate>${it.pubDate}</pubDate>`,
         `      <enclosure url="${xml(`${origin}${ep.audio}`)}" length="${ep.bytes}" type="audio/x-m4a" />`,
+        ...(transcript
+          ? [
+              `      <podcast:transcript url="${xml(`${origin}${transcript.path}`)}" type="${transcript.type}" language="${transcript.language}" />`,
+            ]
+          : []),
         '    </item>',
       ].join('\n');
     })

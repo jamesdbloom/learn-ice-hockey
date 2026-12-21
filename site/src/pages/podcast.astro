@@ -11,15 +11,16 @@
   document's own page already carries its player, and The Basics has its own listing page.
   Each row links there instead.
 
-  ⚠️ NO APPLE OR SPOTIFY BUTTONS HERE. The Spotify link and the reasoning for it live on
-  /downloads/ and are registered in the link baseline; Apple has no verified show URL, and a
-  guessed one would be a fabricated citation.
+  ⚠️ "LISTEN ON" IS PLAIN TEXT LINKS FROM PODCAST_LISTINGS IN consts.ts, NEVER BADGES OR
+  EMBEDS. Every URL there was verified against the directory itself (its header says how), and
+  a guessed one would be a fabricated citation. Most listeners will not paste a feed address,
+  so the links come first and the feed box stays for every other app.
 */
 import Base from '../layouts/Base.astro';
 import { getDoc } from '../data/nav';
 import { BASICS_LABEL, BASICS_PATH, minutes } from '../data/podcast';
 import { feedItems, seasonTitle, type FeedItem } from '../lib/podcast-feed';
-import { AUDIO_ENABLED, PODCAST_DESCRIPTION } from '../consts';
+import { AUDIO_ENABLED, PODCAST_DESCRIPTION, PODCAST_LISTINGS } from '../consts';
 
 const origin = (Astro.site ?? new URL('http://localhost/')).origin;
 const feedPath = '/feed/podcast.xml';
@@ -86,9 +87,20 @@ const description = 'The podcast that teaches you to think the game: the feed ad
       {AUDIO_ENABLED && (
         <Fragment>
           <h2>Subscribe</h2>
+          {/*
+            ⚠️ KEEP EACH ANCHOR INLINE WITH ITS SEPARATOR STRING. The HTML compressor drops a
+            whitespace-only text node next to a tag, which is how /downloads/ once rendered
+            "The show is onSpotifytoo". The separators below are strings with visible
+            characters, so they survive.
+          */}
           <p>
-            Copy this address into your podcast app&rsquo;s &ldquo;add a show by URL&rdquo; box.
-            It works in Apple Podcasts, Overcast, Pocket Casts and anything else that reads RSS.
+            Listen on{' '}{PODCAST_LISTINGS.map((l, i) => (
+              <Fragment>{i === 0 ? '' : i === PODCAST_LISTINGS.length - 1 ? ' or ' : ', '}<a class="external" href={l.url} rel="noopener noreferrer" target="_blank">{l.name}</a></Fragment>
+            ))}.
+          </p>
+          <p>
+            Using another app? Copy this address into its &ldquo;add a show by URL&rdquo; box.
+            It works in Overcast and anything else that reads RSS.
           </p>
           <p class="feed-url"><a href={feedPath}><code>{feedUrl}</code></a></p>
           <p>
@@ -101,7 +113,7 @@ const description = 'The podcast that teaches you to think the game: the feed ad
                 last season below</a> but is the place to start if you are new.
               </Fragment>
             )}
-            {' '}Audio files, playlists and the show's Spotify link are on the{' '}
+            {' '}Audio files and playlists are on the{' '}
             <a href="/downloads/">downloads page</a>.
           </p>
 
