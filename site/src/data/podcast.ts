@@ -3,7 +3,8 @@
  *
  * Each document can have two episodes, one per FORMAT:
  *   - Conversation        — NotebookLM, two hosts. `podcast.json`.
- *   - Playing principles  — ElevenLabs, one voice. `podcast-principles.json`.
+ *   - Playing principles  — ElevenLabs. Most were remade with two voices (a coach and a
+ *                           player) on 26 Oct 2026. `podcast-principles.json`.
  *
  * ⚠️ `podcast.json` IS NOT TO BE RESHAPED. Its guids, audio paths and byte sizes are
  * what live subscribers already hold; `scripts/build_podcast_audio.py`,

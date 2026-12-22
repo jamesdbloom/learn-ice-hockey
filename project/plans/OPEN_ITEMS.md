@@ -54,7 +54,7 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## 5. Diagrams
 
-- **Owner decision: F3's curve in `cross-ice-in-your-own-end` hugs the circle line** (`site/src/diagrams/risk_management.mjs`, route `XI_F3` → `XI_F3_TO`, `bow: -5`). Measured 21 Dec 2026: it cannot be fixed with `bow` alone. F3 starts on the circle's up-ice edge, so every outward bow runs along the line (bow −4 is barely better), and bows of −3.5 or less miss the arrival standard. Choices: (a) bow +4, which crosses cleanly but changes the ending to "toward the wall up-ice of the receiver", so the `describe` text and the module's design comment change and a diagram-reviewer judges it; (b) move the tip `XI_F3_TO` and re-measure arrival; (c) leave it. (W623)
+- None open.
 
 ## 6. Sources and tooling
 
@@ -63,7 +63,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- **PODCAST_DESCRIPTION, "a single narrator".** It says Playing principles is "a single narrator explaining plainly what to do and why". But 40 of the 41 Playing principles episodes were re-recorded on 26 Oct 2026 as a coach-and-player dialogue (`synthesize_style_b.py --dialogue`). Only Playing Without the Puck is still single-voice. This is separate from the "two formats" clause you kept on 21 Dec. The wording is yours, so reword it or keep it. It also appears in /llms.txt and the feed.
-- **Screen reader, listening only.** The structural and accessibility-tree pass ran on 21 Dec 2026 in Chrome across all 55 pages, and both its defects are fixed. What is left is a person listening with VoiceOver or NVDA, which the browser tools cannot do. Optional. (W472 (2))
+- None open.
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]

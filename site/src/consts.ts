@@ -125,7 +125,7 @@ export const PODCAST_DESCRIPTION =
   'happens next, and how to flow with your teammates as a single unit. If you ' +
   'want smarter hockey, this is where it starts. Every topic now comes in two ' +
   'formats: a Conversation, with two hosts talking it through, and Playing ' +
-  'principles, a single narrator explaining plainly what to do and why.';
+  'principles, which sets out plainly what to do and why.';
 
 export const PODCAST_OWNER_EMAIL = 'podcast@learn-ice-hockey.com';
 
