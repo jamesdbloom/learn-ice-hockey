@@ -60,6 +60,7 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 - **PWHL 2026-27, remainder.** The Sources trailers that cite the 2025-26 PDF record what was read and when, so they are accurate provenance and stay as they are. Re-point a trailer only when its rule is re-read in the new book. [The "summary layers built on the old rule" sweep is dropped under the 23 Nov bar: it is a speculative sweep with no named defect.]
 - **The IHUK-distributed compressed IIHF PDF.** It bears on the In-House edition contradiction. It needs an unfiltered network, so the owner must fetch it.
+- **Remove the `css-what` override in `site/package.json`** once an `svgo` release asks for `css-what@^8.1` (svgo 4.1.0 asks for ^7). It closes Dependabot alerts #43–45 and is a silent pin until removed. Check with `npm view svgo@latest dependencies`. (W656)
 
 ## Owner-only actions
 
