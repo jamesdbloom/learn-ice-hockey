@@ -55,7 +55,7 @@ export const GET: APIRoute = ({ site }) => {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${xml(SITE_TITLE)}</title>
+    <title>${xml(`${SITE_TITLE} (page updates)`)}</title>
     <link>${origin}/</link>
     <description>${xml(SITE_DESCRIPTION)}</description>
     <language>en-GB</language>

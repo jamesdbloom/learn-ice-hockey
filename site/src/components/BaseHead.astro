@@ -238,13 +238,16 @@ const jsonLd = {
 <meta name="generator" content={Astro.generator} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" href="/sitemap.xml" />
-<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
-{/* On every page, not only those with a player: it is the show's feed, and a
+{/* The podcast feed comes FIRST and the two titles differ. A podcast app or
+    directory given the site's address takes the first rss+xml alternate, and the
+    two used to share one title with /rss.xml (pages, no audio) listed first.
+    On every page, not only those with a player: it is the show's feed, and a
     feed-aware browser or crawler finds it from whichever page it lands on. Gated
     with the player, so a switched-off podcast is not advertised. */}
 {AUDIO_ENABLED && (
   <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} (podcast)`} href="/feed/podcast.xml" />
 )}
+<link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} (page updates)`} href="/rss.xml" />
 
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
