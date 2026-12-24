@@ -56,9 +56,10 @@ so it now lives at `~/Documents/personal/ice_hockey_sources/iihf-official-rule-b
 It is the same file that `sources/README.md` records for the IIHF download link, and its text matches
 `sources/iihf_rules_2026-27.txt`. You answered "drop from repo", so the plan row about IHUK's own compressed copy was dropped too.
 
-**8. Optional: remove a GitHub permission.** On 24 Dec 2026 you gave the `gh` CLI the
-`admin:repo_hook` scope so the coordinator could check secret scanning. It is no longer needed:
-`gh auth refresh -h github.com -r admin:repo_hook`.
+**8. Remove a GitHub permission — done.** On 24 Dec 2026 you ran
+`gh auth refresh -h github.com -r admin:repo_hook`. Afterwards `gh auth status` showed the github.com
+login with only `gist`, `read:org` and `repo`, so the `admin:repo_hook` scope given earlier that day
+for the secret-scanning check is gone.
 
 ---
 
