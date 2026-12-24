@@ -54,11 +54,10 @@ it.
 address is `https://learn-ice-hockey.com/feed/podcast.xml`. Podnews's page for the show links to
 each directory's sign-up page. It worked when the show appears in that directory's search.
 
-**7. The IIHF PDF you downloaded** (`iihf-official-rule-book-2026-27.pdf` in the repository root)
-is the same file that `sources/README.md` records for the IIHF download link, and its text is identical to the extraction already in `sources/` (`iihf_rules_2026-27.txt`). No copy of the PDF itself is kept in `sources/`, but it can be downloaded again from that link. It does not answer the open question, which is
-which IIHF edition Ice Hockey UK gives its referees. Git ignores the file, so keep it or delete it
-as you like. If you cannot find IHUK's own copy (`IIHF_Rule_Book_2026-27-compressed.pdf`, on IHUK's
-referee pages), tell the coordinator to drop that plan row.
+**7. The IIHF PDF — done.** On 24 Dec 2026 you chose to keep a local copy outside the repository,
+so it now lives at `~/Documents/personal/ice_hockey_sources/iihf-official-rule-book-2026-27.pdf`.
+It is the same file that `sources/README.md` records for the IIHF download link, and its text matches
+`sources/iihf_rules_2026-27.txt`. You answered "drop from repo", so the plan row about IHUK's own compressed copy was dropped too.
 
 **8. Optional: remove a GitHub permission.** On 24 Dec 2026 you gave the `gh` CLI the
 `admin:repo_hook` scope so the coordinator could check secret scanning. It is no longer needed:
