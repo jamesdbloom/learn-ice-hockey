@@ -18,9 +18,10 @@ actions").
 Already done for you on 24 Dec 2026, so they are not on this list: the feed CORS change (Terraform
 applied, so web players can now load the feed) and the trailer, which is now live in the feed.
 
-**1. Put ElevenLabs back on your usual plan.** You moved to Creator for the trailer, and it is
-finished. Go to ElevenLabs → Subscription and downgrade. Nothing else is waiting on it. For
-later: the lossless WAV format the other episodes use needs Pro.
+**1. Put ElevenLabs back on your usual plan — done.** On 24 Dec 2026 you scheduled the move from
+Creator back to Starter, taking effect on 24 Jan 2027. Until then the account stays on Creator. For
+later: ElevenLabs refused 192 kbps MP3 below Creator, and the lossless WAV format the other
+episodes use needs Pro.
 
 **2. Listen to the trailer — done.** You listened on 24 Dec 2026 and found it a little long, so it
 was cut from 1 minute 39 seconds to 1 minute 8 seconds and re-recorded as
