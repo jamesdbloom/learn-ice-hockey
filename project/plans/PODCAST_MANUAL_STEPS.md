@@ -30,22 +30,21 @@ the short version: https://learn-ice-hockey.com/audio/trailer-36030b7f.m4a
 **3. Refresh the feed in Apple Podcasts Connect — done** by the coordinator on 24 Dec 2026, before
 the shorter trailer shipped. Apple picks up the new audio by itself within about a day.
 
-**4. The Spotify trailer setting — done** by the coordinator on 24 Dec 2026: Spotify confirmed
-"Your trailer has been set!", though the settings page still showed the Defender episode straight
-afterwards (Spotify says mobile shows it within an hour, and desktop and web never show trailers).
-If the Spotify app still plays the long version after a day, ask the coordinator to check.
+**4. The Spotify trailer setting — done** by the coordinator on 24 Dec 2026. Checked again that
+evening: the settings page and the public show page both show "Trailer — Ice Hockey: Learning to
+Play the Game", 1 min 7 sec, which is the short version.
 
-**5. Approve or edit the reply to the "This AI?" comment** on Spotify ("Foundation 1 · Core
-Principles — Conversation"). The draft, written from your outline:
+**5. The reply to the "This AI?" comment — posted** by the coordinator on 24 Dec 2026, after you
+approved it, word for word as drafted. Spotify said "Reply published." and listed it as "In
+review", so it shows to listeners once Spotify's review passes.
 
-> Good question, and yes: the voices are AI-generated. The content is a joint effort between
-> people and AI. Every episode is built on a written guide at learn-ice-hockey.com, which lists
-> its sources and checks its rules against the rulebooks themselves. People and AI each have
-> blind spots, so working together means each catches what the other misses. Thanks for
-> listening!
-
-Post it yourself in Spotify for Creators → the episode → Comments, or tell the coordinator to post
-it.
+**5a. Optional: rebuild the Podnews page.** Checked 24 Dec 2026: Podnews still shows the old show
+description and "This show has no trailer", because its cached copy is from 23 Dec. Its own next
+refresh is 22 Jan. To refresh it sooner, open https://podnews.net/podcast/i12goc, click "Update
+this page now" near the bottom and answer its arithmetic question (a bot check, so the coordinator
+leaves it to you). The episode list on that page already loads live from the feed and shows the
+trailer, which also confirms the CORS change works. Overcast's web page is behind in the same way
+(old description, show notes running together); it refreshes by itself and needs nothing from you.
 
 **6. Submit the feed to iVoox, Luminary and iHeartRadio.** Each needs your own account. The feed
 address is `https://learn-ice-hockey.com/feed/podcast.xml`. Podnews's page for the show links to

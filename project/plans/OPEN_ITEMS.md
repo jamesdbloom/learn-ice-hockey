@@ -63,7 +63,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- **Podcast: reply to the "This AI?" comment on Spotify** (Foundation 1 · Core Principles — Conversation). A reply was drafted on 24 Dec 2026 from the owner's own outline; it is posted only with the owner's go-ahead on the final text.
 - **Podcast directories:** submit the feed to iVoox, Luminary and iHeartRadio. Each needs the owner's own account. (W657)
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]
