@@ -63,6 +63,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- **Podcast directories:** submit the feed to iVoox, Luminary and iHeartRadio. Each needs the owner's own account. (W657)
+- **Podcast directories:** iVoox submitted by the owner on 24 Dec 2026; confirm the show appears in iVoox's search. iHeartRadio and Luminary were dropped by the owner the same day. (W657)
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]

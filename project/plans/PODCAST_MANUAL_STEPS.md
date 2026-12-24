@@ -47,9 +47,15 @@ leaves it to you). The episode list on that page already loads live from the fee
 trailer, which also confirms the CORS change works. Overcast's web page is behind in the same way
 (old description, show notes running together); it refreshes by itself and needs nothing from you.
 
-**6. Submit the feed to iVoox, Luminary and iHeartRadio.** Each needs your own account. The feed
-address is `https://learn-ice-hockey.com/feed/podcast.xml`. Podnews's page for the show links to
-each directory's sign-up page. It worked when the show appears in that directory's search.
+**6. iVoox — submitted, not yet confirmed.** On 24 Dec 2026 you submitted the feed address
+(`https://learn-ice-hockey.com/feed/podcast.xml`) to iVoox, and the page was still loading when you
+last checked. It worked when the show appears in iVoox's search. If it does not appear within a day or
+two, sign in to iVoox and submit it again.
+
+iHeartRadio and Luminary were dropped on 24 Dec 2026, with your agreement. iHeartRadio appears to
+take direct submissions only from the US, Canada, Mexico, Australia and New Zealand, and its site is
+blocked for you in the UK. No current way to submit a show to Luminary could be found. Podnews may
+keep listing both as missing; that can be ignored.
 
 **7. The IIHF PDF — done.** On 24 Dec 2026 you chose to keep a local copy outside the repository,
 so it now lives at `~/Documents/personal/ice_hockey_sources/iihf-official-rule-book-2026-27.pdf`.
