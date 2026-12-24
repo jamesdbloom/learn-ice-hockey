@@ -115,8 +115,11 @@ function cdata(value: string): string {
  *
  * `<podcast:transcript>` is emitted ONLY for an episode whose audio is proven to have been
  * rendered from the published text — see src/lib/podcast-transcripts.ts for the proof and for
- * why every other episode has none. A document page is never a transcript. No
- * `<podcast:locked>`: whether to lock the feed is the owner's call.
+ * why every other episode has none. A document page is never a transcript.
+ *
+ * `<podcast:locked>yes`: the owner's decision, 24 Dec 2026. It stops another podcast host
+ * importing this feed and claiming the show. ⚠️ BEFORE MOVING TO A HOST, set it to "no" and
+ * deploy, or the new host's import will refuse the feed.
  */
 const PODCAST_GUID = '0d8a4938-4722-5347-b02f-c95436abdc55';
 
@@ -266,6 +269,7 @@ export const GET: APIRoute = ({ site }) => {
     </image>
     <atom:link href="${origin}/feed/podcast.xml" rel="self" type="application/rss+xml" />
     <podcast:guid>${PODCAST_GUID}</podcast:guid>
+    <podcast:locked owner="${xml(PODCAST_OWNER_EMAIL)}">yes</podcast:locked>
     <podcast:license url="https://creativecommons.org/licenses/by-nc/4.0/">cc-by-nc-4.0</podcast:license>
 ${items}
   </channel>

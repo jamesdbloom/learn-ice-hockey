@@ -184,6 +184,90 @@ resource "aws_cloudfront_response_headers_policy" "security" {
   }
 }
 
+# The podcast feed's policy: the same security headers as `security`, plus CORS.
+# Kept separate so CORS reaches /feed/* and nothing else. Keep the security headers
+# below in step with `security` above.
+resource "aws_cloudfront_response_headers_policy" "feed_cors" {
+  name    = "${local.name_prefix}-security-headers-feed-cors"
+  comment = "Security headers plus public CORS, for the podcast feed only"
+
+  security_headers_config {
+    strict_transport_security {
+      access_control_max_age_sec = 63072000
+      include_subdomains         = true
+      preload                    = true
+      override                   = true
+    }
+
+    content_type_options {
+      override = true
+    }
+
+    referrer_policy {
+      referrer_policy = "strict-origin-when-cross-origin"
+      override        = true
+    }
+
+    frame_options {
+      frame_option = "DENY"
+      override     = true
+    }
+
+    xss_protection {
+      # Explicitly off. The legacy XSS auditor is removed from every current
+      # browser and introduced bugs of its own; the CSP is the real control.
+      protection = false
+      mode_block = false
+      override   = true
+    }
+
+    content_security_policy {
+      content_security_policy = local.content_security_policy
+      override                = true
+    }
+  }
+
+  custom_headers_config {
+    items {
+      header   = "Permissions-Policy"
+      value    = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+      override = true
+    }
+
+    items {
+      header   = "Cross-Origin-Opener-Policy"
+      value    = "same-origin"
+      override = true
+    }
+
+    items {
+      header   = "X-Permitted-Cross-Domain-Policies"
+      value    = "none"
+      override = true
+    }
+  }
+
+  # Any origin may READ the feed. It is public and carries no credentials. Web-based
+  # podcast players fetch it from their own origin, and without this header the browser
+  # refuses it, which is what Podnews reports as "this feed is unavailable to browsers".
+  # A plain GET needs no preflight. OPTIONS is not served (S3 has no CORS
+  # configuration), so a request that needs a preflight will still fail.
+  cors_config {
+    access_control_allow_credentials = false
+    access_control_allow_headers {
+      items = ["*"]
+    }
+    access_control_allow_methods {
+      items = ["GET", "HEAD"]
+    }
+    access_control_allow_origins {
+      items = ["*"]
+    }
+    access_control_max_age_sec = 86400
+    origin_override            = true
+  }
+}
+
 # `immutable` in Cache-Control is what actually stops browsers revalidating
 # hashed assets. CloudFront's own TTL does not reach the browser.
 resource "aws_cloudfront_response_headers_policy" "security_immutable" {
@@ -255,6 +339,25 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
     cache_policy_id            = aws_cloudfront_cache_policy.html.id
     response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
+
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.clean_urls.arn
+    }
+  }
+
+  # The podcast feed (/rss.xml is not under /feed/). Cached like HTML pages, but with CORS
+  # so a web-based podcast player can read it. clean_urls stays attached: its directory
+  # rewrite leaves podcast.xml alone, but its www-to-apex 301 must still apply here.
+  ordered_cache_behavior {
+    path_pattern               = "/feed/*"
+    target_origin_id           = "s3-${aws_s3_bucket.site.id}"
+    viewer_protocol_policy     = "redirect-to-https"
+    allowed_methods            = ["GET", "HEAD"]
+    cached_methods             = ["GET", "HEAD"]
+    compress                   = true
+    cache_policy_id            = aws_cloudfront_cache_policy.html.id
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.feed_cors.id
 
     function_association {
       event_type   = "viewer-request"
