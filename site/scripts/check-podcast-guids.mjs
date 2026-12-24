@@ -404,7 +404,7 @@ if (!expected.has(PINNED_RINK_MAP)) {
 const xml = readFileSync(feedPath, 'utf8');
 const unescape = (s) =>
   s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
-const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+const allItems = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
   const body = m[1];
   const tag = (name) => {
     const t = body.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`));
@@ -419,8 +419,28 @@ const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
     order: Number(tag('itunes:order')),
     pubDate: tag('pubDate'),
     title: tag('title'),
+    episodeType: tag('itunes:episodeType'),
   };
 });
+
+// ---- the trailer (owner, 24 Dec 2026) --------------------------------------
+// One item outside the three collections, with episodeType "trailer". It is checked
+// here and then left out of every episode check below (order, season, numbering, dates).
+const TRAILER_GUID = 'learn-ice-hockey:trailer';
+const trailerData = readJson('src/data/podcast-trailer.json');
+const trailers = allItems.filter((it) => it.episodeType === 'trailer');
+if (trailerData.guid !== TRAILER_GUID) fail(`podcast-trailer.json guid ${trailerData.guid} is not ${TRAILER_GUID} (a guid may never change)`);
+if (!/^\/audio\/trailer-[0-9a-f]{8}\.m4a$/.test(trailerData.audio ?? '')) fail(`trailer audio ${trailerData.audio} is not /audio/trailer-<sha8>.m4a`);
+if (trailers.length !== 1) fail(`the feed has ${trailers.length} trailer items, expected exactly 1`);
+else {
+  const tr = trailers[0];
+  if (tr.guid !== TRAILER_GUID) fail(`the trailer item's guid is ${tr.guid}, expected ${TRAILER_GUID}`);
+  if (tr.enclosure !== `${origin}${trailerData.audio}`) fail(`trailer enclosure ${tr.enclosure} is not ${origin}${trailerData.audio}`);
+  if (allItems[0] !== tr) fail('the trailer is not the first item in the feed');
+  if (!Number.isNaN(tr.season) || !Number.isNaN(tr.episode) || !Number.isNaN(tr.order)) fail('the trailer carries an itunes:season, itunes:episode or itunes:order; it must carry none');
+}
+if (allItems.some((it) => it.guid === TRAILER_GUID && it.episodeType !== 'trailer')) fail(`${TRAILER_GUID} is in the feed without episodeType trailer`);
+const items = allItems.filter((it) => it.episodeType !== 'trailer');
 
 const actual = new Map();
 for (const it of items) {
@@ -594,7 +614,7 @@ const unfrozen = [];
 
 const seasons = new Set(items.map((i) => i.season));
 const summary =
-  `${items.length} items in ${seasons.size} seasons; ${expected.size} expected guids ` +
+  `trailer ${trailers.length === 1 ? 'present' : 'ABSENT'}; ${items.length} episodes in ${seasons.size} seasons; ${expected.size} expected guids ` +
   `(${conversation.length} Conversation` +
   (principlesExpectedInFeed ? `, ${principles.length} Playing principles` : `; Playing principles held back, ${principles.length}/${docCount} exist`) +
   (basicsExpectedInFeed ? `, ${basicsEpisodes.length} Basics` : `; Basics held back, ${basicsEpisodes.length}/${basicsPlanned.length} planned exist`) +

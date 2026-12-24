@@ -64,7 +64,7 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- **Podcast: trailer.** None is marked, so Spotify has picked "Positions 5 · Defender — Conversation" by itself. It needs a short new recording. The owner was asked whether to script and synthesise one. (W657)
+- **Podcast: set the trailer in Spotify for Creators.** The trailer is in the feed (W661, guid `learn-ice-hockey:trailer`). Once Spotify shows it, choose it under the show's trailer setting in place of "Positions 5 · Defender — Conversation", which Spotify picked by itself.
 - **Podcast feed CORS: run `terraform plan` then `terraform apply` in `infra/`.** W659 added a feed-only headers policy (`feed_cors`) and a `/feed/*` behaviour to `infra/cloudfront.tf`, and `terraform validate` passes. Podnews reports "this feed is unavailable to browsers" until it is applied. Afterwards, `curl -sI -H 'Origin: https://example.org' https://learn-ice-hockey.com/feed/podcast.xml` should show `access-control-allow-origin: *`. (W657, W659)
 - **Podcast directories:** submit the feed to iVoox, Luminary and iHeartRadio. Each needs the owner's own account. (W657)
 

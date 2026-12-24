@@ -6,6 +6,7 @@ import { feedItems, type FeedItem } from '../../lib/podcast-feed';
 import { transcriptFor } from '../../lib/podcast-transcripts';
 import { BASICS_LABEL, BASICS_PATH } from '../../data/podcast';
 import coverData from '../../data/podcast-cover.json';
+import trailer from '../../data/podcast-trailer.json';
 
 /**
  * The PODCAST feed. Hand-rolled, like rss.xml.ts and the sitemap, so the site
@@ -250,6 +251,30 @@ export const GET: APIRoute = async ({ site }) => {
     })
     .join('\n');
 
+  // The show's trailer (owner, 24 Dec 2026): one item, first, outside the three
+  // collections. episodeType "trailer" with no season, so Apple shows it as the
+  // show-level trailer; no itunes:order, so Spotify's episode order is unchanged.
+  // check-podcast-guids.mjs checks it separately from the episodes.
+  const trailerNotes =
+    `<p>${xml(trailer.summary)}</p>\n` +
+    `<p>The written guides, with their sources, are at <a href="${xml(`${origin}/`)}">learn-ice-hockey.com</a>.</p>`;
+  const trailerItem = [
+    '    <item>',
+    `      <title>${xml(trailer.title)}</title>`,
+    `      <guid isPermaLink="false">${xml(trailer.guid)}</guid>`,
+    `      <link>${xml(`${origin}/podcast/`)}</link>`,
+    `      <description>${cdata(trailerNotes)}</description>`,
+    `      <content:encoded>${cdata(trailerNotes)}</content:encoded>`,
+    `      <itunes:author>${xml(SITE_AUTHOR)}</itunes:author>`,
+    `      <itunes:title>${xml(trailer.itunes_title)}</itunes:title>`,
+    '      <itunes:episodeType>trailer</itunes:episodeType>',
+    `      <itunes:duration>${Math.round(trailer.duration_s)}</itunes:duration>`,
+    '      <itunes:explicit>false</itunes:explicit>',
+    `      <pubDate>${trailer.pubDate}</pubDate>`,
+    `      <enclosure url="${xml(`${origin}${trailer.audio}`)}" length="${trailer.bytes}" type="audio/x-m4a" />`,
+    '    </item>',
+  ].join('\n');
+
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
   <channel>
@@ -279,6 +304,7 @@ export const GET: APIRoute = async ({ site }) => {
     <podcast:guid>${PODCAST_GUID}</podcast:guid>
     <podcast:locked owner="${xml(PODCAST_OWNER_EMAIL)}">yes</podcast:locked>
     <podcast:license url="https://creativecommons.org/licenses/by-nc/4.0/">cc-by-nc-4.0</podcast:license>
+${trailerItem}
 ${items}
   </channel>
 </rss>

@@ -1,0 +1,11 @@
+{
+  "note": "The show's trailer (owner, 24 Dec 2026). It is one item, outside the three collections, rendered first in the feed with itunes:episodeType trailer and no season or episode number. Script: podcast_style_b/trailer.md (one voice, the Basics coach). The guid is written once and never changed. The audio is content-hashed: a remake is a new /audio/trailer-<sha8>.m4a with the SAME guid. site/scripts/check-podcast-guids.mjs checks this item separately from the episodes.",
+  "guid": "learn-ice-hockey:trailer",
+  "title": "Trailer — Ice Hockey: Learning to Play the Game",
+  "itunes_title": "Trailer",
+  "summary": "A short introduction to the show: what it covers, how the episodes are organised, and where to start.",
+  "audio": "/audio/trailer-19582062.m4a",
+  "bytes": 788625,
+  "duration_s": 98.96,
+  "pubDate": "Thu, 24 Dec 2026 12:00:00 GMT"
+}
