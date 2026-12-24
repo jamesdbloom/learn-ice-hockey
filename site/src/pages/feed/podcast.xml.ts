@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import { getDoc } from '../../data/nav';
 import { SITE_TITLE, PODCAST_DESCRIPTION, SITE_AUTHOR, PODCAST_OWNER_EMAIL } from '../../consts';
 import { feedItems, type FeedItem } from '../../lib/podcast-feed';
@@ -138,7 +139,14 @@ const PODCAST_GUID = '0d8a4938-4722-5347-b02f-c95436abdc55';
  *     services (Books, Music, Maps, News, TV, Shazam), never to an arbitrary website.
  */
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
+  // Which guides actually contain a diagram, through either embed marker: `diagram:` or
+  // `drill:` (practising_on_your_own has only drills, and they render as diagram figures).
+  // Some guides have neither, so the show notes promise "diagrams" only where there is one.
+  const DIAGRAM_MARKER = /!\[\]\((?:diagram|drill):/;
+  const withDiagrams = new Set(
+    (await getCollection('docs')).filter((d) => DIAGRAM_MARKER.test(d.body ?? '')).map((d) => d.id),
+  );
   const origin = (site ?? new URL('http://localhost/')).origin;
   // ⚠️ THE COVER URL CARRIES A CONTENT HASH, AND IT MUST NEVER BE REPLACED IN PLACE.
   //
@@ -175,7 +183,7 @@ export const GET: APIRoute = ({ site }) => {
           // ⚠️ "The full guide", never "the full text" or "transcript": no episode is a
           // reading of its page (see PODCAST_DESCRIPTION in consts.ts), so the page is where
           // a listener goes deeper, not a written copy of what they heard.
-          `<p>Read the full guide, with diagrams and sources, at ` +
+          `<p>Read the full guide, with ${withDiagrams.has(it.episode.doc_id) ? 'diagrams and sources' : 'sources'}, at ` +
           `<a href="${html(page)}">${html(page.replace(/^https?:\/\//, ''))}</a></p>`,
       };
     }

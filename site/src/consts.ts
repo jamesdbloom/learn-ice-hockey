@@ -115,6 +115,9 @@ export const SITE_AUTHOR_URL = 'https://github.com/jamesdbloom';
  * website; pointing the site at this one would have the homepage announce
  * itself as a podcast. They are different products with different audiences.
  *
+ * The owner approved the last two sentences on 24 Dec 2026. "Every topic now comes in two
+ * formats" was false for The Basics, which is a third collection with one episode per topic.
+ *
  * ⚠️ CHANGING THIS IS OUTWARD-FACING AND SLOW TO UNDO. Apple and Spotify poll
  * the feed and cache what they find; a correction can take hours to appear and
  * may need a manual refresh in Podcasts Connect.
@@ -123,9 +126,10 @@ export const PODCAST_DESCRIPTION =
   'The podcast that teaches you to think the game. Learn exactly where to ' +
   'position yourself, how to make the right play, how to anticipate what ' +
   'happens next, and how to flow with your teammates as a single unit. If you ' +
-  'want smarter hockey, this is where it starts. Every topic now comes in two ' +
+  'want smarter hockey, this is where it starts. Every guide comes in two ' +
   'formats: a Conversation, with two hosts talking it through, and Playing ' +
-  'principles, which sets out plainly what to do and why.';
+  'principles, which sets out plainly what to do and why. Plus The Basics, ' +
+  'shorter episodes for newer players or younger players.';
 
 export const PODCAST_OWNER_EMAIL = 'podcast@learn-ice-hockey.com';
 
