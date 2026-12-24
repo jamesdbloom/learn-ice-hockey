@@ -22,21 +22,18 @@ applied, so web players can now load the feed) and the trailer, which is now liv
 finished. Go to ElevenLabs → Subscription and downgrade. Nothing else is waiting on it. For
 later: the lossless WAV format the other episodes use needs Pro.
 
-**2. Listen to the trailer once.** Machine checks passed: the transcript matches the script, and
-its loudness matches The Basics. Nobody has listened to it yet. Play it in any podcast app (it is
-the first item), or locally from `podcasts_principles/trailer/trailer-19582062.m4a`. The script
-is `podcast_style_b/trailer.md`. If anything sounds wrong, tell the coordinator. A re-record
-costs about 930 credits and keeps the same feed entry.
+**2. Listen to the trailer — done.** You listened on 24 Dec 2026 and found it a little long, so it
+was cut from 1 minute 39 seconds to 1 minute 8 seconds and re-recorded as
+`podcasts_principles/trailer/trailer-36030b7f.m4a`, with the same feed entry. If you want to hear
+the short version: https://learn-ice-hockey.com/audio/trailer-36030b7f.m4a
 
-**3. Refresh the feed in Apple Podcasts Connect (optional).** This gets Apple to show the trailer
-and the new show description sooner; otherwise it picks them up by itself within about a day. Go to
-Podcasts Connect → the show → **Refresh Feed**. The coordinator tried to do this on 24 Dec 2026, but
-the Chrome extension was blocking every page at the time. It can try again if you ask.
+**3. Refresh the feed in Apple Podcasts Connect — done** by the coordinator on 24 Dec 2026, before
+the shorter trailer shipped. Apple picks up the new audio by itself within about a day.
 
-**4. Set the trailer in Spotify for Creators**, once Spotify shows it. That usually takes a few
-hours, and it appears as "Trailer — Ice Hockey: Learning to Play the Game". In Spotify for
-Creators, open the show's trailer setting and choose it in place of "Positions 5 · Defender —
-Conversation". Or ask the coordinator to do it in Chrome while you are signed in.
+**4. The Spotify trailer setting — done** by the coordinator on 24 Dec 2026: Spotify confirmed
+"Your trailer has been set!", though the settings page still showed the Defender episode straight
+afterwards (Spotify says mobile shows it within an hour, and desktop and web never show trailers).
+If the Spotify app still plays the long version after a day, ask the coordinator to check.
 
 **5. Approve or edit the reply to the "This AI?" comment** on Spotify ("Foundation 1 · Core
 Principles — Conversation"). The draft, written from your outline:

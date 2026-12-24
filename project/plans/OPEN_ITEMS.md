@@ -63,7 +63,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- **Podcast: set the trailer in Spotify for Creators.** The trailer is in the feed (W661, guid `learn-ice-hockey:trailer`). Once Spotify shows it, choose it under the show's trailer setting in place of "Positions 5 · Defender — Conversation", which Spotify picked by itself. The coordinator can do it in Chrome while the owner is signed in.
 - **Podcast: reply to the "This AI?" comment on Spotify** (Foundation 1 · Core Principles — Conversation). A reply was drafted on 24 Dec 2026 from the owner's own outline; it is posted only with the owner's go-ahead on the final text.
 - **Podcast directories:** submit the feed to iVoox, Luminary and iHeartRadio. Each needs the owner's own account. (W657)
 
