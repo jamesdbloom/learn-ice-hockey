@@ -64,8 +64,8 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- **Podcast: set the trailer in Spotify for Creators.** The trailer is in the feed (W661, guid `learn-ice-hockey:trailer`). Once Spotify shows it, choose it under the show's trailer setting in place of "Positions 5 · Defender — Conversation", which Spotify picked by itself.
-- **Podcast feed CORS: run `terraform plan` then `terraform apply` in `infra/`.** W659 added a feed-only headers policy (`feed_cors`) and a `/feed/*` behaviour to `infra/cloudfront.tf`, and `terraform validate` passes. Podnews reports "this feed is unavailable to browsers" until it is applied. Afterwards, `curl -sI -H 'Origin: https://example.org' https://learn-ice-hockey.com/feed/podcast.xml` should show `access-control-allow-origin: *`. (W657, W659)
+- **Podcast: set the trailer in Spotify for Creators.** The trailer is in the feed (W661, guid `learn-ice-hockey:trailer`). Once Spotify shows it, choose it under the show's trailer setting in place of "Positions 5 · Defender — Conversation", which Spotify picked by itself. The coordinator can do it in Chrome while the owner is signed in.
+- **Podcast: reply to the "This AI?" comment on Spotify** (Foundation 1 · Core Principles — Conversation). A reply was drafted on 24 Dec 2026 from the owner's own outline; it is posted only with the owner's go-ahead on the final text.
 - **Podcast directories:** submit the feed to iVoox, Luminary and iHeartRadio. Each needs the owner's own account. (W657)
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]

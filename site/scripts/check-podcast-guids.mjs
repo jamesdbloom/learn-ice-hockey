@@ -614,7 +614,7 @@ const unfrozen = [];
 
 const seasons = new Set(items.map((i) => i.season));
 const summary =
-  `trailer ${trailers.length === 1 ? 'present' : 'ABSENT'}; ${items.length} episodes in ${seasons.size} seasons; ${expected.size} expected guids ` +
+  `${trailers.length} trailer item(s); ${items.length} episodes in ${seasons.size} seasons; ${expected.size} expected guids ` +
   `(${conversation.length} Conversation` +
   (principlesExpectedInFeed ? `, ${principles.length} Playing principles` : `; Playing principles held back, ${principles.length}/${docCount} exist`) +
   (basicsExpectedInFeed ? `, ${basicsEpisodes.length} Basics` : `; Basics held back, ${basicsEpisodes.length}/${basicsPlanned.length} planned exist`) +

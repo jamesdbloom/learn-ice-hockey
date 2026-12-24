@@ -79,3 +79,23 @@ voice, the Basics coach, after reading the script.
   and loudness.
 - Whether Spotify will adopt the marked trailer without the owner choosing it in Spotify
   for Creators.
+
+## After the commit (24 Dec 2026)
+
+- **Feed CORS (W659) applied.** The owner asked the coordinator to run Terraform.
+  - `terraform plan` showed 1 to add (the `feed_cors` headers policy) and 4 to change, 0 to
+    destroy.
+  - The distribution change is a `/feed/*` behaviour inserted first. The existing behaviours
+    shift down one place with their own settings.
+  - The IAM and bucket policies showed only because their data sources re-read the
+    distribution ARN, which is unchanged.
+  - The saved plan was applied, and a fresh `plan -detailed-exitcode` then reports no
+    differences.
+  - Live checks:
+    - the feed returns `Access-Control-Allow-Origin: *` with HSTS, CSP and nosniff
+      unchanged;
+    - `www` still 301s to the bare domain;
+    - ordinary pages carry no CORS header.
+- **Checker summary line** now prints the trailer count rather than present/ABSENT, which
+  misreported two trailers as absent.
+

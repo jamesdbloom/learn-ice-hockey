@@ -9,6 +9,63 @@ The engine ear test that this file used to describe is finished. ElevenLabs `ele
 
 ---
 
+# Part 0 — Your to-do list (updated 24 Dec 2026)
+
+Work through these in any order. Each says how to tell it worked. Once one is done, tell the
+coordinator so it can remove the matching row from `project/plans/OPEN_ITEMS.md` ("Owner-only
+actions").
+
+Already done for you on 24 Dec 2026, so they are not on this list: the feed CORS change (Terraform
+applied, so web players can now load the feed) and the trailer, which is now live in the feed.
+
+**1. Put ElevenLabs back on your usual plan.** You moved to Creator for the trailer, and it is
+finished. Go to ElevenLabs → Subscription and downgrade. Nothing else is waiting on it. For
+later: the lossless WAV format the other episodes use needs Pro.
+
+**2. Listen to the trailer once.** Machine checks passed: the transcript matches the script, and
+its loudness matches The Basics. Nobody has listened to it yet. Play it in any podcast app (it is
+the first item), or locally from `podcasts_principles/trailer/trailer-19582062.m4a`. The script
+is `podcast_style_b/trailer.md`. If anything sounds wrong, tell the coordinator. A re-record
+costs about 930 credits and keeps the same feed entry.
+
+**3. Refresh the feed in Apple Podcasts Connect (optional).** This gets Apple to show the trailer
+and the new show description sooner; otherwise it picks them up by itself within about a day. Go to
+Podcasts Connect → the show → **Refresh Feed**. The coordinator tried to do this on 24 Dec 2026, but
+the Chrome extension was blocking every page at the time. It can try again if you ask.
+
+**4. Set the trailer in Spotify for Creators**, once Spotify shows it. That usually takes a few
+hours, and it appears as "Trailer — Ice Hockey: Learning to Play the Game". In Spotify for
+Creators, open the show's trailer setting and choose it in place of "Positions 5 · Defender —
+Conversation". Or ask the coordinator to do it in Chrome while you are signed in.
+
+**5. Approve or edit the reply to the "This AI?" comment** on Spotify ("Foundation 1 · Core
+Principles — Conversation"). The draft, written from your outline:
+
+> Good question, and yes: the voices are AI-generated. The content is a joint effort between
+> people and AI. Every episode is built on a written guide at learn-ice-hockey.com, which lists
+> its sources and checks its rules against the rulebooks themselves. People and AI each have
+> blind spots, so working together means each catches what the other misses. Thanks for
+> listening!
+
+Post it yourself in Spotify for Creators → the episode → Comments, or tell the coordinator to post
+it.
+
+**6. Submit the feed to iVoox, Luminary and iHeartRadio.** Each needs your own account. The feed
+address is `https://learn-ice-hockey.com/feed/podcast.xml`. Podnews's page for the show links to
+each directory's sign-up page. It worked when the show appears in that directory's search.
+
+**7. The IIHF PDF you downloaded** (`iihf-official-rule-book-2026-27.pdf` in the repository root)
+is the same file that `sources/README.md` records for the IIHF download link, and its text is identical to the extraction already in `sources/` (`iihf_rules_2026-27.txt`). No copy of the PDF itself is kept in `sources/`, but it can be downloaded again from that link. It does not answer the open question, which is
+which IIHF edition Ice Hockey UK gives its referees. Git ignores the file, so keep it or delete it
+as you like. If you cannot find IHUK's own copy (`IIHF_Rule_Book_2026-27-compressed.pdf`, on IHUK's
+referee pages), tell the coordinator to drop that plan row.
+
+**8. Optional: remove a GitHub permission.** On 24 Dec 2026 you gave the `gh` CLI the
+`admin:repo_hook` scope so the coordinator could check secret scanning. It is no longer needed:
+`gh auth refresh -h github.com -r admin:repo_hook`.
+
+---
+
 # Part B — Style B: log in, then listen
 
 **B1. Log in to AWS.** The ElevenLabs key is held in AWS Secrets Manager. Your login expires after a few hours, and nothing can be synthesised without it.
