@@ -195,7 +195,10 @@ export const GET: APIRoute = ({ site }) => {
   const items = feedItems()
     .map((it) => {
       const ep = it.media;
-      const { page, notes } = pageAndNotes(it);
+      // A newline between paragraphs: Spotify and Overcast strip the tags and show
+      // "...league.Read the full guide" when the paragraphs touch.
+      const { page, notes: rawNotes } = pageAndNotes(it);
+      const notes = rawNotes.replace(/<\/p><p>/g, '</p>\n<p>');
       const transcript = transcriptFor(it.guid, ep.audio);
       return [
         '    <item>',
@@ -210,6 +213,10 @@ export const GET: APIRoute = ({ site }) => {
         `      <guid isPermaLink="false">${xml(it.guid)}</guid>`,
         `      <link>${xml(page)}</link>`,
         `      <description>${cdata(notes)}</description>`,
+        // The full-description field. Cast Feed Validator asks for it on every item,
+        // and some apps show only this one. Same notes as <description>.
+        `      <content:encoded>${cdata(notes)}</content:encoded>`,
+        `      <itunes:author>${xml(SITE_AUTHOR)}</itunes:author>`,
         `      <itunes:title>${xml(it.itunesTitle)}</itunes:title>`,
         `      <itunes:season>${it.season}</itunes:season>`,
         `      <itunes:episode>${it.episodeNumber}</itunes:episode>`,
@@ -233,7 +240,7 @@ export const GET: APIRoute = ({ site }) => {
     .join('\n');
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
   <channel>
     <title>${xml(SITE_TITLE)}</title>
     <link>${origin}/</link>
@@ -259,6 +266,7 @@ export const GET: APIRoute = ({ site }) => {
     </image>
     <atom:link href="${origin}/feed/podcast.xml" rel="self" type="application/rss+xml" />
     <podcast:guid>${PODCAST_GUID}</podcast:guid>
+    <podcast:license url="https://creativecommons.org/licenses/by-nc/4.0/">cc-by-nc-4.0</podcast:license>
 ${items}
   </channel>
 </rss>

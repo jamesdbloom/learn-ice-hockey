@@ -64,6 +64,9 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- None open.
+- **Podcast: lock the feed?** `podcast:locked` stops another host importing it. Unlocking before a host move is a one-line change. The owner was asked on 24 Dec 2026. (W657)
+- **Podcast: trailer.** None is marked, so Spotify has picked "Positions 5 · Defender — Conversation" by itself. It needs a short new recording. The owner was asked whether to script and synthesise one. (W657)
+- **Podcast feed CORS (`infra/`).** Podnews says the feed is "unavailable to browsers" because it has no `Access-Control-Allow-Origin`. Fixing it needs a feed-only response-headers policy and a terraform apply, which only the owner can run. (W657)
+- **Podcast directories:** submit the feed to iVoox, Luminary and iHeartRadio. Each needs the owner's own account. (W657)
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]
