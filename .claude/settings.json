@@ -87,6 +87,11 @@
       "Bash(terraform import:*)",
       "Bash(aws s3 rm:*)",
       "Bash(aws s3 sync:*)",
+      "Bash(aws s3 mv:*)",
+      "Bash(aws s3 rb:*)",
+      "Bash(aws s3api delete-object:*)",
+      "Bash(aws s3api delete-objects:*)",
+      "Bash(aws s3api delete-bucket:*)",
       "Bash(aws iam:*)",
       "Bash(aws cloudfront create-invalidation:*)",
       "Bash(aws cloudfront delete-:*)",
@@ -103,6 +108,11 @@
             "type": "command",
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/git-guard.sh",
             "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/protected-read-guard.sh",
+            "timeout": 30
           }
         ]
       }

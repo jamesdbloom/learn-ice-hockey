@@ -37,6 +37,27 @@ jobs:
       - name: Scan tracked files for credentials and account identifiers
         run: python3 scripts/check_secrets.py
 
+  # The agent hooks are the mechanical half of the commit gate, and their tests
+  # were never run anywhere but a laptop (config audit, 25 Dec 2026). A hook
+  # rule that silently stops matching is invisible until the commit it should
+  # have blocked has shipped.
+  hooks:
+    name: Agent hook tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4.2.2
+
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: '3.12'
+
+      - name: git-guard
+        run: bash .claude/hooks/git-guard.test.sh
+
+      - name: protected-read-guard
+        run: bash .claude/hooks/protected-read-guard.test.sh
+
   links:
     name: Internal links
     runs-on: ubuntu-latest

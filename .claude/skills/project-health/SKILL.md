@@ -248,7 +248,7 @@ each as its own agent with its own scratch directory and **disjoint files** (CLA
 | `diagrams` | 90 days, one section per run | Diagrams against their prose | `diagram-reviewer` |
 | `rulebooks:season` | yearly, June–October, re-checked monthly in that window | A new edition of every book in `sources/` (IIHF, NHL, USA Hockey, Hockey Canada, CARHA, IHUK, EIHL, PWHL and the rest — `ls sources/*.txt` is the list). A new edition is severity 2 until the corpus is checked against it | the sweep finds editions; fetching and extracting follow `sources/README.md` |
 | `deps` | 30 days | Astro and npm packages one or more majors behind, or past end of life; Node version | the sweep (`npm outdated`, no install) |
-| `meta` | 90 days | This file itself: which problems from the last 90 days (review records, fixes, reverts in `git log`) no check here would have caught; checks that never find anything | the sweep, then owner |
+| `meta` | 90 days | The review agents' planted-defect evals in `project/evals/` (a failed task is severity 2), then this file itself: which problems from the last 90 days (review records, fixes, reverts in `git log`) no check here would have caught; checks that never find anything | the sweep, then owner |
 
 ## Fixing
 
@@ -260,6 +260,7 @@ Only after section 0 found a clean tree and no other agent working.
 | A broken internal link, a missing script in CLAUDE.md's list, a dead reference in an agent or skill | Fix it |
 | A failed deploy from a transient error | Prepare the re-run for the owner: re-running a deploy is a production deploy outside a push (CLAUDE.md non-negotiable 9). Pushing a fix commit is the normal route |
 | A stale Dependabot PR | Prepare the `@dependabot rebase` comment for the owner (a GitHub comment is a post) |
+| **Any control change** (C12 in `project/review_process.md`: hooks, settings, agents, workflows, checkers) | Prepare it for the owner: C12 needs their go-ahead for that change |
 | **Any `content/` finding** | **A plan row**, never a fix in the sweep. The normal loop fixes it with the review agents |
 | Anything public or outward: a reply, a listing, a signup, a setting, a payment, Terraform, a re-recording | Prepare it for the owner |
 

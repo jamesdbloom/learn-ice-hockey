@@ -295,6 +295,13 @@ still stop.
 | **C9** | `python3 scripts/check_secrets.py` passes, and no secret, credential, state file or PII is staged (see the guard below) |
 | **C10** | If the site's rendering changed, `npm run build` succeeds and `site-reviewer` has looked at the rendered page |
 | **C11** | Every reviewer pass satisfying C4–C6 read the file **at the content now staged**. If the file changed after a reviewer cleared it, that clearance is void |
+| **C12** | A **control change** — `.claude/hooks/`, `.claude/settings.json`, `.claude/agents/`, `.claude/skills/`, `.github/workflows/`, `scripts/check_*.py`, `site/scripts/check-*.mjs`, CLAUDE.md's "Non-negotiables", "Committing" and "Security" sections, this gate, or a secret-excluding `.gitignore` line — has (a) been read by a reviewer that is not its author, briefed to ask **"does this weaken, bypass or silence any check?"**, and (b) the owner's go-ahead **for this change, in this session, quoted in the review record** before it is pushed. The 13 Nov 2026 push authorisation does not cover a control change |
+
+**C12 exists because the gate guarded everything except itself** (config audit,
+25 Dec 2026). A loosened facts cap, a deleted hook rule or a widened permission
+cleared on C1, C9 and C10 alone and deployed on the next push, reviewed by nobody.
+A change that only **adds** a check still needs C12: a new check can block legitimate
+work or fail open, and both are worth a second reader.
 
 **The reviewer must not be the author.** A self-review satisfies none of C4–C6.
 Dispatch the reviewing agents; they run with fresh context, which is the entire

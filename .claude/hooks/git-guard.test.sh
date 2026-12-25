@@ -4,8 +4,16 @@
 #
 #     bash .claude/hooks/git-guard.test.sh
 #
-# Exits non-zero on any failure. Read-only — it drives the hook with synthetic
-# PreToolUse JSON and never runs a git command.
+# Exits non-zero on any failure. It drives the hook with synthetic PreToolUse
+# JSON and never runs the commands it tests.
+#
+# ⚠️ IT RUNS AGAINST A THROWAWAY INDEX, NOT YOURS. The hook reads the index (a
+# commit with nothing staged is blocked), so until 25 Dec 2026 six commit cases
+# passed or failed depending on whether the person running the suite happened to
+# have something staged — and CI, with an empty index, would have failed them.
+# GIT_INDEX_FILE points at a temp index built from HEAD plus one harmless staged
+# path that reuses an existing blob, so no object is written and your real
+# index is never touched.
 #
 # The "mention is not invocation" section is not padding. Three separate false
 # positives shipped in this hook, each blocking a legitimate command, and each
@@ -13,6 +21,13 @@
 # invocation. Add a case there whenever a new flag rule goes in.
 GUARD=./.claude/hooks/git-guard.sh
 fail=0; n=0
+
+IDX_DIR="$(mktemp -d)"
+trap 'rm -rf "$IDX_DIR"' EXIT
+export GIT_INDEX_FILE="$IDX_DIR/index"
+git read-tree HEAD || { echo "could not build a temp index from HEAD"; exit 1; }
+git update-index --add --cacheinfo "100644,$(git rev-parse HEAD:README.md),docs/.git-guard-test-fixture" \
+  || { echo "could not stage the test fixture"; exit 1; }
 
 t() { # t <BLOCK|allow|ASK> <command>
   n=$((n+1))
@@ -112,6 +127,12 @@ t allow 'git commit --only -m "gate the corpus" -- CLAUDE.md project/review_proc
 echo
 echo "── plain push (no prompt since 13 Nov 2026; force-push still blocked above) ──"
 t allow 'git push origin main'
+
+echo
+echo "── nothing staged (temp index reset to HEAD) ──"
+git read-tree HEAD
+t BLOCK 'git commit -m "x"'
+t allow 'git commit --amend --no-edit'
 
 echo
 echo "$n cases; $fail failure(s)"
