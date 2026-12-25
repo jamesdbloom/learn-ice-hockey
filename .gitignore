@@ -150,3 +150,6 @@ podcast_style_b/*.chunks/
 podcast_style_b/**/*.chunks/
 # ...and the same caches written beside TTS comparison samples (tts-comparison/*.mp3.chunks/).
 tts-comparison/**/*.chunks/
+
+# project-health sweep state (.claude/skills/project-health): last-run comparison, regenerated each sweep.
+/.project-health/

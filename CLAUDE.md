@@ -1392,6 +1392,12 @@ scripts/            GATES: check_links.py, check_facts.py, check_absolutes.py,
                     the W642 blind spot). Added 3 Dec 2026 (W644). WORKLIST: about half of (b) is noise
                     where the leader and the label's bulk point home. Its glyph sizes are copied from
                     rink.mjs and must move if that file's glyphs change. NO FIGURE IS WRITTEN HERE.
+                    check_audio_staleness.py -- podcast episodes whose source document changed after the
+                    episode was published, with the commits since. Added 25 Dec 2026 for the project-health
+                    sweep (.claude/skills/project-health). WORKLIST: most changes rightly stay out of the
+                    audio; the question is whether a change alters what a player DOES or what an act COSTS,
+                    tested against the episode's SCRIPT. It dates an episode by when its audio was first
+                    committed, so an edit between script and publication is invisible. NO FIGURE HERE.
                     check_unit_openers.py -- spoken units (paragraph, list item, facts line) that OPEN on a
                     bare "it/its/they/them/their", printed beside the END of the unit heard before. Added
                     20 Nov 2026 (W518) after four hand-found defects: a bullet "Once it reaches the head" heard
