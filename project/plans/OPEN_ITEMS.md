@@ -37,7 +37,11 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## 1. Cheaper than the book, or a reader could be hurt
 
-- None open. W630 added the young people's crisis line to mental_game, and W631 fixed PWHL helmet removal.
+- **Published audio that still voices a claim the corpus has since corrected in the cheaper direction.** Owner decision on whether to re-record or re-script: it costs ElevenLabs credits (plan in `PODCAST_MANUAL_STEPS.md`). Found by three `safety-reviewer` passes in the project-health sweep of 26 Dec 2026, each reading the scripts against the corrected documents and `sources/`. Re-test each against the current document before acting.
+  - **Basics (scripts read):** *skating*: an escape turn is voiced without the open-ice "never your back" limb (the hit-from-behind hazard). *playing-centre*: a helmet clash at the dot is voiced with no penalty, where the corpus now prices it as pre-drop contact and, under USA Hockey, head contact. *teamwork*: the thresholds for seeking help are narrower than `mental_game.md`'s current ones ("or someone else"; low mood lasting weeks; drinking to cope). Every Basics script puts "never your back" "near the boards" only.
+  - **Playing principles (the two-voice audio, recorded from `podcast_style_b/detailed/v2/`):** minor price understatements for USA Hockey readers in *playing_without_the_puck* and *team_play_and_culture* (a hard check with no play on the puck ejects, Casebook Standard of Play Situation 17), and in *uk_rules* (third man in voiced as discretionary where the IIHF Situation Handbook 46.11 assesses a game misconduct).
+  - **Conversation (NotebookLM; no transcripts exist, so these are inference from the exact uploaded bundles):** at risk in *time_and_space* and *zone_entries* (a turn away from pressure without "never your back" in open ice), *body_contact_and_battles* (two strides read as safe under USA Hockey), *uk_rules* (a willing fight read as no ejection outside the Elite League). The cheapest test is a transcription pass over those four, searching for the old wording.
+  - Unverified, needs its source before anything is done: the Northern Ireland exception to "call 111" (*uk_rules*, *conditioning_and_recovery*), whose source is not on disk.
 
 ## 2. Factual errors and contradictions
 
@@ -60,6 +64,13 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 - **PWHL 2026-27, remainder.** The Sources trailers that cite the 2025-26 PDF record what was read and when, so they are accurate provenance and stay as they are. Re-point a trailer only when its rule is re-read in the new book. [The "summary layers built on the old rule" sweep is dropped under the 23 Nov bar: it is a speculative sweep with no named defect.]
 - **Remove the `css-what` and `domutils` overrides in `site/package.json`** once an `svgo` release depends on `css-select@^7` (svgo 4.1.0 asks for css-select ^6, which wants css-what ^7 and domutils ^3). They close Dependabot alerts #43–45 and #48 and are silent pins until removed. Check with `npm view svgo@latest dependencies`. After removing them, confirm `npm audit` is clean and that `npm ls` resolves domutils ≥4.1.0 and css-what ≥8.1.0, because css-select 7's own ranges still allow vulnerable versions. (W656, W658)
+
+- **Control changes found by the project-health sweep of 26 Dec 2026, each needing the owner's go-ahead (C12):**
+  - `check_audio_staleness.py` dates the re-cut Conversation episodes from when the re-cut audio was installed (19 Nov), not from when NotebookLM generated them (20–28 Oct), so it leaves out the post-generation corrections of late October and November. The bundles that fed them are in `.podcast_queue/notebooklm/remake_2026-10-20/`.
+  - The `project-health` skill points the principles audio check at `podcast_style_b/detailed/`. The published two-voice audio was recorded from `podcast_style_b/detailed/v2/`, except *playing_without_the_puck*. The v2 headers still say "Not synthesised".
+  - `check_callout_flow.py --bare` counts warning glyphs inside a page's JSON-LD `<script>`, which has no visible rendering. All of `language_and_glossary`'s reported bare glyphs are there. It already strips SVG `<desc>` for the same reason.
+  - `.claude/agents/diagram-reviewer.md` names `content/foundation/rink_map_and_glossary.md` as the owner of rink dimensions. That file was split, and the owner is now `content/foundation/rink_map.md`.
+  - `project/scripts_reference.md` has no entry for several scripts that CLAUDE.md lists. Run `ls scripts/*.py` against it to see which.
 
 ## Owner-only actions
 
