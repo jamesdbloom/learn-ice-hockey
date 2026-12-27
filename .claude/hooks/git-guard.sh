@@ -19,6 +19,13 @@
 #   * History is not rewritten and nothing is force-pushed. The working tree
 #     routinely holds unstaged review work, so `reset --hard` and `clean -fd`
 #     destroy evidence, not just edits.
+#   * Every rule sees `git <subcommand> ...`: global options (-C, --git-dir, -c, ...),
+#     leading VAR= assignments and wrappers such as env are resolved first, and each
+#     command is checked both as written and with the owner's git alias expanded; git
+#     commands inside `!` shell aliases are checked too, up to 8 bodies, each once, so a
+#     self-referential alias terminates; plain alias chains are followed 5 deep, and the
+#     aliases are read once per run so a long command cannot time the hook out (27 Dec 2026). So `git -C . push -f` and `git rc`
+#     are caught. A command name built at run time still is not.
 #   * A commit staging content/ passes check_links.py, check_facts.py and check_absolutes.py.
 #   * Commit messages do not credit Claude, Anthropic or an AI co-author.
 #   * Pushing asks first. main deploys to production.
@@ -105,41 +112,147 @@ for m in re.finditer(r"<<-?[\"\x27]?([A-Za-z_][A-Za-z0-9_]*)[\"\x27]?\n(.*?)\n\s
 cmd = re.sub(r"<<-?[\"\x27]?([A-Za-z_][A-Za-z0-9_]*)[\"\x27]?\n.*?\n\s*\1\b", " ", cmd, flags=re.S)
 
 try:
-    lex = shlex.shlex(cmd, posix=True, punctuation_chars=True)
+    # A newline outside quotes ends a command, as ; does. shlex treats it as whitespace by
+    # default, so `git status<newline>git push -f` read as one command and every rule
+    # missed the push (found 27 Dec 2026; present since the parser was written).
+    # A backslash-newline is a line continuation and is removed first.
+    lex = shlex.shlex(cmd.replace("\\\n", " "), posix=True, punctuation_chars=";&|()<>\n")
+    lex.whitespace = " \t\r"
     lex.whitespace_split = True
     toks = list(lex)
 except ValueError:
-    toks = cmd.split()
+    # Quoting shlex cannot read (e.g. $'it\'s'): still split on separators, or a
+    # command after one would hide inside the previous command.
+    toks = re.sub(r"([;&|\n(){}])", r" ; ", cmd).split()
 
 SEPS = {";", "&&", "||", "|", "&", "\n"}
 segs, cur = [], []
 for tok in toks:
-    if tok in SEPS:
+    if tok in SEPS or (tok and set(tok) <= set(";&|\n(){}")):
         segs.append(cur); cur = []
     else:
         cur.append(tok)
 segs.append(cur)
 
+import subprocess
+ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+WRAPPERS = {"env", "command", "exec", "nohup", "time", "nice", "sudo", "builtin"}
+GLOBAL_VALUE = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env",
+                "--attr-source"}  # --exec-path and --super-prefix take a value only after =
+
+_ALIASES = None
+
+def aliases():
+    """Every alias, read ONCE per hook run: one `git config` call per git word let a long
+    command line push the hook past its timeout, and a timed-out hook blocks nothing."""
+    global _ALIASES
+    if _ALIASES is None:
+        _ALIASES = {}
+        try:
+            out = subprocess.run(["git", "config", "-z", "--get-regexp", r"^alias\."],
+                                 capture_output=True, text=True, timeout=5).stdout
+            for rec in out.split("\0"):
+                k, _, v = rec.partition("\n")
+                if k.lower().startswith("alias."):
+                    _ALIASES[k[6:].lower()] = v.strip()
+        except Exception:
+            pass
+    return _ALIASES
+
+def normalise(seg, expand=True):
+    """git [global options] <sub> ... -> git <sub> ..., aliases expanded when asked.
+    Added 27 Dec 2026: every rule below anchors on `^git <sub>`, so `git -C . push -f`,
+    `git --git-dir=.git push -f` and the alias `git rc` (rebase --continue) passed them.
+    Plain aliases are followed up to 5 deep (a chain); `!` shell aliases are queued for
+    their git commands to be checked too."""
+    i, inline = 1, {}
+    while i < len(seg) and seg[i].startswith("-"):
+        t = seg[i]
+        if t == "-c" and i + 1 < len(seg) and seg[i + 1].lower().startswith("alias."):
+            k, _, v = seg[i + 1][6:].partition("=")
+            inline[k.lower()] = v  # git alias names are case-insensitive
+        i += 2 if t in GLOBAL_VALUE else 1
+    rest = seg[i:]
+    for _ in range(5 if expand else 0):
+        if not rest:
+            break
+        name = rest[0].lower()
+        exp = inline.get(name) or aliases().get(name, "")
+        if not exp:
+            break
+        if exp.startswith("!"):
+            # A shell alias: check the git commands inside it as well.
+            if exp[1:] not in seen_bodies:
+                seen_bodies.add(exp[1:])
+                extra.append(exp[1:])
+            break
+        try:
+            rest = shlex.split(exp) + rest[1:]
+        except ValueError:
+            break
+    return ["git"] + rest
+
+extra = []
+seen_bodies = set()  # a shell alias that reaches itself must not loop (it would time out, and a timed-out hook blocks nothing)
 git_segs = []
 for seg in segs:
+    while seg and ASSIGN.match(seg[0]):
+        seg = seg[1:]
+    if seg and seg[0] in WRAPPERS:
+        # Jump to the git word, so wrapper options (env -i, nice -n 5) cannot hide it.
+        j = next((k for k in range(1, len(seg)) if seg[k] == "git" or seg[k].endswith("/git")), None)
+        seg = seg[j:] if j is not None else []
     if not seg:
         continue
     head = seg[0]
     if head != "git" and not head.endswith("/git"):
         continue
-    args, skip = [], False
-    for tok in seg:
-        if skip:
-            msg.append(tok); skip = False; continue
-        if tok in ("-m", "--message", "-F", "--file"):
-            skip = True
-        elif tok.startswith("--message="):
-            msg.append(tok[10:])
-        elif tok.startswith("-m") and len(tok) > 2 and not tok.startswith("--"):
-            msg.append(tok[2:])
+    raw = seg
+    # Check the command AS WRITTEN and, if an alias expands, AS EXPANDED too: git ignores an
+    # alias that shadows a builtin (alias.push=status), so expanding alone would hide it.
+    variants = [normalise(raw, expand=False)]
+    e = normalise(raw)
+    if e != variants[0]:
+        variants.append(e)
+    for seg in variants:
+        args, skip = [], False
+        for tok in seg:
+            if skip:
+                msg.append(tok); skip = False; continue
+            if tok in ("-m", "--message", "-F", "--file"):
+                skip = True
+            elif tok.startswith("--message="):
+                msg.append(tok[10:])
+            elif tok.startswith("-m") and len(tok) > 2 and not tok.startswith("--"):
+                msg.append(tok[2:])
+            else:
+                args.append(tok)
+        git_segs.append(" ".join(args))
+
+# Shell aliases (`!sh -c ...`): one level, each git command in them as its own line.
+MAX_ALIAS_BODIES = 8
+for body in extra:
+    if MAX_ALIAS_BODIES <= 0:
+        git_segs.append("git <alias-too-deep>")
+        break
+    MAX_ALIAS_BODIES -= 1
+    try:
+        lex = shlex.shlex(body.replace("\\\n", " "), posix=True, punctuation_chars=";&|()<>\n")
+        lex.whitespace = " \t\r"
+        lex.whitespace_split = True
+        btoks = list(lex)
+    except ValueError:
+        btoks = body.split()
+    cur = []
+    for tok in btoks + [";"]:
+        if tok in SEPS or (tok and set(tok) <= set(";&|\n(){}")):
+            if cur and (cur[0] == "git" or cur[0].endswith("/git")):
+                # Both forms here too, for the same reason as above.
+                for v in {tuple(normalise(cur, expand=False)), tuple(normalise(cur))}:
+                    git_segs.append(" ".join(v))
+            cur = []
         else:
-            args.append(tok)
-    git_segs.append(" ".join(args))
+            cur.append(tok)
 
 def q(s):
     return "\x27" + s.replace("\x27", "\x27\\\x27\x27") + "\x27"
@@ -167,7 +280,10 @@ REPO="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}
 
 # ---------------------------------------------------------------- destructive
 
-if seg "^git[[:space:]]+push${A}(--force|--force-with-lease|-f)([[:space:]]|=|\$)"; then
+if seg "^git[[:space:]]+push${A}(--force|--force-with-lease|--force-if-includes|--mirror|-f|-[a-zA-Z]*f[a-zA-Z]*|\+[^[:space:]]+)([[:space:]]|=|\$)" \
+  || seg "^git[[:space:]]+push${A}(--delete|-d)${A}(refs/heads/)?main([[:space:]]|\$)" \
+  || seg "^git[[:space:]]+push${A}:(refs/heads/)?main([[:space:]]|\$)" \
+  || seg "^git[[:space:]]+<alias-too-deep>"; then
   block 'Force-pushing is not permitted from an agent session.
 
 main deploys to production on push, and a force-push can destroy commits that

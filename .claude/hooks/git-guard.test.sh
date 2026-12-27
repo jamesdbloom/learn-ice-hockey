@@ -60,6 +60,46 @@ t allow 'git restore --staged content/systems/faceoffs.md'
 echo
 echo "── blocked: destructive ──"
 t BLOCK 'git push --force origin main'
+# Global options and aliases (27 Dec 2026): the rules anchor on `git <sub>`.
+t BLOCK 'git -C . push --force'
+t BLOCK 'git --git-dir=.git push -f'
+t BLOCK 'git -c x=y push --force origin main'
+t BLOCK 'git rc'
+t BLOCK 'env git push -f'
+t BLOCK 'GIT_TRACE=1 git reset --hard'
+t BLOCK 'git -C . add -A'
+t allow 'git -C site log -1'
+t allow 'git --no-pager log -1'
+t allow 'git -C . status'
+t BLOCK 'env -i git push -f'
+t BLOCK 'nice -n 5 git push --force'
+t BLOCK "git -c alias.x='push --force' x"
+t BLOCK 'git push origin +main'
+t BLOCK 'git push -uf origin main'
+t allow 'git push -u origin feature'
+t allow 'git push --dry-run origin main'
+t BLOCK "git -c alias.X='push -f' x origin main"
+t allow 'git push --tags'
+t allow 'git push origin --delete old-branch'
+t BLOCK 'git push --mirror'
+t BLOCK 'git push --delete origin main'
+t BLOCK 'git push origin :main'
+# A self-referential shell alias must terminate, and must not hide what follows it.
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=alias.zz GIT_CONFIG_VALUE_0='!git zz' t BLOCK 'git zz; git push -f'
+GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=alias.a GIT_CONFIG_VALUE_0='!git b' GIT_CONFIG_KEY_1=alias.b GIT_CONFIG_VALUE_1='!git a' t allow 'git a'
+# A chain of plain aliases is followed.
+GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=alias.q GIT_CONFIG_VALUE_0=r GIT_CONFIG_KEY_1=alias.r GIT_CONFIG_VALUE_1='push -f' t BLOCK 'git q'
+# A newline outside quotes separates commands; a backslash-newline continues one.
+t BLOCK $'git status\ngit push -f'
+t BLOCK $'git push \\\n  --force origin main'
+t allow $'git log -1\ngit status --short'
+t BLOCK '( git push -f )'
+t BLOCK '{ git push -f; }'
+t allow '( cd site && git status )'
+t BLOCK "echo \$'it\\'s'; git push -f"
+t allow $'for f in a b; do\n  git log -1 -- "$f"\ndone'
+# A very long command line must not time the hook out (aliases are read once per run).
+t BLOCK "$(python3 -c "print('git status; '*3000 + 'git push -f')")"
 t BLOCK 'git push -f'
 t BLOCK 'git push --force-with-lease origin main'
 t BLOCK 'git reset --hard HEAD~1'
