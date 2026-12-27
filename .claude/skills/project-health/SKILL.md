@@ -117,10 +117,21 @@ source document since the episode was published.
     re-recording (it costs ElevenLabs credits; the plan in use is in `PODCAST_MANUAL_STEPS.md`).
   - **Yes, harsher direction only** → severity 3, counted, filed only if the owner asked.
   - **No** (markers, links, wording, layout) → counted only.
-- **What a listener hears is the episode's SCRIPT, not the document.** Scripts live under
-  `podcast_style_b/` (find by stem; `basics/`, `detailed/` and the `*.script.local.md`
-  copies). Test a corrected claim against the script before judging an episode stale on it:
-  a correction to a limb the script never voiced does not make that episode wrong.
+- **What a listener hears is the episode's SCRIPT, not the document.** Test a corrected
+  claim against what was recorded before judging an episode stale on it: a correction to a
+  limb the script never voiced does not make that episode wrong. Where each collection's
+  recorded text is (found 26 Dec 2026):
+  - **Playing principles:** the two-voice scripts in `podcast_style_b/detailed/v2/<stem>.md`,
+    not `detailed/` or the `*.script.local.md` copies, which match `detailed/` and were not
+    recorded. The exception is `playing_without_the_puck`, which has no v2 file and was
+    recorded from `detailed/`. The v2 headers still say "Not synthesised"; that is stale.
+    Confirm with the v2 file's mtime against `master_mtime` in `podcasts_principles/manifest.json`.
+  - **Basics:** `podcast_style_b/basics/<episode>.md`.
+  - **Conversation:** NotebookLM, so there is no script and no transcript. The exact text it
+    was given is `.podcast_queue/notebooklm/remake_2026-10-20/batch*/` (gitignored, owner's
+    machine; a long document is split into parts, read them together), and the commit it
+    matches is in `project/podcast_built_from.json`. A claim in the bundle may or may not have
+    been voiced: say "at risk", never "voices".
 - Record each judged commit in the state file, so the next run judges only new commits.
 - The tool's docstring lists what it cannot see. Repeat its first limit in the report.
 
@@ -225,7 +236,9 @@ This project's commonest recurring defect is its own documentation going stale.
   (`git log -1 --format=%cs -S '<row text>'`): list them for the owner to keep or drop.
 - `PODCAST_MANUAL_STEPS.md` Part 0: steps still open.
 - `ls scripts/*.py` against the scripts list in CLAUDE.md "Repository layout": any script
-  not named there is a finding (it has happened three times).
+  not named there is a finding (it has happened three times). Check
+  `project/scripts_reference.md` the same way: grep for the stem, since entries there
+  do not always carry `.py`.
 - Untracked files (`??`) and anything ignored that should not be (memory note
   `no-untracked-work`).
 - `.claude/agents/*.md` and `.claude/skills/*/SKILL.md` that name a file or script which

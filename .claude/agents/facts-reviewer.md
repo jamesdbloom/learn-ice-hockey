@@ -121,7 +121,7 @@ team plays zone", "at Youth 15 and above", "outside the crease".
 
 **A fact may not restate a number another document owns.** Tulsky's zone-entry
 rates belong to `zone_entries.md`; rink dimensions to
-`rink_map_and_glossary.md`. Point, do not copy. And where a number does appear,
+`rink_map.md` (vocabulary to `language_and_glossary.md`). Point, do not copy. And where a number does appear,
 it carries the owner's qualification — 5-on-5 only, corpus computation,
 volunteer-tracked, measured in a different sport. Check
 [the owners table](../../project/content_style_guide.md#numeric-facts-and-their-owners).

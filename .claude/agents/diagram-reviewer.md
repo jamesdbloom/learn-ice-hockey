@@ -20,7 +20,7 @@ Read [`project/content_style_guide.md`](../../project/content_style_guide.md) an
 ## What is already checked, and what that leaves you
 
 `scripts/check_geometry.py` verifies the coordinate table against
-`content/foundation/rink_map_and_glossary.md`, which owns the dimensions. It
+`content/foundation/rink_map.md`, which owns the dimensions. It
 asserts derived values derive, that the trapezoid is not sourced from stale Rule
 27.8, that every named position is on the ice, and that definitional claims hold —
 the half-wall really is level with the faceoff dot.

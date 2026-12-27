@@ -345,3 +345,42 @@ paragraph (S3, body_contact_and_battles, nine halves), so since 19 October 2026
 it also reports SPLIT HALF UNMARKED: an unmarked new unit whose text lies inside,
 or shares 80+ alphanumerics with, a marked base unit. WORKLIST: read every hit.
 ```
+
+## Scripts with no entry above
+
+The block above is the old "Repository layout" text, and it never described these. Added
+26 Dec 2026, when a project-health sweep found them missing. Each line gives the tool's
+purpose from its own docstring and where its traps are written down. **Read that before
+running the tool or naming it in a brief.**
+
+**Gates.** CLAUDE.md "Writing content", step 6, gives their run order and build traps.
+- `check_links.py`: internal link integrity for the markdown corpus. It takes `--quiet`.
+- `check_absolutes.py`: unscoped absolute denials of a penalty tier. It reads diagram
+  captions from `site/src/data/diagrams.json`, so run `build-diagrams.mjs` first if a
+  diagram module changed.
+- `check_geometry.py`: the rink coordinate table against `content/foundation/rink_map.md`,
+  which owns the dimensions.
+- `check_secrets.py`: fails on account-identifying or credential-shaped strings.
+- `check_counts.py`: re-derives every live claim about the corpus's own size. `--update`
+  is the last step before staging.
+
+**Worklists described in CLAUDE.md "Writing content".** None has a `--strict`.
+- `check_pointers.py`: spoken sentences that point at a layer the listener never hears.
+- `check_rule_scope.py`: rule numbers whose book scope differs between the sites that cite them.
+- `check_tables.py`: tables the speech renderer drops instead of reading aloud.
+  `--near` lists the tables an ordinary edit will break.
+- `check_zones.py`: shaded zone polygons that disagree about the region they name. It
+  reads the built SVGs, so run `build-diagrams.mjs` first.
+
+**Worklists described only in their docstrings.**
+- `check_caption_negations.py`: negations that can carry onto a tail in the diagram caption layer.
+- `check_caption_pairs.py`: diagram embeds whose trimmed caption relies on a sibling
+  diagram that is not beside it.
+- `check_chunk_splits.py`: a repaired value whose prohibition and remedy fall in
+  different audio chunks.
+- `check_external_links.py`: link-rot detection against a captured baseline.
+- `check_label_paint.py`: diagram label text that crosses painted rink lines.
+
+`check_audio_staleness.py` is described above. Since 26 Dec 2026 it starts each
+Conversation episode from the commit recorded in `project/podcast_built_from.json`, where
+one is recorded, and from the audio's install date otherwise.

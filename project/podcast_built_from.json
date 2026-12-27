@@ -1,0 +1,210 @@
+{
+ "note": "What each published Conversation episode was generated from. Each value is the content commit whose document text NotebookLM was given: every non-blank line of the document at that commit appears in the uploaded bundle under .podcast_queue/notebooklm/remake_2026-10-20/ (gitignored, on the owner's machine), and the next commit's text does not. The data files only record when audio was installed, and the 19 Nov re-cut reinstalled audio generated 20-28 Oct, so without this the staleness check starts too late. An entry applies only while `audio` matches the data file; a new recording needs a new entry. Verified 26 Dec 2026.",
+ "conversation": {
+  "getting-started/getting_started": {
+   "audio": "/audio/getting-started/getting_started-9f9aea5b.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  },
+  "foundation/core_principles": {
+   "audio": "/audio/foundation/core_principles-2a3f5b3e.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  },
+  "reading-diagrams/reading_ice_hockey_diagrams": {
+   "audio": "/audio/reading-diagrams/reading_ice_hockey_diagrams-f2f0f64a.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  },
+  "foundation/rink_map": {
+   "audio": "/audio/foundation/rink_map-319ea51b.m4a",
+   "built_from": "728ec8a5e363997fcfe0ab66bc81315b986c2f6f",
+   "date": "2026-10-21"
+  },
+  "foundation/language_and_glossary": {
+   "audio": "/audio/foundation/language_and_glossary-a4fede09.m4a",
+   "built_from": "728ec8a5e363997fcfe0ab66bc81315b986c2f6f",
+   "date": "2026-10-21"
+  },
+  "foundation/rules_primer": {
+   "audio": "/audio/foundation/rules_primer-6a0f348f.m4a",
+   "built_from": "aa73c4a62ad24313bdb7eb6254701fe2eceb5b1b",
+   "date": "2026-10-23"
+  },
+  "foundation/uk_rules": {
+   "audio": "/audio/foundation/uk_rules-d28633d9.m4a",
+   "built_from": "bd48adce4cff2d8c962806afb3221943ca4fe981",
+   "date": "2026-10-25"
+  },
+  "foundation/on_ice_communication": {
+   "audio": "/audio/foundation/on_ice_communication-2cbd0e07.m4a",
+   "built_from": "728ec8a5e363997fcfe0ab66bc81315b986c2f6f",
+   "date": "2026-10-21"
+  },
+  "positions/center": {
+   "audio": "/audio/positions/center-fa20e215.m4a",
+   "built_from": "a5992f8aee95d5f673b66f0684c8f88fccd9e584",
+   "date": "2026-10-21"
+  },
+  "positions/winger": {
+   "audio": "/audio/positions/winger-1dffe661.m4a",
+   "built_from": "f5bff768791f8e80229188a9212c8d62aa19a186",
+   "date": "2026-10-26"
+  },
+  "positions/defender": {
+   "audio": "/audio/positions/defender-da0cb0ca.m4a",
+   "built_from": "77e3a0c323c9e3788f8fd7d655d99fd8659d3428",
+   "date": "2026-10-23"
+  },
+  "positions/goaltender": {
+   "audio": "/audio/positions/goaltender-e669937a.m4a",
+   "built_from": "cda58383050affb10322b14c8ea3dd1e5e6ea4a8",
+   "date": "2026-10-25"
+  },
+  "positions/switching_positions": {
+   "audio": "/audio/positions/switching_positions-a6aaefec.m4a",
+   "built_from": "076e9b9e1b117be0e6e935cedfbf83d5686da9a8",
+   "date": "2026-10-21"
+  },
+  "systems/breakouts": {
+   "audio": "/audio/systems/breakouts-b351da6f.m4a",
+   "built_from": "a5992f8aee95d5f673b66f0684c8f88fccd9e584",
+   "date": "2026-10-21"
+  },
+  "systems/zone_entries": {
+   "audio": "/audio/systems/zone_entries-df0077a5.m4a",
+   "built_from": "77e3a0c323c9e3788f8fd7d655d99fd8659d3428",
+   "date": "2026-10-23"
+  },
+  "systems/offensive_zone_play": {
+   "audio": "/audio/systems/offensive_zone_play-8be5810f.m4a",
+   "built_from": "a5992f8aee95d5f673b66f0684c8f88fccd9e584",
+   "date": "2026-10-21"
+  },
+  "systems/forechecking_systems": {
+   "audio": "/audio/systems/forechecking_systems-11d29f41.m4a",
+   "built_from": "cda58383050affb10322b14c8ea3dd1e5e6ea4a8",
+   "date": "2026-10-25"
+  },
+  "systems/neutral_zone_systems": {
+   "audio": "/audio/systems/neutral_zone_systems-70bf40d0.m4a",
+   "built_from": "2bcfcc5fb5b71db0012a5cbc2d6c38ff1f8e0c19",
+   "date": "2026-10-21"
+  },
+  "systems/defensive_zone_coverage": {
+   "audio": "/audio/systems/defensive_zone_coverage-0e0751b3.m4a",
+   "built_from": "076e9b9e1b117be0e6e935cedfbf83d5686da9a8",
+   "date": "2026-10-21"
+  },
+  "systems/defending_the_rush": {
+   "audio": "/audio/systems/defending_the_rush-5fe575f9.m4a",
+   "built_from": "a5992f8aee95d5f673b66f0684c8f88fccd9e584",
+   "date": "2026-10-21"
+  },
+  "systems/special_teams": {
+   "audio": "/audio/systems/special_teams-722e09d7.m4a",
+   "built_from": "69b0686eb1be169c588ce03130098223f43a3954",
+   "date": "2026-10-21"
+  },
+  "systems/faceoffs": {
+   "audio": "/audio/systems/faceoffs-1ce57c99.m4a",
+   "built_from": "77e3a0c323c9e3788f8fd7d655d99fd8659d3428",
+   "date": "2026-10-23"
+  },
+  "systems/game_management": {
+   "audio": "/audio/systems/game_management-0e8d3816.m4a",
+   "built_from": "77e3a0c323c9e3788f8fd7d655d99fd8659d3428",
+   "date": "2026-10-23"
+  },
+  "technique/skating": {
+   "audio": "/audio/technique/skating-74164962.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  },
+  "technique/puck_handling": {
+   "audio": "/audio/technique/puck_handling-c85c8384.m4a",
+   "built_from": "69b0686eb1be169c588ce03130098223f43a3954",
+   "date": "2026-10-21"
+  },
+  "technique/passing_and_receiving": {
+   "audio": "/audio/technique/passing_and_receiving-c5894204.m4a",
+   "built_from": "728ec8a5e363997fcfe0ab66bc81315b986c2f6f",
+   "date": "2026-10-21"
+  },
+  "technique/shooting": {
+   "audio": "/audio/technique/shooting-76bb6c5b.m4a",
+   "built_from": "35c6af1b485ae34bdaf0b8618c6db0f8d2b4bcfd",
+   "date": "2026-10-21"
+  },
+  "technique/body_contact_and_battles": {
+   "audio": "/audio/technique/body_contact_and_battles-e12f55c4.m4a",
+   "built_from": "e4d10bc26bc64f7c76369e5cbacf5f074a9b9a20",
+   "date": "2026-10-26"
+  },
+  "hockey-iq/puck_support_and_spacing": {
+   "audio": "/audio/hockey-iq/puck_support_and_spacing-9f5085ee.m4a",
+   "built_from": "4cb406606b5f07c6ee6927b9ebaf1e0a7ec2d848",
+   "date": "2026-10-20"
+  },
+  "hockey-iq/time_and_space": {
+   "audio": "/audio/hockey-iq/time_and_space-43a4aff9.m4a",
+   "built_from": "9d67a153144b8a1f97da415940698a03caeecb30",
+   "date": "2026-10-21"
+  },
+  "hockey-iq/scanning_and_anticipation": {
+   "audio": "/audio/hockey-iq/scanning_and_anticipation-02775bf0.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  },
+  "hockey-iq/risk_management": {
+   "audio": "/audio/hockey-iq/risk_management-75de70d3.m4a",
+   "built_from": "ac39f6ddfffffce83e0572649e56fb159b5eb418",
+   "date": "2026-10-21"
+  },
+  "hockey-iq/playing_without_the_puck": {
+   "audio": "/audio/hockey-iq/playing_without_the_puck-1cb1528b.m4a",
+   "built_from": "9d67a153144b8a1f97da415940698a03caeecb30",
+   "date": "2026-10-21"
+  },
+  "off-the-ice/equipment": {
+   "audio": "/audio/off-the-ice/equipment-4d360801.m4a",
+   "built_from": "244ea0107ac1598e1e54261c18cb7bb95cac1cd1",
+   "date": "2026-10-20"
+  },
+  "off-the-ice/conditioning_and_recovery": {
+   "audio": "/audio/off-the-ice/conditioning_and_recovery-992c030c.m4a",
+   "built_from": "9d67a153144b8a1f97da415940698a03caeecb30",
+   "date": "2026-10-21"
+  },
+  "off-the-ice/practice_and_development": {
+   "audio": "/audio/off-the-ice/practice_and_development-e29cdfa1.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  },
+  "off-the-ice/finding_more_ice": {
+   "audio": "/audio/off-the-ice/finding_more_ice-9c55ef26.m4a",
+   "built_from": "77e3a0c323c9e3788f8fd7d655d99fd8659d3428",
+   "date": "2026-10-23"
+  },
+  "off-the-ice/practising_on_your_own": {
+   "audio": "/audio/off-the-ice/practising_on_your_own-f4ed8254.m4a",
+   "built_from": "16869c297a26c8c0e6474e1d295c669a94e3e879",
+   "date": "2026-10-28"
+  },
+  "off-the-ice/mental_game": {
+   "audio": "/audio/off-the-ice/mental_game-82f22c6b.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  },
+  "off-the-ice/team_play_and_culture": {
+   "audio": "/audio/off-the-ice/team_play_and_culture-eaa9b326.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  },
+  "off-the-ice/how_to_watch_hockey": {
+   "audio": "/audio/off-the-ice/how_to_watch_hockey-c5239fa4.m4a",
+   "built_from": "728b98bb424442bc8becec27c78fb84b764abbef",
+   "date": "2026-10-20"
+  }
+ }
+}

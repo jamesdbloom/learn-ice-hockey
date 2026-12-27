@@ -65,13 +65,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 - **PWHL 2026-27, remainder.** The Sources trailers that cite the 2025-26 PDF record what was read and when, so they are accurate provenance and stay as they are. Re-point a trailer only when its rule is re-read in the new book. [The "summary layers built on the old rule" sweep is dropped under the 23 Nov bar: it is a speculative sweep with no named defect.]
 - **Remove the `css-what` and `domutils` overrides in `site/package.json`** once an `svgo` release depends on `css-select@^7` (svgo 4.1.0 asks for css-select ^6, which wants css-what ^7 and domutils ^3). They close Dependabot alerts #43–45 and #48 and are silent pins until removed. Check with `npm view svgo@latest dependencies`. After removing them, confirm `npm audit` is clean and that `npm ls` resolves domutils ≥4.1.0 and css-what ≥8.1.0, because css-select 7's own ranges still allow vulnerable versions. (W656, W658)
 
-- **Control changes found by the project-health sweep of 26 Dec 2026, each needing the owner's go-ahead (C12):**
-  - `check_audio_staleness.py` dates the re-cut Conversation episodes from when the re-cut audio was installed (19 Nov), not from when NotebookLM generated them (20–28 Oct), so it leaves out the post-generation corrections of late October and November. The bundles that fed them are in `.podcast_queue/notebooklm/remake_2026-10-20/`.
-  - The `project-health` skill points the principles audio check at `podcast_style_b/detailed/`. The published two-voice audio was recorded from `podcast_style_b/detailed/v2/`, except *playing_without_the_puck*. The v2 headers still say "Not synthesised".
-  - `check_callout_flow.py --bare` counts warning glyphs inside a page's JSON-LD `<script>`, which has no visible rendering. All of `language_and_glossary`'s reported bare glyphs are there. It already strips SVG `<desc>` for the same reason.
-  - `.claude/agents/diagram-reviewer.md` names `content/foundation/rink_map_and_glossary.md` as the owner of rink dimensions. That file was split, and the owner is now `content/foundation/rink_map.md`.
-  - `project/scripts_reference.md` has no entry for several scripts that CLAUDE.md lists. Run `ls scripts/*.py` against it to see which.
-
 ## Owner-only actions
 
 - **Podcast directories:** iVoox submitted by the owner on 24 Dec 2026; confirm the show appears in iVoox's search. iHeartRadio and Luminary were dropped by the owner the same day. (W657)

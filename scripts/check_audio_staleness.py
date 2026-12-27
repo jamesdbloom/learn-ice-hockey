@@ -16,7 +16,9 @@ document after that date is listed, with its subject and lines changed.
 WHAT THIS CANNOT SEE. Limits 1 and 4 under-report (generous to the audio);
 limit 2 over-reports:
 - A script is written some time BEFORE its audio is published. A content edit
-  made between writing the script and publishing the audio is not reported.
+  made between writing the script and publishing the audio is not reported,
+  unless `project/podcast_built_from.json` records the commit the episode was
+  built from (it does for every Conversation episode; see BUILT FROM below).
 - It cannot tell a material change (a rule, a tariff, a safety limb) from a
   marker move, a link retarget or a wording nit. The commit subjects are listed
   so a reader can judge; only reading the diff settles it.
@@ -25,6 +27,14 @@ limit 2 over-reports:
   name, before a rename, are not listed.
 - A commit where the data file cannot be read (deleted, unparseable) is
   skipped and printed as "could not check", not hidden.
+
+BUILT FROM. Where `project/podcast_built_from.json` names the content commit an
+episode was generated from, and its `audio` still matches the data file, that
+commit is the starting point and the episode is marked "built from". It exists
+because the 19 Nov 2026 re-cut reinstalled Conversation audio generated 20-28 Oct,
+so the install date hid a month of corrections, among them every one a sweep later
+found the old audio still voicing. Without an entry the install date is used and
+the line says "published".
 
 WORKLIST, NOT A GATE, and it must never gain a `--strict`. Most changes after
 publication are rightly left out of the audio: re-recording costs money and
@@ -46,6 +56,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "src" / "data"
+BUILT_FROM = ROOT / "project" / "podcast_built_from.json"
 SKIPPED: list[str] = []
 COLLECTIONS = {
     "conversation": "podcast.json",
@@ -111,6 +122,7 @@ def main() -> int:
 
     report: list[dict] = []
     errors: list[str] = []
+    built = json.loads(BUILT_FROM.read_text(encoding="utf-8")) if BUILT_FROM.exists() else {}
     for coll, fname in COLLECTIONS.items():
         data = json.loads((DATA / fname).read_text(encoding="utf-8"))
         seen = first_seen(fname)
@@ -125,10 +137,25 @@ def main() -> int:
             if pub is None:
                 errors.append(f"{coll}:{name}: {audio} is not in any committed version of {fname}")
                 continue
+            basis = "published"
+            entry = built.get(coll, {}).get(name)
+            if entry and entry.get("audio") == audio:
+                # Only ever start EARLIER than the install: a built_from that is not an
+                # ancestor of the install commit would shorten the list, silently.
+                anc = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
+                                      entry["built_from"], pub[0]])
+                if anc.returncode == 0:
+                    date = git("show", "-s", "--format=%cs", entry["built_from"]).strip()
+                    pub, basis = (entry["built_from"], date), "built from"
+                else:
+                    errors.append(f"{coll}:{name}: {BUILT_FROM.name} built_from is not before the "
+                                  f"install commit; using the install date")
+            elif entry:
+                errors.append(f"{coll}:{name}: {BUILT_FROM.name} names other audio; using the install date")
             changed = {d: changes_since(pub[0], d) for d in docs}
             changed = {d: c for d, c in changed.items() if c}
             report.append({"collection": coll, "episode": name, "title": ep.get("title"),
-                           "published": pub[1][:10], "changes": changed})
+                           "published": pub[1][:10], "basis": basis, "changes": changed})
 
     errors += [f"history: could not read {s}" for s in SKIPPED]
     if args.json:
@@ -143,7 +170,7 @@ def main() -> int:
         if args.summary:
             continue
         for r in stale:
-            print(f"  {r['episode']} (published {r['published']})")
+            print(f"  {r['episode']} ({r['basis']} {r['published']})")
             for d, commits in r["changes"].items():
                 for c in commits:
                     if "missing" in c:

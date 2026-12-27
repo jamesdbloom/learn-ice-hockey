@@ -95,6 +95,12 @@ function html(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/** `html()` plus the quotes, for a value inside a double-quoted attribute. Kept separate so
+ *  text nodes stay byte-identical: listener-visible notes are unchanged. */
+function attr(value: string): string {
+  return html(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 /** Wrap rich text for a podcast client. ⚠️ `]]>` is the ONLY sequence that can terminate a
  *  CDATA section early, so it is the one thing that must be broken up. */
 function cdata(value: string): string {
@@ -185,14 +191,14 @@ export const GET: APIRoute = async ({ site }) => {
           // reading of its page (see PODCAST_DESCRIPTION in consts.ts), so the page is where
           // a listener goes deeper, not a written copy of what they heard.
           `<p>Read the full guide, with ${withDiagrams.has(it.episode.doc_id) ? 'diagrams and sources' : 'sources'}, at ` +
-          `<a href="${html(page)}">${html(page.replace(/^https?:\/\//, ''))}</a></p>`,
+          `<a href="${attr(page)}">${html(page.replace(/^https?:\/\//, ''))}</a></p>`,
       };
     }
     const ep = it.basics!;
     const page = `${origin}${BASICS_PATH}`;
     const deeper = ep.sources
       .map((id) => getDoc(id))
-      .map((d) => `<a href="${html(`${origin}${d.href}`)}">${html(d.title)}</a>`)
+      .map((d) => `<a href="${attr(`${origin}${d.href}`)}">${html(d.title)}</a>`)
       .join(', ');
     return {
       page,
@@ -200,7 +206,7 @@ export const GET: APIRoute = async ({ site }) => {
         `<p>${html(`${ep.title}: a short episode from ${BASICS_LABEL}, suitable for newer players or younger players.`)}</p>` +
         `<p>To go deeper: ${deeper}</p>` +
         `<p>Every episode of ${html(BASICS_LABEL)} at ` +
-        `<a href="${html(page)}">${html(page.replace(/^https?:\/\//, ''))}</a></p>`,
+        `<a href="${attr(page)}">${html(page.replace(/^https?:\/\//, ''))}</a></p>`,
     };
   };
 

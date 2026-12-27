@@ -299,7 +299,7 @@ def _strip_nav_chrome(h):
 
 
 def _strip_invisible(h):
-    """Drop SVG `<desc>` and `<title>` before counting glyphs.
+    """Drop SVG `<desc>` and `<title>`, and every `<script>`, before counting glyphs.
 
     ⚠️⚠️ THIS FUNCTION EXISTS BECAUSE THE FIRST VERSION OF `--bare` OVER-COUNTED BY 113
     OF 210 AND SENT FOUR AGENTS HUNTING PHANTOMS. An agent briefed "your file has 11"
@@ -325,6 +325,11 @@ def _strip_invisible(h):
     """
     h = re.sub(r"<desc>.*?</desc>", "", h, flags=re.S)
     h = re.sub(r"<title>.*?</title>", "", h, flags=re.S)
+    # A `<script>` renders nothing either. Found 26 Dec 2026: every one of
+    # language_and_glossary's 11 "bare" glyphs was inside its JSON-LD
+    # (`<script type="application/ld+json">`, the glossary's DefinedTerm
+    # descriptions), and the tool's own advice was to bold that text in the markdown.
+    h = re.sub(r"<script\b[^>]*>.*?</script>", "", h, flags=re.S | re.I)
     return h
 
 

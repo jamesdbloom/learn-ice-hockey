@@ -10,6 +10,7 @@ const SRC = join(HERE, '..', '..', 'site', 'src', 'drills');
 const OUT = join(HERE, 'out');
 mkdirSync(OUT, { recursive: true });
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const attr = (s) => esc(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 const files = readdirSync(SRC).filter((f) => f.endsWith('.mjs') && !f.startsWith('00_')).sort();
 const drills = [];
@@ -30,7 +31,7 @@ const sections = groups.map((g) => `
 <section class="group" id="${slug(g.name)}">
   <h2>${esc(g.name)} <span class="count">${g.items.length}</span></h2>
   ${g.items.map((d) => { n++; return `
-  <article class="drill" id="${esc(d.id)}">
+  <article class="drill" id="${attr(d.id)}">
     <div class="fig"><div class="svgwrap">${d.svg.replace(/ width="[\d.]+" height="[\d.]+"/, '')}</div></div>
     <div class="card">
       <p class="num">Drill ${n}</p>
