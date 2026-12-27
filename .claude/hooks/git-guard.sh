@@ -22,6 +22,9 @@
 #   * A commit staging content/ passes check_links.py, check_facts.py and check_absolutes.py.
 #   * Commit messages do not credit Claude, Anthropic or an AI co-author.
 #   * Pushing asks first. main deploys to production.
+#   * A subagent (a call carrying `agent_id`) cannot change git state, write to GitHub
+#     or write under .claude/, .git/, .github/ (subagent_guard.py). Fails open for the
+#     main session.
 #
 # ---------------------------------------------------------------------------
 # On matching: scan git invocations, never the raw command line.
@@ -64,6 +67,15 @@ ask() {
 }
 
 INPUT="$(cat)"
+
+# Subagents: only the coordinator changes git state, GitHub, or .claude/.git/.github.
+# Runs before the git-only short-circuit because it also covers gh and shell writes.
+# Fails open for the main session (no agent_id). Rules and limits: subagent_guard.py.
+case "$INPUT" in
+  *'"agent_id"'*)
+    printf '%s' "$INPUT" | python3 "$(dirname "$0")/subagent_guard.py" || exit 2 ;;
+esac
+
 case "$INPUT" in *git*) ;; *) exit 0 ;; esac
 
 CMD="$(printf '%s' "$INPUT" | python3 -c '
@@ -151,6 +163,7 @@ seg() { printf '%s\n' "$GIT_SEGS" | grep -Eq "$1"; }
 A='([[:space:]]+[^[:space:]]+)*[[:space:]]+'
 
 REPO="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
+
 
 # ---------------------------------------------------------------- destructive
 

@@ -65,8 +65,10 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 - **PWHL 2026-27, remainder.** The Sources trailers that cite the 2025-26 PDF record what was read and when, so they are accurate provenance and stay as they are. Re-point a trailer only when its rule is re-read in the new book. [The "summary layers built on the old rule" sweep is dropped under the 23 Nov bar: it is a speculative sweep with no named defect.]
 - **Remove the `css-what` and `domutils` overrides in `site/package.json`** once an `svgo` release depends on `css-select@^7` (svgo 4.1.0 asks for css-select ^6, which wants css-what ^7 and domutils ^3). They close Dependabot alerts #43–45 and #48 and are silent pins until removed. Check with `npm view svgo@latest dependencies`. After removing them, confirm `npm audit` is clean and that `npm ls` resolves domutils ≥4.1.0 and css-what ≥8.1.0, because css-select 7's own ranges still allow vulnerable versions. (W656, W658)
 
+- **`git-guard.sh`'s main-session rules miss git's global options.** Each rule anchors on `git <subcommand>`, so `git -C . push --force` and `git --git-dir=.git push -f` pass the force-push rule, and the owner's alias `git rc` (rebase --continue) passes the rebase rule. `subagent_guard.py` already finds the real subcommand past global options; the main-session rules could use the same parse. A control change (C12). Found by the C12 review of the injection hardening, 27 Dec 2026.
+
 ## Owner-only actions
 
-- **Podcast directories:** iVoox submitted by the owner on 24 Dec 2026; confirm the show appears in iVoox's search. iHeartRadio and Luminary were dropped by the owner the same day. (W657)
+- None open. iVoox is live (confirmed 27 Dec 2026); iHeartRadio and Luminary were dropped by the owner on 24 Dec 2026. (W657)
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]

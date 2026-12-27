@@ -134,6 +134,68 @@ git read-tree HEAD
 t BLOCK 'git commit -m "x"'
 t allow 'git commit --amend --no-edit'
 
+
+echo
+echo "── subagents (agent_id present): only read-only git and gh; no control-file writes ──"
+ts() { # ts <BLOCK|allow> <command> — same as t, with agent_id set, as Claude Code sends for a subagent
+  n=$((n+1))
+  out="$(printf '{"tool_name":"Bash","agent_id":"t","agent_type":"x","tool_input":{"command":%s}}' \
+      "$(python3 -c 'import json,sys;print(json.dumps(sys.argv[1]))' "$2")" | "$GUARD" 2>&1)"
+  got=$( [ $? -eq 2 ] && echo BLOCK || echo allow )
+  if [ "$got" != "$1" ]; then fail=$((fail+1)); echo "FAIL (want $1, got $got): $2"; fi
+}
+tf() { # tf <BLOCK|allow> <file_path> — the Edit/Write hook
+  n=$((n+1))
+  printf '{"tool_name":"Write","agent_id":"t","tool_input":{"file_path":"%s"}}' "$2" \
+    | python3 ./.claude/hooks/subagent_guard.py 2>/dev/null
+  got=$( [ $? -eq 2 ] && echo BLOCK || echo allow )
+  if [ "$got" != "$1" ]; then fail=$((fail+1)); echo "FAIL (want $1, got $got): file $2"; fi
+}
+for c in 'git push' 'git commit -m x' 'git add f' 'GIT_DIR=.git git push' "bash -c 'git push'" \
+         '(git push)' 'echo $(git push)' 'env git push' 'xargs git push' 'GIT push' \
+         'git -C "a b" push' 'git pull-push-rec' 'git branch -f main HEAD~1' 'git send-pack origin' \
+         'gh api -X PUT repos/a/b/contents/x' 'gh api repos/a/b/issues -f title=x' 'gh pr merge 1' \
+         'echo x > .git/config' "sed -i '' s/a/b/ .claude/hooks/git-guard.sh" 'git config core.hooksPath /tmp' \
+         "git log -1 --format='exit 0' --output=.claude/hooks/git-guard.sh" 'git -c core.fsmonitor=touch status' \
+         'git grep -Otouch x' 'GIT_PAGER=touch git log' 'echo "$(git push)"' "bash -lc 'git push'" \
+         "bash <<< 'git push'" 'echo push | xargs git' 'exec -a foo git push' \
+         'gh api -f a=b -X PUT --jq GET repos/a/b/contents/x' 'gh api graphql -f query=x' 'gh auth token' \
+         'curl -X PUT https://api.github.com/repos/a/b/contents/x' 'echo x>.claude/hooks/x' \
+         'cd .claude && echo x > hooks/git-guard.sh' "python3 -c \"open('.git/config','w')\"" \
+         'cp x scripts/check_links.py' 'echo x >> ~/.gitconfig' 'git $(echo push)' 'xcrun git push' \
+         '/usr/libexec/git-core/git-credential-osxkeychain get' 'HOME=/x git status' \
+         'export GIT_CONFIG_COUNT=1; git status' 'dd if=x of=.claude/hooks/x' 'pushd .claude && echo x > hooks/x' \
+         'curl -K cfg' 'gh api -X GET /graphql -f query=x' 'echo x > site/astro.config.mjs' \
+         'echo x >> ~/.nvm/nvm.sh' 'ln -s .claude c' 'tar -C .git/ -xf x.tar'; do
+  ts BLOCK "$c"
+done
+for c in 'git status' 'git diff --cached' 'git log --grep commit' 'git show :content/x.md' \
+         'git remote -v' 'git stash list' 'git config --get user.name' 'git branch --show-current' \
+         'echo "git commit"' 'gh pr list' 'gh api repos/a/b' 'gh auth status' \
+         'cat .claude/hooks/git-guard.sh' 'ls > /tmp/out.txt' \
+         'bash .claude/hooks/git-guard.test.sh 2>&1 | tail -5' 'git diff .claude/ > /tmp/d.txt' \
+         'git show HEAD:.claude/hooks/git-guard.sh > /tmp/old.sh' 'ls .claude/agents/ 2>/dev/null' \
+         "python3 -c \"print(open('.claude/settings.json').read())\"" 'xargs -0 grep -l x' \
+         'gh api --paginate repos/a/b/issues > /tmp/i.json' 'git ls-remote origin' \
+         'cp scripts/check_facts.py /tmp/s/' 'tar -czf /tmp/s/x.tgz .claude' 'PAGER=cat git log' \
+         'git -c core.quotepath=off status' 'git show $(git rev-parse HEAD) --stat'; do
+  ts allow "$c"
+done
+tf BLOCK '.claude/hooks/git-guard.sh'
+tf BLOCK '/Users/x/repo/.claude/settings.json'
+tf BLOCK '.git/config'
+tf BLOCK './.github/workflows/ci.yml'
+tf BLOCK '.CLAUDE/hooks/git-guard.sh'
+tf BLOCK 'scripts/check_facts.py'
+tf BLOCK "$HOME/.gitconfig"
+tf BLOCK '.claude/worktrees/w1/.git/config'
+tf allow '.claude/worktrees/w1/content/x.md'
+tf allow 'content/foundation/rink_map.md'
+tf allow '/private/tmp/scratch/notes.md'
+# The main session (no agent_id) is never affected by the subagent rules.
+t allow 'git status'
+n=$((n+1)); printf '{"tool_name":"Write","tool_input":{"file_path":".claude/x"}}' | python3 ./.claude/hooks/subagent_guard.py 2>/dev/null \
+  || { fail=$((fail+1)); echo "FAIL: main-session Write to .claude/ blocked"; }
 echo
 echo "$n cases; $fail failure(s)"
 [ $fail -eq 0 ] && echo "ALL PASS"

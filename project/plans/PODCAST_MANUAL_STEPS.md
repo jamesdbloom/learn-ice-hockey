@@ -47,10 +47,10 @@ leaves it to you). The episode list on that page already loads live from the fee
 trailer, which also confirms the CORS change works. Overcast's web page is behind in the same way
 (old description, show notes running together); it refreshes by itself and needs nothing from you.
 
-**6. iVoox — submitted, not yet confirmed.** On 24 Dec 2026 you submitted the feed address
-(`https://learn-ice-hockey.com/feed/podcast.xml`) to iVoox, and the page was still loading when you
-last checked. It worked when the show appears in iVoox's search. If it does not appear within a day or
-two, sign in to iVoox and submit it again.
+**6. iVoox — done.** You submitted the feed on 24 Dec 2026, and on 27 Dec the listing was live at
+https://www.ivoox.com/en/podcast-ice-hockey-8212-learning-to-play-the-game_sq_f13266598_1.html with
+the current show description and the trailer. iVoox's own site search did not find it from a script,
+so check that page, not the search, if you need to look again.
 
 iHeartRadio and Luminary were dropped on 24 Dec 2026, with your agreement. iHeartRadio appears to
 take direct submissions only from the US, Canada, Mexico, Australia and New Zealand, and its site is

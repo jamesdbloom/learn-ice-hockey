@@ -1248,6 +1248,7 @@ ninth.
 | `safety-reviewer` | Anything a reader could be hurt, ejected or penalised by |
 | `site-reviewer` | The rendered page in a real browser, via Chrome |
 | `commit-gate` | The pre-commit audit — runs last, blocks or clears |
+| `untrusted-reader`, `untrusted-page-reader` | Not reviewers: read stranger-written text (saved files with no network; logged-in pages with no files) and return a fixed form, so the session that can push reads a paraphrase, not the text |
 
 Run them **in parallel** where the dimensions are independent. A review is
 complete when every dimension in
