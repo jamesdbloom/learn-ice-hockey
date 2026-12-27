@@ -42,14 +42,20 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
   - **Playing principles (the two-voice audio, recorded from `podcast_style_b/detailed/v2/`):** minor price understatements for USA Hockey readers in *playing_without_the_puck* and *team_play_and_culture* (a hard check with no play on the puck ejects, Casebook Standard of Play Situation 17), and in *uk_rules* (third man in voiced as discretionary where the IIHF Situation Handbook 46.11 assesses a game misconduct).
   - **Conversation (NotebookLM; no transcripts exist, so these are inference from the exact uploaded bundles):** at risk in *time_and_space* and *zone_entries* (a turn away from pressure without "never your back" in open ice), *body_contact_and_battles* (two strides read as safe under USA Hockey), *uk_rules* (a willing fight read as no ejection outside the Elite League). The cheapest test is a transcription pass over those four, searching for the old wording.
   - Unverified, needs its source before anything is done: the Northern Ireland exception to "call 111" (*uk_rules*, *conditioning_and_recovery*), whose source is not on disk.
+- **special_teams Overview prices a certain penalty as a chance.** (project-health 27 Dec 2026) "A puck over the glass, or flipped out to buy a whistle, can be a second penalty." Putting it out deliberately is a mandatory minor in all six books (USA Hockey 610(c), CARHA 75(b), Hockey Canada 10.1(ii), NHL and IIHF 63.2, PWHL 65.2); only the accidental half depends on the book. The body, facts, Common Mistakes and KT9 are right. Split the two acts without lengthening the Overview.
+- **getting_started limits the insurance warning to England.** (project-health 27 Dec 2026) Key focus, Overview, the question list and KT8 say "in England you are insured only in sanctioned hockey" (or the same in other words), so a Scottish or Northern Irish listener hears that it does not apply to them. The 2026-27 NIHL, WNIHL and junior Rules of Competition all say IHUK insurance covers only what IHUK has "formally sanctioned or approved", and finding_more_ice already says Britain. Also the body's "ask whether it is EIH-sanctioned" and the Common Mistakes insurance clause. Keep the suspension-and-fine rule scoped to England Ice Hockey: that one is its own.
 
 ## 2. Factual errors and contradictions
 
-- None open. All four closed in W628.
+- **special_teams KT9 bans icing at even strength.** (project-health 27 Dec 2026) "A man up or level, never" was meant for the moment a penalty expires (the body: "Never do it once an expiry leaves you level"). Voiced alone it tells a trapped 5-on-5 player never to ice it, against breakouts ("take the icing if you have to") and risk_management's checklist step 8. Simplest: go back to "a man up, never".
+- **getting_started says registration closes on 31 January for everyone but U10.** (project-health 27 Dec 2026) Four sites. The quotation in the registration section stops just before the source's next sentence, "All other registrations are accepted year-round" (EIH R&R 10.4), and the WNIHL Rules of Competition 2026-27 still permit insurance-only registration after that date. A February beginner is told the door is shut. Scope it to league play and restore the sentence; have `rules-verifier` settle what "all other" covers first. Worth doing before 31 January.
+- **getting_started says it will not guess the cost, but the page it cites prints the fees.** (project-health 27 Dec 2026) `sources/eih_web_get-involved_2026-10-22.txt` lists 2024-2025 membership fees. Body only: give three or four, dated, plus "club fees also apply", and say to ask for the current figure. `source-verifier` first.
 
 ## 3. Readability: heard aloud
 
-- None open. [Dropped under the 23 Nov bar: about 45 rule numbers that are still read digit by digit ("twenty-nine point one eight") are understandable aloud, and fixing them in content adds words. The late-fight shared line (goaltender :1181 = special_teams :437) reads clearly, and the remaining near-cap facts lines are dense but accurate.]
+- **getting_started, Key focus and KT2: "Arrive dressed" is the wrong instruction.** (project-health 27 Dec 2026) The body says to arrive early in order to get dressed. Delete "dressed" at both sites; it gets shorter.
+- **getting_started never answers "is there body checking?" for Britain.** (project-health 27 Dec 2026) It only says to ask, while body_contact_and_battles' "If you play in Britain" has the age bands and leagues. Add one body sentence with those bands, keep "ask, and until you know, hit nobody" for the rest. Check the U12/U14 line in `sources/ihuk_junior_roc_layout.txt`.
+- [Dropped under the 23 Nov bar: about 45 rule numbers that are still read digit by digit ("twenty-nine point one eight") are understandable aloud, and fixing them in content adds words. The late-fight shared line (goaltender :1181 = special_teams :437) reads clearly, and the remaining near-cap facts lines are dense but accurate.]
 
 ## 4. Readability: restatement and length
 
@@ -67,6 +73,7 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- None open. iVoox is live (confirmed 27 Dec 2026); iHeartRadio and Luminary were dropped by the owner on 24 Dec 2026. (W657)
+- **Go-ahead needed for three small control fixes (C12).** (project-health 27 Dec 2026) (1) CI has failed on `main` since fb1bc2eb because one case in `.claude/hooks/git-guard.test.sh`, `git rc`, uses an alias that exists only in the owner's own git config; the fix defines a test alias inside the suite. (2) CodeQL alert 5 (high, `py/bad-tag-filter`) on `scripts/check_callout_flow.py`: the script-stripping pattern misses a closing tag written `</script >`. It reads only our own built pages, so nothing is exposed. (3) `scripts/check_plan_rows.py` finds 0 rows and passes, because it only recognises `- [ ]` rows and this plan now uses plain bullets; it should count the bullets in the numbered sections and fail when it finds none.
+- iVoox is live (confirmed 27 Dec 2026); iHeartRadio and Luminary were dropped by the owner on 24 Dec 2026. (W657)
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]
