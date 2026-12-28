@@ -329,7 +329,7 @@ def _strip_invisible(h):
     # language_and_glossary's 11 "bare" glyphs was inside its JSON-LD
     # (`<script type="application/ld+json">`, the glossary's DefinedTerm
     # descriptions), and the tool's own advice was to bold that text in the markdown.
-    h = re.sub(r"<script\b[^>]*>.*?</script>", "", h, flags=re.S | re.I)
+    h = re.sub(r"<script\b[^>]*>.*?</script[^>]*>", "", h, flags=re.S | re.I)
     return h
 
 

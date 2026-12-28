@@ -36,6 +36,9 @@ found this session were of exactly that kind, and this tool would have missed
 both.
 
 ⚠️ THIS IS A WORKLIST, NOT A GATE. It has no `--strict` and should not gain one.
+A stale quote never changes the exit code. It exits 1 only when it could not check:
+the plan is missing, a section holds bullets it does not read, or no rows were
+recognised in a plan that does not say it is empty.
 Rows quote rulebooks, other projects' files, and text they are *proposing* to
 write; a proposed replacement is *supposed* to be absent. READ EVERY HIT.
 
@@ -160,6 +163,64 @@ RULEBOOK_HINT = re.compile(
 )
 
 
+#: The current plan marks open work by SECTION, not by a mark on
+#: the row: every top-level bullet under a numbered heading, or a heading that starts
+#: "Owner", is an open row, and its indented lines belong to it. "In flight" is
+#: status, not work. Until 28 Dec 2026 only the marks above were recognised, so the
+#: tool found 0 rows in this format and reported a pass: the same failure as before.
+#: Bullets under any OTHER "##" heading are reported as unread and exit 1: a section
+#: called "Owner decisions needed" came and went in the plan's history, and a section
+#: skipped in silence is the same false pass again.
+ROW_SECTION = re.compile(r"^##\s+(?:\d+\.|Owner\b)")
+STATUS_SECTION = re.compile(r"^##\s+In flight\b", re.I)
+HEADING = re.compile(r"^##?\s")
+BULLET = re.compile(r"^(?:[-*+]|\d+[.)])\s+\S")
+NONE_OPEN = re.compile(r"^[-*]\s+\**None open\.?\**\s*$", re.I)
+DROPPED = re.compile(r"^[-*]\s+\[Dropped\b", re.I)
+
+
+def open_rows(text: str) -> tuple[list[str], bool, list[str]]:
+    """Return the open rows, whether the plan explicitly says it is empty, and the
+    headings of sections that hold bullets this function does not read as rows.
+
+    Explicitly empty means there are row sections and every one says "None open".
+    Zero rows in any other state means the format was not recognised.
+    """
+    rows: list[list[str]] = []
+    sections: list[bool] = []  # one per row section: does it say "None open"?
+    in_section = False
+    unread: list[str] = []
+    other: str | None = None  # the current "##" heading, if it is not one we read
+    current: list[str] | None = None
+    for ln in text.split("\n"):
+        if HEADING.match(ln):
+            in_section = bool(ROW_SECTION.match(ln))
+            current = None
+            other = (ln if ln.startswith("## ") and not in_section
+                     and not STATUS_SECTION.match(ln) else None)
+            if in_section:
+                sections.append(False)
+        elif in_section and BULLET.match(ln):
+            current = None
+            if NONE_OPEN.match(ln):
+                sections[-1] = True
+            elif not DROPPED.match(ln) and not CLOSED_MARK.search(ln):
+                current = [ln]
+                rows.append(current)
+        elif current is not None and (not ln.strip() or ln[0].isspace()):
+            current.append(ln)
+        else:
+            current = None
+            # The older forms, wherever they appear: a marked table line or task.
+            if OPEN_MARK.search(ln) and not CLOSED_MARK.search(ln):
+                rows.append([ln])
+            elif (other and other not in unread and BULLET.match(ln)
+                  and not CLOSED_MARK.search(ln) and not DROPPED.match(ln)
+                  and not NONE_OPEN.match(ln)):
+                unread.append(other)
+    return ["\n".join(r) for r in rows], bool(sections) and all(sections), unread
+
+
 def candidate_files(text: str) -> list[str]:
     return [m.group(1) for m in FILE_REF.finditer(text)]
 
@@ -184,17 +245,24 @@ def resolve(name: str) -> Path | None:
 def main() -> int:
     if not PLAN.is_file():
         print(f"check_plan_rows: {PLAN} not found. Nothing checked. This is NOT a pass.")
-        return 0
+        return 1
 
-    # A "row" is a table line or a bullet paragraph. Both are single lines here,
-    # which is why this splits on newlines rather than parsing markdown.
-    rows = [ln for ln in PLAN.read_text().split("\n") if OPEN_MARK.search(ln)]
+    rows, says_empty, unread = open_rows(PLAN.read_text(encoding="utf-8"))
+    if unread:
+        print("check_plan_rows: these sections hold bullets but are not read as rows:\n  "
+              + "\n  ".join(unread)
+              + "\nThey were NOT checked. Number the heading, or teach open_rows() about it.",
+              file=sys.stderr)
+    if not rows and not says_empty:
+        print("check_plan_rows: found NO open rows, and the plan does not say \"None open\"\n"
+              "in every section. Its format has probably changed. Nothing checked. This is\n"
+              "NOT a pass: teach open_rows() the new format.", file=sys.stderr)
+        return 1
+    rc = 1 if unread else 0
     checked = stale = 0
     findings: list[str] = []
 
     for row in rows:
-        if CLOSED_MARK.search(row):
-            continue
         files = candidate_files(row)
         if not files:
             continue
@@ -220,9 +288,13 @@ def main() -> int:
                                 f"     NOT FOUND in the file(s) the row names")
 
     print(f"check_plan_rows: {len(rows)} open row(s) · {checked} quoted assertion(s) checked")
+    if not checked:
+        print("No row names a file and quotes it in the *\"...\"* form, so NO evidence was\n"
+              "tested. This says nothing about whether any row is stale.")
+        return rc
     if not findings:
         print("every quoted assertion in an open row still appears in the file it names.")
-        return 0
+        return rc
 
     print(f"\n{stale} quoted assertion(s) no longer read as written:\n")
     print("\n\n".join(findings))
@@ -231,7 +303,7 @@ def main() -> int:
     print("    rather than fixed, and a row may quote text it PROPOSES to write.")
     print("    ⚠️  And the inverse is not covered: a row whose quote still")
     print("    matches can be just as stale. READ EVERY HIT.")
-    return 0
+    return rc
 
 
 if __name__ == "__main__":

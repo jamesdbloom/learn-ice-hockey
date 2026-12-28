@@ -64,7 +64,10 @@ t BLOCK 'git push --force origin main'
 t BLOCK 'git -C . push --force'
 t BLOCK 'git --git-dir=.git push -f'
 t BLOCK 'git -c x=y push --force origin main'
-t BLOCK 'git rc'
+# The alias is defined here, not taken from whoever runs the suite: until 27 Dec 2026
+# this case used an alias in one machine's global config, so CI failed it.
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=alias.guardtest GIT_CONFIG_VALUE_0='reset --hard' \
+  t BLOCK 'git guardtest'
 t BLOCK 'env git push -f'
 t BLOCK 'GIT_TRACE=1 git reset --hard'
 t BLOCK 'git -C . add -A'

@@ -73,7 +73,6 @@ The per-item verdicts are in [`plan_triage_2026-11-23.tsv`](../reviews/plan_tria
 
 ## Owner-only actions
 
-- **Go-ahead needed for three small control fixes (C12).** (project-health 27 Dec 2026) (1) CI has failed on `main` since fb1bc2eb because one case in `.claude/hooks/git-guard.test.sh`, `git rc`, uses an alias that exists only in the owner's own git config; the fix defines a test alias inside the suite. (2) CodeQL alert 5 (high, `py/bad-tag-filter`) on `scripts/check_callout_flow.py`: the script-stripping pattern misses a closing tag written `</script >`. It reads only our own built pages, so nothing is exposed. (3) `scripts/check_plan_rows.py` finds 0 rows and passes, because it only recognises `- [ ]` rows and this plan now uses plain bullets; it should count the bullets in the numbered sections and fail when it finds none.
 - iVoox is live (confirmed 27 Dec 2026); iHeartRadio and Luminary were dropped by the owner on 24 Dec 2026. (W657)
 
 [Dropped by the owner on 1 Dec 2026: W398 (3), W391 (3), W396 (1), Decision B, W377 (6), SG181, SG165. They can be recovered from the triage snapshot.]
